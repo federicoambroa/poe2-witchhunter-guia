@@ -52,7 +52,7 @@ function secondName(skill) {
 
 function sourceLink(url, label, className = '') {
   return '<a class="' + className + '" href="' + url + '" target="_blank" rel="noopener noreferrer">' +
-    label + ' <span aria-hidden="true">↗</span></a>';
+    label + ' <span class="external-icon" aria-hidden="true"></span></a>';
 }
 
 function controls() {
@@ -378,6 +378,13 @@ app.addEventListener('input', event => {
     document.querySelector('#spirit-bands').innerHTML = spiritList();
     persist();
   }
+});
+
+document.querySelector('.skip-link').addEventListener('click', event => {
+  event.preventDefault();
+  const main = document.querySelector('main');
+  main.focus({ preventScroll: true });
+  main.scrollIntoView({ block: 'start' });
 });
 
 function syncStage() {
