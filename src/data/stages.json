@@ -1,0 +1,683 @@
+[
+  {
+    "id": "acto-1",
+    "label": "Acto 1",
+    "title": "Arma tu primera ballesta",
+    "short": "Munición y primer combo",
+    "route": "Mercenario",
+    "immediate": "Permafrost_Bolts",
+    "intro": "Tu primer objetivo es aprender a congelar con una munición y rematar con la otra. Una buena ballesta y dos gemas bien elegidas te dan la base para avanzar solo.",
+    "skills": [
+      [
+        "Permafrost_Bolts",
+        "Congela y limpia",
+        ["Ice_Bite_I", "Elemental_Armament_I"]
+      ],
+      [
+        "Fragmentation_Rounds",
+        "Remata al objetivo congelado",
+        ["Elemental_Armament_I", "Concentrated_Area"]
+      ],
+      [
+        "Herald_of_Ice",
+        "Activa al desbloquear Espíritu",
+        ["Magnified_Area_I", "Elemental_Armament_I"]
+      ],
+      [
+        "Frost_Bomb",
+        "Tercer botón opcional",
+        []
+      ]
+    ],
+    "pack": [
+      ["Permafrost_Bolts", "Apunta al centro del grupo para que conecten varias saetas."],
+      ["Fragmentation_Rounds", "Úsala en raros y supervivientes que ya estén congelados."]
+    ],
+    "boss": [
+      [
+        "Frost_Bomb",
+        "Opcional. Colócala cuando el jefe te dé una ventana para preparar la pelea.",
+        true
+      ],
+      ["Permafrost_Bolts", "Construye el congelamiento antes de cambiar de munición."],
+      ["Fragmentation_Rounds", "Dispara durante el congelamiento y vuelve a empezar cuando termine."]
+    ],
+    "passives": ["Toma daño de ataque a distancia en el camino del Mercenario.", "Agrega velocidad de proyectil cuando te ayude a acertar ráfagas desde una distancia cómoda.", "Abre la variante Act 1 de Pohx para ver el orden y la posición exacta de sus pasivas."],
+    "gear": ["Prueba ballestas con daño físico o frío superior a tu arma actual.", "En las piezas defensivas, busca vida y resistencia al frío antes del jefe final del acto.", "Si falta un soporte, conserva ambas municiones y agrega el soporte en cuanto consigas una gema."],
+    "rewards": [
+      ["beira", "Beira, Clearfell", "+10% de resistencia al frío"],
+      ["crowbell", "Crowbell, Hunting Grounds", "2 puntos de pasivas para sets de armas"],
+      ["king", "King in the Mists, Freythorn", "+30 de Espíritu"],
+      ["una", "Una’s Hut, Ogham Farmlands", "2 puntos de pasivas para sets de armas"],
+      ["candlemass", "Candlemass, Ogham Manor", "+20 de vida máxima"]
+    ],
+    "tasks": [
+      ["ammo", "Conseguir la ballesta y equipar las dos municiones"],
+      ["freeze", "Congelar a un raro y rematarlo con fragmentación"],
+      ["herald", "Activar Heraldo de hielo"]
+    ],
+    "sourceVariant": "568afe06-beae-4fd6-be15-271ea3fe737a",
+    "gearLinks": []
+  },
+  {
+    "id": "acto-2",
+    "label": "Acto 2",
+    "title": "Asciende como Estratega",
+    "short": "Primera prueba y mejoras",
+    "route": "Estratega",
+    "immediate": "Supporting_Fire",
+    "intro": "Pohx recomienda Estratega para la campaña. El combo de la ballesta sigue siendo el mismo y Fuego de apoyo facilita salir de los grupos grandes.",
+    "skills": [
+      [
+        "Permafrost_Bolts",
+        "Sigue siendo tu disparo principal",
+        ["Ice_Bite_I", "Elemental_Armament_II", "Freeze"]
+      ],
+      [
+        "Fragmentation_Rounds",
+        "Detona el congelamiento",
+        ["Elemental_Armament_II", "Concentrated_Area"]
+      ],
+      [
+        "Supporting_Fire",
+        "Prioridad al ascender",
+        ["Brutality_I", "Bidding_I"]
+      ],
+      [
+        "Frost_Bomb",
+        "Ayuda opcional contra jefes",
+        []
+      ],
+      [
+        "Herald_of_Ice",
+        "Espíritu de campaña",
+        ["Magnified_Area_I", "Elemental_Armament_I"]
+      ],
+      [
+        "Thunderstorm",
+        "Variante de mayor preparación",
+        [
+          "Prolonged_Duration_I"
+        ]
+      ]
+    ],
+    "pack": [
+      ["Permafrost_Bolts", "Abre la pelea con la ráfaga de frío."],
+      ["Fragmentation_Rounds", "Reserva la segunda munición para los raros congelados."]
+    ],
+    "boss": [
+      [
+        "Frost_Bomb",
+        "Opcional cuando te cuesta construir el primer congelamiento.",
+        true
+      ],
+      ["Permafrost_Bolts", "Busca ángulos donde conecten varias saetas y esquiva durante las animaciones peligrosas."],
+      ["Fragmentation_Rounds", "Aprovecha la ventana en cuanto veas congelamiento."]
+    ],
+    "passives": ["Haz tu primera prueba de ascendencia y toma Fuego de apoyo en la ruta de Estratega.", "Fuego de supresión es el siguiente candidato de Pohx mientras mantengas Estratega.", "Si todavía estás usando asistencias de grado I, cámbialas de forma individual y confirma sus requisitos."],
+    "gear": ["Alrededor de nivel 20, compara la Ballesta de díada con lo que ya tienes. Su saeta extra mejora el manejo.", "Procura que el daño físico o de frío siga acompañando el nivel de la zona.", "Prioriza la resistencia que más te falte antes de seguir buscando daño."],
+    "rewards": [
+      ["kabala", "Kabala, Keth", "2 puntos de pasivas para sets de armas"],
+      ["deshar", "Final Letter, Deshar", "2 puntos de pasivas para sets de armas"],
+      ["garukhan", "Sisters of Garukhan, Spires of Deshar", "+10% de resistencia al rayo"],
+      ["medallion", "Medallón, Valley of the Titans", "Elige la recompensa de amuletos protectores que te sirva"]
+    ],
+    "tasks": [
+      ["trial", "Completar la primera prueba y elegir Estratega"],
+      ["upgrade", "Comparar la Ballesta de díada u otra mejora real"],
+      ["support", "Mejorar las asistencias a medida que se desbloqueen"]
+    ],
+    "sourceVariant": "ea0e5fd5-68f8-4366-96f2-86b7fdcc5702",
+    "gearLinks": [
+      ["Ballesta de díada", "Dyad_Crossbow"]
+    ]
+  },
+  {
+    "id": "acto-3",
+    "label": "Acto 3",
+    "title": "Prepara el cambio de munición por sets",
+    "short": "Espíritu y cadena de hielo",
+    "route": "Estratega",
+    "immediate": "Herald_of_Ice",
+    "intro": "Afianza el Heraldo y consigue el Espíritu de Ignagduk. Con el equipo actual puedes seguir avanzando mientras preparas la reorganización del árbol del acto siguiente.",
+    "skills": [
+      [
+        "Permafrost_Bolts",
+        "Limpieza y congelamiento",
+        ["Ice_Bite_I", "Elemental_Armament_II", "Cold_Attunement"]
+      ],
+      [
+        "Fragmentation_Rounds",
+        "Explosión",
+        ["Elemental_Armament_II", "Concentrated_Area", "Elemental_Focus"]
+      ],
+      [
+        "Supporting_Fire",
+        "Ascendencia de campaña",
+        [
+          "Bidding_I"
+        ]
+      ],
+      [
+        "Herald_of_Ice",
+        "Limpieza en cadena",
+        ["Magnified_Area_I", "Elemental_Armament_I", "Cold_Attunement"]
+      ],
+      [
+        "Freezing_Mark",
+        "Opción para jefes",
+        ["Prolonged_Duration_I", "Eternal_Mark"]
+      ],
+      [
+        "Shard_Scavenger",
+        "Opción según Espíritu disponible",
+        ["Prolonged_Duration_I", "Precision_I"]
+      ],
+      [
+        "Oil_Grenade",
+        "Utilidad de la variante completa",
+        [
+          "Potent_Exposure"
+        ]
+      ],
+      [
+        "Thunderstorm",
+        "Utilidad de la variante completa",
+        [
+          "Prolonged_Duration_I"
+        ]
+      ]
+    ],
+    "pack": [
+      ["Permafrost_Bolts", "Empieza con frío y deja que Heraldo de hielo alcance al resto."],
+      ["Fragmentation_Rounds", "Usa este remate si sigue vivo un raro congelado."]
+    ],
+    "boss": [
+      [
+        "Freezing_Mark",
+        "Opcional si ya la tallaste y el jefe tarda en congelarse.",
+        true
+      ],
+      ["Permafrost_Bolts", "Carga congelamiento con ráfagas cortas y usa las pausas para moverte."],
+      ["Fragmentation_Rounds", "Detona la ventana de congelamiento y regresa al disparo principal."]
+    ],
+    "passives": ["Mantén el árbol de campaña mientras no estés usando la configuración de dos sets.", "Reclama los puntos de sets de armas para preparar el reparto posterior.", "Antes de retirar pasivas, identifica los primeros nodos de la ruta del acto 4 en el árbol de referencia."],
+    "gear": ["Conserva atributos suficientes para tallar la siguiente versión de cada gema.", "Busca una ballesta con daño efectivo alto y actualiza piezas con vida y resistencias.", "Deja espacio para el coste de Espíritu del Heraldo y aplica mejoras graduales."],
+    "rewards": [
+      ["silverfist", "Mighty Silverfist, Jungle Ruins", "2 puntos de pasivas para sets de armas"],
+      ["venom", "Venom Draught, Venom Crypts", "Pohx elige umbral de estados alterados elementales"],
+      ["blackjaw", "Blackjaw, Jiquani’s Machinarium", "+10% de resistencia al fuego"],
+      ["ignagduk", "Ignagduk, Azak Bog", "+30 de Espíritu"],
+      ["reforge", "Molten Vault", "Desbloquea el banco de reforja"],
+      ["aggorat", "Blood Sacrifice, Aggorat", "2 puntos de pasivas para sets de armas"]
+    ],
+    "tasks": [
+      ["spirit", "Conseguir el Espíritu permanente de Ignagduk"],
+      ["ready", "Tener equipada una ballesta que quieras usar en los dos sets"],
+      ["tree", "Abrir la variante del Acto 4 para preparar el cambio"]
+    ],
+    "sourceVariant": "afc92df1-679b-44f6-96d2-c9a32125c415",
+    "gearLinks": []
+  },
+  {
+    "id": "acto-4",
+    "label": "Acto 4",
+    "title": "Reorganiza el árbol y configura los sets",
+    "short": "Cambio de pasivas y sets",
+    "route": "Transición",
+    "immediate": "Shard_Scavenger",
+    "intro": "Este es el punto para revisar el árbol y configurar una sola ballesta con dos sets. El reajuste de pasivas y el cambio a Cazador de brujas son decisiones distintas. Pohx usa Estratega para levear y cambia después.",
+    "skills": [
+      [
+        "Permafrost_Bolts",
+        "Set I · congelamiento",
+        ["Ice_Bite_II", "Elemental_Armament_II", "Cold_Attunement"]
+      ],
+      [
+        "Fragmentation_Rounds",
+        "Set II · fragmentación",
+        ["Concentrated_Area", "Elemental_Focus", "Elemental_Armament_II"]
+      ],
+      [
+        "Freezing_Mark",
+        "Set II · preparación de jefes",
+        ["Prolonged_Duration_I", "Eternal_Mark"]
+      ],
+      [
+        "Shard_Scavenger",
+        "Set II · recargas",
+        [
+          "Prolonged_Duration_I"
+        ]
+      ],
+      [
+        "Herald_of_Ice",
+        "Set I · limpieza",
+        ["Magnified_Area_I", "Elemental_Armament_I", "Elemental_Focus"]
+      ],
+      [
+        "Thunderstorm",
+        "Utilidad de la versión completa",
+        [
+          "Prolonged_Duration_I"
+        ]
+      ]
+    ],
+    "pack": [
+      ["Permafrost_Bolts", "Usa el Set I para limpiar y favorecer el frío."],
+      ["Fragmentation_Rounds", "Cambia al Set II si un raro congelado necesita remate."]
+    ],
+    "boss": [
+      [
+        "Freezing_Mark",
+        "Opcional para el combo simple. Actívala para facilitar la ventana de congelamiento.",
+        true
+      ],
+      ["Permafrost_Bolts", "Usa el Set I para construir el congelamiento."],
+      ["Fragmentation_Rounds", "Dispara en Set II cuando el objetivo ya esté congelado."]
+    ],
+    "passives": ["Antes del cambio: daño general y la velocidad de proyectil de la ruta de campaña.", "Después: abre la pestaña Act 4 + Tree Respec de Pohx y aplica su ruta por set. Rojo corresponde al I y verde al II.", "Revisa Inteligencia, Destreza y Fuerza antes de confirmar devoluciones para evitar desactivar una gema."],
+    "gear": ["Bloquea la ballesta en ambos sets para probar el esquema sin comprar otra.", "Mantén dos teclas de carga disponibles para corregir la munición al morir o al cambiar de arma.", "Si bajó el daño después del cambio, confirma qué munición quedó asignada a cada set."],
+    "rewards": [
+      ["hartlin", "Captain Hartlin, Journey’s End", "2 puntos de pasivas para sets de armas; revisa las recompensas de la zona"],
+      ["whakapanu", "Great White One, Whakapanu Island", "+30% de armadura, evasión y escudo de energía globales"],
+      ["navali", "Navali’s Rest, Eye of Hinekora", "+5% de maná máximo"],
+      ["yama", "Yama the White, Halls of the Dead", "2 puntos de pasivas para sets de armas"],
+      ["tests", "Pruebas de Tawhoa, Tasalio y Ngamahu", "+5% a cada resistencia elemental al completar su prueba"],
+      ["justice", "Goddess of Justice, Abandoned Prison", "+30% de recuperación de vida de los frascos"],
+      ["tribal", "Tribal Medicine, Halls of the Dead", "Pohx recomienda la opción de defensas globales"]
+    ],
+    "tasks": [
+      ["lock", "Bloquear la misma ballesta en los sets I y II"],
+      ["sets", "Asignar escarcha al Set I y fragmentación al Set II"],
+      ["respec", "Revisar el árbol Acto 4 y comprobar atributos y Espíritu"]
+    ],
+    "sourceVariant": "b4b11f82-d128-4245-a577-2a13be39673b",
+    "gearLinks": []
+  },
+  {
+    "id": "acto-5",
+    "label": "Acto 5",
+    "title": "Consolida la mitad final de campaña",
+    "short": "Recompensas y Espíritu extra",
+    "route": "Transición",
+    "immediate": "Freezing_Mark",
+    "intro": "Con los dos sets probados, busca que el ciclo de congelamiento sea repetible. El Espíritu extra de este acto deja más margen para pasivas de apoyo.",
+    "skills": [
+      [
+        "Permafrost_Bolts",
+        "Set I · disparo de frío",
+        ["Ice_Bite_II", "Elemental_Armament_II", "Cold_Attunement"]
+      ],
+      [
+        "Fragmentation_Rounds",
+        "Set II · explota el congelamiento",
+        [
+          "Elemental_Armament_II",
+          "Concentrated_Area",
+          "Elemental_Focus",
+          "Close_Combat_II"
+        ]
+      ],
+      [
+        "Freezing_Mark",
+        "Set II · preparación opcional",
+        ["Prolonged_Duration_I", "Eternal_Mark", "Charged_Mark"]
+      ],
+      [
+        "Herald_of_Ice",
+        "Set I · limpieza",
+        ["Magnified_Area_I", "Elemental_Armament_II", "Elemental_Focus"]
+      ],
+      [
+        "Shard_Scavenger",
+        "Set II · control de recargas",
+        [
+          "Precision_I"
+        ]
+      ],
+      [
+        "Crossbow_Shot",
+        "Configuración auxiliar de la variante",
+        ["Cold_Attunement", "Ice_Bite_I", "Deep_Freeze"]
+      ],
+      [
+        "Oil_Grenade",
+        "Utilidad de la variante completa",
+        ["Potent_Exposure", "Prolonged_Duration_II"]
+      ],
+      [
+        "Thunderstorm",
+        "Utilidad de la variante completa",
+        ["Prolonged_Duration_II", "Blazing_Critical"]
+      ]
+    ],
+    "pack": [
+      ["Permafrost_Bolts", "Deja que el Heraldo encadene las explosiones."],
+      ["Fragmentation_Rounds", "Úsala solo si el objetivo congelado sobrevive."]
+    ],
+    "boss": [
+      [
+        "Freezing_Mark",
+        "Opcional. Úsala para acelerar la preparación de una ventana difícil.",
+        true
+      ],
+      ["Permafrost_Bolts", "Congela con ráfagas desde un ángulo seguro."],
+      ["Fragmentation_Rounds", "Remata durante la ventana, luego vuelve a escarcha."]
+    ],
+    "passives": ["Sigue la variante Later Acts de Pohx si ya completaste el ajuste del acto 4.", "Antes de gastar puntos, verifica que estás editando el set que usará esa habilidad.", "Conserva la versión de campaña si todavía no tienes los atributos o las gemas de la siguiente."],
+    "gear": ["Consolida vida y resistencias en las piezas que no sean la ballesta.", "Si una mejora de arma se siente peor, compara frecuencia de recarga y cuántos disparos necesitas para congelar.", "El Espíritu nuevo sirve para abrir configuraciones. Verifica cada reserva con ambos sets activos por turnos."],
+    "rewards": [
+      ["theater", "Theater of Flesh, Den of Pleasure", "2 puntos de pasivas para sets de armas"],
+      ["thrax", "Thrax, Grand Arena", "2 puntos de pasivas para sets de armas"],
+      ["blight", "Source of the Blight, Blighted Crypt", "+40 de Espíritu"]
+    ],
+    "tasks": [
+      ["spirit", "Recoger los 40 de Espíritu de Blighted Crypt"],
+      ["rotation", "Probar escarcha y fragmentación contra un jefe o raro"]
+    ],
+    "sourceVariant": "3b3d9bd5-643b-487f-bc7b-b5a0efec8405",
+    "gearLinks": []
+  },
+  {
+    "id": "acto-6",
+    "label": "Acto 6",
+    "title": "Llega al Atlas con un equipo estable",
+    "short": "Cierre de campaña",
+    "route": "Transición",
+    "immediate": "Fragmentation_Rounds",
+    "intro": "Antes de empujar hacia mapas, confirma que el personaje congela de forma segura y que los cambios de set conservan las habilidades esperadas.",
+    "skills": [
+      [
+        "Permafrost_Bolts",
+        "Set I · disparo de frío",
+        ["Ice_Bite_II", "Elemental_Armament_II", "Cold_Attunement"]
+      ],
+      [
+        "Fragmentation_Rounds",
+        "Set II · explota el congelamiento",
+        [
+          "Elemental_Armament_II",
+          "Concentrated_Area",
+          "Elemental_Focus",
+          "Close_Combat_II"
+        ]
+      ],
+      [
+        "Freezing_Mark",
+        "Set II · preparación opcional",
+        ["Prolonged_Duration_I", "Eternal_Mark", "Charged_Mark"]
+      ],
+      [
+        "Herald_of_Ice",
+        "Set I · limpieza",
+        ["Magnified_Area_I", "Elemental_Armament_II", "Elemental_Focus"]
+      ],
+      [
+        "Shard_Scavenger",
+        "Set II · control de recargas",
+        [
+          "Precision_I"
+        ]
+      ],
+      [
+        "Crossbow_Shot",
+        "Configuración auxiliar de la variante",
+        ["Cold_Attunement", "Ice_Bite_I", "Deep_Freeze"]
+      ],
+      [
+        "Oil_Grenade",
+        "Utilidad de la variante completa",
+        ["Potent_Exposure", "Prolonged_Duration_II"]
+      ],
+      [
+        "Thunderstorm",
+        "Utilidad de la variante completa",
+        ["Prolonged_Duration_II", "Blazing_Critical"]
+      ]
+    ],
+    "pack": [
+      ["Permafrost_Bolts", "Abre a distancia y ajusta el alcance si solo conectan las saetas exteriores."],
+      ["Fragmentation_Rounds", "Elimina a los raros congelados que queden en pie."]
+    ],
+    "boss": [
+      [
+        "Freezing_Mark",
+        "Opcional en objetivos que tardan en congelarse.",
+        true
+      ],
+      ["Permafrost_Bolts", "Prepara el congelamiento esquivando entre ráfagas."],
+      ["Fragmentation_Rounds", "Usa la detonación en la ventana y vuelve al Set I."]
+    ],
+    "passives": ["Compara tus pasivas con Later Acts y recupera recompensas que falten antes de entrar al Atlas.", "Si elegiste seguir como Estratega, revisa tu daño y tu oro antes de cambiar de ascendencia.", "Cuando pases a Cazador de brujas, prioriza qué quieres mejorar primero: explosiones para limpiar o daño de objetivo único."],
+    "gear": ["Antes de subir la dificultad, acércate al límite normal de resistencias elementales con equipo.", "Si ya te sobra daño, prioriza corregir una resistencia o falta de vida antes de cambiar la ballesta.", "Revisa las gemas persistentes con cada set y corrige cualquier requisito rojo."],
+    "rewards": [
+      ["oriana", "Church of the Fractured, Oriana’s Dream", "2 puntos de pasivas para sets de armas"]
+    ],
+    "tasks": [
+      ["finish", "Terminar la campaña y abrir el Atlas"],
+      ["defenses", "Revisar resistencias y vida antes de entrar en mapas"],
+      ["skills", "Confirmar que ambos sets conservan sus habilidades"]
+    ],
+    "sourceVariant": "3b3d9bd5-643b-487f-bc7b-b5a0efec8405",
+    "gearLinks": []
+  },
+  {
+    "id": "mapas",
+    "label": "Mapas",
+    "title": "Activa las explosiones del Cazador de brujas",
+    "short": "Mapeo de inicio y medio",
+    "route": "Cazador de brujas",
+    "immediate": "Zealous_Inquisition",
+    "intro": "La rotación de mapas gira alrededor de la munición de escarcha y las explosiones de la ascendencia. Guarda el remate de fragmentación para raros y jefes.",
+    "skills": [
+      [
+        "Permafrost_Bolts",
+        "Set I · un botón para grupos favorables",
+        [
+          "Ice_Bite_II",
+          "Elemental_Armament_II",
+          "Cold_Attunement",
+          "Projectile_Acceleration_I",
+          "Ricochet_II"
+        ]
+      ],
+      [
+        "Fragmentation_Rounds",
+        "Set II · objetivos congelados fuertes",
+        [
+          "Elemental_Armament_II",
+          "Concentrated_Area",
+          "Elemental_Focus",
+          "Rageforged_II"
+        ]
+      ],
+      [
+        "Freezing_Mark",
+        "Set II · opcional contra jefes",
+        ["Prolonged_Duration_II", "Eternal_Mark"]
+      ],
+      [
+        "Shard_Scavenger",
+        "Set II · apoyo al ciclo de recarga",
+        [
+          "Prolonged_Duration_II"
+        ]
+      ],
+      [
+        "Herald_of_Ice",
+        "Set I · limpieza en cadena",
+        [
+          "Magnified_Area_II",
+          "Cold_Attunement",
+          "Elemental_Armament_II",
+          "Elemental_Focus"
+        ]
+      ],
+      [
+        "Crossbow_Shot",
+        "Configuración auxiliar de la variante",
+        ["Cold_Attunement", "Ice_Bite_I", "Deep_Freeze"]
+      ],
+      [
+        "Oil_Grenade",
+        "Utilidad de la variante completa",
+        ["Potent_Exposure", "Prolonged_Duration_II"]
+      ],
+      [
+        "Eternal_Rage",
+        "Activa según Espíritu",
+        []
+      ],
+      [
+        "Thunderstorm",
+        "Utilidad de la variante completa",
+        ["Blazing_Critical", "Compressed_Duration_II", "Expanse"]
+      ]
+    ],
+    "pack": [
+      ["Permafrost_Bolts", "El Heraldo y las explosiones de ascendencia hacen el trabajo en grupos normales."],
+      ["Fragmentation_Rounds", "Añádela contra raros congelados que sobrevivan a la cadena."]
+    ],
+    "boss": [
+      [
+        "Freezing_Mark",
+        "Tercer botón opcional para enemigos que admiten congelamiento.",
+        true
+      ],
+      ["Permafrost_Bolts", "Congela durante una ventana segura."],
+      ["Fragmentation_Rounds", "Consume el congelamiento para rematar y retoma la munición de frío."]
+    ],
+    "passives": ["Inquisición ferviente favorece limpieza y Sin piedad se orienta a objetivos resistentes.", "Pohx plantea Azote de brujas con Sin piedad para priorizar jefes. Contrasta esa ruta con la opción de explosiones.", "Prueba los primeros mapas en una dificultad cómoda y reserva las mejoras caras para tu problema real."],
+    "gear": ["Busca una base física fuerte. Pohx prioriza las bases grabada, lóbrega o barnizada que muestran una saeta adicional en su implícito. Compruébalo en el objeto concreto.", "Vida, resistencias y evasión dan margen para esquivar entre ráfagas.", "En joyas, compara daño de frío, penetración, velocidad de ataque y velocidad de proyectil. Prueba un cambio a la vez."],
+    "rewards": [],
+    "tasks": [
+      ["ascend", "Completar la transición a Cazador de brujas si eliges esa ruta"],
+      ["clear", "Validar limpieza con Heraldo y las explosiones de ascendencia"],
+      ["repeat", "Probar el remate contra un jefe de mapa"]
+    ],
+    "sourceVariant": "b7f9766a-10ee-4f27-a6b5-9b5da8a7dcd7",
+    "gearLinks": [
+      ["Ballesta grabada", "Engraved_Crossbow"],
+      ["Ballesta lóbrega", "Bleak_Crossbow"],
+      ["Ballesta barnizada", "Varnished_Crossbow"]
+    ]
+  },
+  {
+    "id": "barrera",
+    "label": "Barrera mágica",
+    "title": "Cambia a evasión cuando el equipo lo sostenga",
+    "short": "Variante defensiva avanzada",
+    "route": "Cazador de brujas",
+    "immediate": "Sorcery_Ward",
+    "intro": "Deja esta transición para cuando tengas piezas de evasión, atributos y Espíritu listos. Pohx la plantea en niveles avanzados y tomó más tiempo equiparla en SSF.",
+    "skills": [
+      [
+        "Sorcery_Ward",
+        "Variante defensiva de ascendencia",
+        []
+      ],
+      [
+        "Wind_Dancer",
+        "Apoyo de evasión si cabe en la reserva",
+        ["Elemental_Armament_II", "Freeze", "Embitter"]
+      ],
+      [
+        "Eternal_Rage",
+        "Actívala solo cuando la reserva y los atributos encajen",
+        []
+      ],
+      [
+        "Berserk",
+        "Opción avanzada con Espíritu sobrante",
+        []
+      ],
+      [
+        "Thunderstorm",
+        "Herramienta adicional de la configuración completa",
+        ["Magnified_Area_II", "Blazing_Critical", "Prolonged_Duration_II"]
+      ],
+      [
+        "Permafrost_Bolts",
+        "Munición principal",
+        [
+          "Freeze",
+          "Elemental_Armament_II",
+          "Projectile_Acceleration_I",
+          "Ice_Bite_II",
+          "Ricochet_II"
+        ]
+      ],
+      [
+        "Fragmentation_Rounds",
+        "Remate de congelamiento",
+        [
+          "Elemental_Armament_II",
+          "Concentrated_Area",
+          "Elemental_Focus",
+          "Rageforged_II",
+          "Close_Combat_II"
+        ]
+      ],
+      [
+        "Freezing_Mark",
+        "Opción de tercer botón",
+        [
+          "Prolonged_Duration_II",
+          "Eternal_Mark",
+          "Charged_Mark",
+          "Lightning_Exposure"
+        ]
+      ],
+      [
+        "Shard_Scavenger",
+        "Apoyo a la recarga",
+        ["Prolonged_Duration_II", "Precision_II"]
+      ],
+      [
+        "Herald_of_Ice",
+        "Limpieza con congelamiento",
+        [
+          "Magnified_Area_II",
+          "Elemental_Focus",
+          "Elemental_Armament_II",
+          "Execute_II",
+          "Cold_Attunement"
+        ]
+      ],
+      [
+        "Crossbow_Shot",
+        "Configuración auxiliar de la variante",
+        ["Cold_Attunement", "Ice_Bite_I", "Deep_Freeze"]
+      ]
+    ],
+    "pack": [
+      ["Permafrost_Bolts", "Mantén la rotación de escarcha para limpiar."],
+      ["Fragmentation_Rounds", "Aplica el remate si el raro congelado sigue vivo."]
+    ],
+    "boss": [
+      [
+        "Freezing_Mark",
+        "Opcional. Si prefieres Tormenta atronadora, úsala como alternativa de tercer botón.",
+        true
+      ],
+      ["Permafrost_Bolts", "Deja que la defensa te dé margen para preparar el ataque."],
+      ["Fragmentation_Rounds", "Remata al congelar. Contra fases inmunes al hielo, prioriza sobrevivir y el daño sostenido."]
+    ],
+    "passives": [
+      "Prepara las piezas antes de mover puntos hacia evasión y Barrera mágica.",
+      "Como referencia personal, Pohx hizo el cambio con alrededor de 13 000 de evasión. Úsalo como punto de comparación, no como requisito del juego.",
+      "Pohx usa la configuración defensiva como transición. Conserva la versión de mapas si todavía no te rinde el equipo.",
+      "Compara las cifras de evasión y defensas con ambos sets y prueba un mapa conocido antes de aumentar la dificultad."
+    ],
+    "gear": ["El peto de evasión es central para que valga la pena esta variante.", "Busca Espíritu en amuleto o armadura si tus gemas activas compiten por la reserva.", "Conserva las resistencias y los requisitos de las gemas al pasar de vida a evasión. Añade Barbarie al final."],
+    "rewards": [],
+    "tasks": [
+      ["pieces", "Reunir un peto de evasión y los atributos antes de cambiar"],
+      ["budget", "Verificar las auras y la reserva en ambos sets"],
+      ["test", "Comparar la supervivencia de Barrera mágica con la variante anterior"]
+    ],
+    "sourceVariant": "916d2b6a-dc92-489b-a3ad-b144f929ce09",
+    "gearLinks": []
+  }
+]

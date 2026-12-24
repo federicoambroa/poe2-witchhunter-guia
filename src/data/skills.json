@@ -1,0 +1,402 @@
+[
+  {
+    "id": "Permafrost_Bolts",
+    "es": "Saetas de escarcha permanente",
+    "en": "Permafrost Bolts",
+    "kind": "Munición",
+    "detail": "Dispara una ráfaga de frío y construye el congelamiento del objetivo.",
+    "url": "https://poe2db.tw/sp/Permafrost_Bolts"
+  },
+  {
+    "id": "Fragmentation_Rounds",
+    "es": "Saetas de fragmentación",
+    "en": "Fragmentation Rounds",
+    "kind": "Munición",
+    "detail": "Consume el congelamiento para disparar la explosión de metralla. Reserva los disparos para ese momento.",
+    "url": "https://poe2db.tw/sp/Fragmentation_Rounds"
+  },
+  {
+    "id": "Freezing_Mark",
+    "es": "Señal congelante",
+    "en": "Freezing Mark",
+    "kind": "Habilidad activa",
+    "detail": "Ayuda a congelar al jefe cuando ya está preparado para congelarse.",
+    "url": "https://poe2db.tw/sp/Freezing_Mark"
+  },
+  {
+    "id": "Frost_Bomb",
+    "es": "Bomba de escarcha",
+    "en": "Frost Bomb",
+    "kind": "Habilidad activa",
+    "detail": "Apoyo de campaña para aplicar exposición al frío a objetivos resistentes.",
+    "url": "https://poe2db.tw/sp/Frost_Bomb"
+  },
+  {
+    "id": "Thunderstorm",
+    "es": "Tormenta atronadora",
+    "en": "Thunderstorm",
+    "kind": "Habilidad activa",
+    "detail": "Opción avanzada para mojar a los enemigos y facilitar la aplicación de estados alterados.",
+    "url": "https://poe2db.tw/sp/Thunderstorm"
+  },
+  {
+    "id": "Crossbow_Shot",
+    "es": "Disparo con ballesta",
+    "en": "Crossbow Shot",
+    "kind": "Habilidad activa",
+    "detail": "Usa el disparo de ballesta para la configuración opcional de disparo con ambos clics.",
+    "url": "https://poe2db.tw/sp/Crossbow_Shot"
+  },
+  {
+    "id": "Herald_of_Ice",
+    "es": "Heraldo de hielo",
+    "en": "Herald of Ice",
+    "kind": "Espíritu",
+    "detail": "Extiende la limpieza mediante explosiones al despedazar enemigos congelados.",
+    "url": "https://poe2db.tw/sp/Herald_of_Ice"
+  },
+  {
+    "id": "Shard_Scavenger",
+    "es": "Recolector de esquirlas",
+    "en": "Shard Scavenger",
+    "kind": "Espíritu",
+    "detail": "Ayuda con las recargas cuando consumes un estado relevante; se combina con la fragmentación.",
+    "url": "https://poe2db.tw/sp/Shard_Scavenger"
+  },
+  {
+    "id": "Eternal_Rage",
+    "es": "Furia eterna",
+    "en": "Eternal Rage",
+    "kind": "Espíritu",
+    "detail": "Genera furia con el tiempo. Verifica en qué sets se mantiene activa y cuánto Espíritu reserva.",
+    "url": "https://poe2db.tw/sp/Eternal_Rage"
+  },
+  {
+    "id": "Wind_Dancer",
+    "es": "Bailarín del viento",
+    "en": "Wind Dancer",
+    "kind": "Espíritu",
+    "detail": "Complemento defensivo de evasión para cuando tengas presupuesto de Espíritu.",
+    "url": "https://poe2db.tw/sp/Wind_Dancer"
+  },
+  {
+    "id": "Berserk",
+    "es": "Barbarie",
+    "en": "Berserk",
+    "kind": "Espíritu",
+    "detail": "Mejora avanzada para la variante con furia y Espíritu sobrante.",
+    "url": "https://poe2db.tw/sp/Berserk"
+  },
+  {
+    "id": "Supporting_Fire",
+    "es": "Fuego de apoyo",
+    "en": "Supporting Fire",
+    "kind": "Ascendencia",
+    "detail": "Herramienta de daño adicional durante la ruta de campaña con Estratega.",
+    "url": "https://poe2db.tw/sp/Supporting_Fire"
+  },
+  {
+    "id": "Suppressing_Fire",
+    "es": "Fuego de supresión",
+    "en": "Suppressing Fire",
+    "kind": "Ascendencia",
+    "detail": "Nodo de Estratega útil en la ruta temprana de control y congelamiento.",
+    "url": "https://poe2db.tw/sp/Suppressing_Fire"
+  },
+  {
+    "id": "Zealous_Inquisition",
+    "es": "Inquisición ferviente",
+    "en": "Zealous Inquisition",
+    "kind": "Ascendencia",
+    "detail": "Opción de Cazador de brujas para encadenar explosiones al eliminar enemigos.",
+    "url": "https://poe2db.tw/sp/Zealous_Inquisition"
+  },
+  {
+    "id": "No_Mercy",
+    "es": "Sin piedad",
+    "en": "No Mercy",
+    "kind": "Ascendencia",
+    "detail": "Opción orientada a daño individual en la ascendencia de Cazador de brujas.",
+    "url": "https://poe2db.tw/sp/No_Mercy"
+  },
+  {
+    "id": "Sorcery_Ward",
+    "es": "Barrera mágica",
+    "en": "Sorcery Ward",
+    "kind": "Ascendencia",
+    "detail": "Barrera defensiva que conviene incorporar con un equipo de evasión ya armado.",
+    "url": "https://poe2db.tw/sp/Sorcery_Ward"
+  },
+  {
+    "id": "Pitiless_Killer",
+    "es": "Asesino sin piedad",
+    "en": "Pitiless Killer",
+    "kind": "Ascendencia",
+    "detail": "Opción de Cazador de brujas que facilita rematar enemigos.",
+    "url": "https://poe2db.tw/sp/Pitiless_Killer"
+  },
+  {
+    "id": "Witchbane",
+    "es": "Azote de brujas",
+    "en": "Witchbane",
+    "kind": "Ascendencia",
+    "detail": "Opción de Cazador de brujas para concentrar daño en objetivos resistentes.",
+    "url": "https://poe2db.tw/sp/Witchbane"
+  },
+  {
+    "id": "Ice_Bite_I",
+    "es": "Mordida de hielo I",
+    "en": "Ice Bite I",
+    "kind": "Asistencia",
+    "detail": "Una prioridad de campaña para el disparo con el que congelas.",
+    "url": "https://poe2db.tw/sp/Ice_Bite_I"
+  },
+  {
+    "id": "Ice_Bite_II",
+    "es": "Mordida de hielo II",
+    "en": "Ice Bite II",
+    "kind": "Asistencia",
+    "detail": "Mejora de Mordida de hielo para el disparo principal cuando la tengas.",
+    "url": "https://poe2db.tw/sp/Ice_Bite_II"
+  },
+  {
+    "id": "Elemental_Armament_I",
+    "es": "Armamento elemental I",
+    "en": "Elemental Armament I",
+    "kind": "Asistencia",
+    "detail": "Primer apoyo elemental de las dos municiones.",
+    "url": "https://poe2db.tw/sp/Elemental_Armament_I"
+  },
+  {
+    "id": "Elemental_Armament_II",
+    "es": "Armamento elemental II",
+    "en": "Elemental Armament II",
+    "kind": "Asistencia",
+    "detail": "Mejora de daño elemental cuando tengas acceso al segundo grado.",
+    "url": "https://poe2db.tw/sp/Elemental_Armament_II"
+  },
+  {
+    "id": "Concentrated_Area",
+    "es": "Área concentrada",
+    "en": "Concentrated Area",
+    "kind": "Asistencia",
+    "detail": "Concentra el área del disparo que detona el congelamiento.",
+    "url": "https://poe2db.tw/sp/Concentrated_Area"
+  },
+  {
+    "id": "Magnified_Area_I",
+    "es": "Área magnificada I",
+    "en": "Magnified Area I",
+    "kind": "Asistencia",
+    "detail": "Amplía el área del heraldo en la etapa de campaña.",
+    "url": "https://poe2db.tw/sp/Magnified_Area_I"
+  },
+  {
+    "id": "Magnified_Area_II",
+    "es": "Área magnificada II",
+    "en": "Magnified Area II",
+    "kind": "Asistencia",
+    "detail": "Variante posterior para ampliar el área del efecto asistido.",
+    "url": "https://poe2db.tw/sp/Magnified_Area_II"
+  },
+  {
+    "id": "Brutality_I",
+    "es": "Brutalidad I",
+    "en": "Brutality I",
+    "kind": "Asistencia",
+    "detail": "Asistencia de daño físico para Fuego de apoyo en la variante temprana.",
+    "url": "https://poe2db.tw/sp/Brutality_I"
+  },
+  {
+    "id": "Bidding_I",
+    "es": "Comando I",
+    "en": "Bidding I",
+    "kind": "Asistencia",
+    "detail": "Asistencia de Fuego de apoyo en la sección de campaña de Pohx.",
+    "url": "https://poe2db.tw/sp/Bidding_I"
+  },
+  {
+    "id": "Freeze",
+    "es": "Congelamiento",
+    "en": "Freeze",
+    "kind": "Asistencia",
+    "detail": "Ayuda a que el disparo de frío acumule congelamiento.",
+    "url": "https://poe2db.tw/sp/Freeze"
+  },
+  {
+    "id": "Elemental_Focus",
+    "es": "Concentración elemental",
+    "en": "Elemental Focus",
+    "kind": "Asistencia",
+    "detail": "Refuerza el daño elemental a cambio de impedir que la habilidad asistida aplique estados elementales. Úsala en Fragmentación, no en tu disparo para congelar.",
+    "url": "https://poe2db.tw/sp/Elemental_Focus"
+  },
+  {
+    "id": "Prolonged_Duration_I",
+    "es": "Duración prolongada I",
+    "en": "Prolonged Duration I",
+    "kind": "Asistencia",
+    "detail": "Opción para mantener activa más tiempo una marca u otro efecto compatible.",
+    "url": "https://poe2db.tw/sp/Prolonged_Duration_I"
+  },
+  {
+    "id": "Prolonged_Duration_II",
+    "es": "Duración prolongada II",
+    "en": "Prolonged Duration II",
+    "kind": "Asistencia",
+    "detail": "Grado avanzado de la asistencia de duración.",
+    "url": "https://poe2db.tw/sp/Prolonged_Duration_II"
+  },
+  {
+    "id": "Eternal_Mark",
+    "es": "Señal eterna",
+    "en": "Eternal Mark",
+    "kind": "Asistencia",
+    "detail": "Opción de asistencia para la marca en la configuración de sets.",
+    "url": "https://poe2db.tw/sp/Eternal_Mark"
+  },
+  {
+    "id": "Blazing_Critical",
+    "es": "Criticidad abrasadora",
+    "en": "Blazing Critical",
+    "kind": "Asistencia",
+    "detail": "Pieza de la variante avanzada de Tormenta atronadora.",
+    "url": "https://poe2db.tw/sp/Blazing_Critical"
+  },
+  {
+    "id": "Cold_Attunement",
+    "es": "Adaptación al hielo",
+    "en": "Cold Attunement",
+    "kind": "Asistencia",
+    "detail": "Alternativa para favorecer el frío con una ballesta adecuada.",
+    "url": "https://poe2db.tw/sp/Cold_Attunement"
+  },
+  {
+    "id": "Precision_I",
+    "es": "Exactitud I",
+    "en": "Precision I",
+    "kind": "Asistencia",
+    "detail": "Opción cuando tu presupuesto de Espíritu admita una mejora adicional.",
+    "url": "https://poe2db.tw/sp/Precision_I"
+  },
+  {
+    "id": "Cannibalism_I",
+    "es": "Canibalismo I",
+    "en": "Cannibalism I",
+    "kind": "Asistencia",
+    "detail": "Alternativa cuando te sobra Espíritu y buscas recuperación al eliminar enemigos.",
+    "url": "https://poe2db.tw/sp/Cannibalism_I"
+  },
+  {
+    "id": "Projectile_Acceleration_I",
+    "es": "Aceleración de proyectiles I",
+    "en": "Projectile Acceleration I",
+    "kind": "Asistencia",
+    "detail": "Aumenta la velocidad de proyectil para que la ráfaga alcance objetivos más lejos.",
+    "url": "https://poe2db.tw/sp/Projectile_Acceleration_I"
+  },
+  {
+    "id": "Ricochet_II",
+    "es": "Rebote II",
+    "en": "Ricochet II",
+    "kind": "Asistencia",
+    "detail": "Opción avanzada de limpieza con la munición principal.",
+    "url": "https://poe2db.tw/sp/Ricochet_II"
+  },
+  {
+    "id": "Oil_Grenade",
+    "en": "Oil Grenade",
+    "es": "Granada de aceite",
+    "kind": "Habilidad activa",
+    "detail": "Acompaña algunas variantes avanzadas. Considérala una utilidad y mantenla fuera de la rotación corta.",
+    "url": "https://poe2db.tw/sp/Oil_Grenade"
+  },
+  {
+    "id": "Potent_Exposure",
+    "en": "Potent Exposure",
+    "es": "Exposición potente",
+    "kind": "Asistencia",
+    "detail": "Apoyo de Granada de aceite en las variantes que usan exposición.",
+    "url": "https://poe2db.tw/sp/Potent_Exposure"
+  },
+  {
+    "id": "Deep_Freeze",
+    "en": "Deep Freeze",
+    "es": "Ultracongelación",
+    "kind": "Asistencia",
+    "detail": "Prolonga el congelamiento que inflige la habilidad asistida.",
+    "url": "https://poe2db.tw/sp/Deep_Freeze"
+  },
+  {
+    "id": "Charged_Mark",
+    "en": "Charged Mark",
+    "es": "Señal cargada",
+    "kind": "Asistencia",
+    "detail": "Soporte opcional de Señal congelante en la configuración con más espacios.",
+    "url": "https://poe2db.tw/sp/Charged_Mark"
+  },
+  {
+    "id": "Close_Combat_II",
+    "en": "Close Combat II",
+    "es": "Combate cercano II",
+    "kind": "Asistencia",
+    "detail": "Refuerza el remate a corta distancia. Úsalo si puedes acercarte durante la ventana segura.",
+    "url": "https://poe2db.tw/sp/Close_Combat_II"
+  },
+  {
+    "id": "Rageforged_II",
+    "en": "Rageforged II",
+    "es": "Forjado con furia II",
+    "kind": "Asistencia",
+    "detail": "Opción de daño de fragmentación cuando la variante ya sostiene la furia.",
+    "url": "https://poe2db.tw/sp/Rageforged_II"
+  },
+  {
+    "id": "Compressed_Duration_II",
+    "en": "Compressed Duration II",
+    "es": "Duración reducida II",
+    "kind": "Asistencia",
+    "detail": "Acorta la duración de Tormenta atronadora en una de las variantes avanzadas.",
+    "url": "https://poe2db.tw/sp/Compressed_Duration_II"
+  },
+  {
+    "id": "Expanse",
+    "en": "Expanse",
+    "es": "Extensión",
+    "kind": "Asistencia",
+    "detail": "Opción de cobertura para la variante de tormenta en mapas.",
+    "url": "https://poe2db.tw/sp/Expanse"
+  },
+  {
+    "id": "Embitter",
+    "en": "Embitter",
+    "es": "Amargar",
+    "kind": "Asistencia",
+    "detail": "Pohx lo usa en Bailarín del viento en el ajuste defensivo avanzado.",
+    "url": "https://poe2db.tw/sp/Embitter"
+  },
+  {
+    "id": "Lightning_Exposure",
+    "en": "Lightning Exposure",
+    "es": "Exposición al rayo",
+    "kind": "Asistencia",
+    "detail": "Aparece en el plan avanzado. Confirma en el cliente la compatibilidad con la habilidad elegida.",
+    "url": "https://poe2db.tw/sp/Lightning_Exposure"
+  },
+  {
+    "id": "Precision_II",
+    "en": "Precision II",
+    "es": "Exactitud II",
+    "kind": "Asistencia",
+    "detail": "Versión avanzada del apoyo de exactitud con Recolector de esquirlas.",
+    "url": "https://poe2db.tw/sp/Precision_II"
+  },
+  {
+    "id": "Execute_II",
+    "en": "Execute II",
+    "es": "Ejecutar II",
+    "kind": "Asistencia",
+    "detail": "Opción adicional para el Heraldo en el ajuste de Barrera mágica.",
+    "url": "https://poe2db.tw/sp/Execute_II"
+  }
+]
