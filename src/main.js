@@ -2,6 +2,8 @@ import '@fontsource/cinzel/latin-600.css';
 import '@fontsource/cinzel/latin-700.css';
 import '@fontsource-variable/dm-sans';
 import './styles.css';
+import './build.css';
+import { equipmentView, escapeText, skillImage } from './equipment.js';
 import stages from './data/stages.json';
 import skills from './data/skills.json';
 import { normalizeSearch, readState, saveState, stageProgress } from './state.js';
@@ -30,6 +32,7 @@ let state = readState(stages);
 let catalogFilter = 'Todas';
 let catalogQuery = '';
 let weaponSet = 1;
+let selectedGear = 'weapon';
 let lastFocus = null;
 
 function stageTaskId(stage, id) {
@@ -56,7 +59,7 @@ function sourceLink(url, label, className = '') {
 }
 
 function controls() {
-  return '<div class="name-toggle segmented" aria-label="Idioma de los nombres de habilidades">' +
+  return '<div class="name-toggle segmented" aria-label="Idioma de los nombres de equipo y habilidades">' +
     ['es', 'en'].map(name => '<button type="button" data-names="' + name + '" aria-pressed="' +
       (state.names === name) + '">' + name.toUpperCase() + '</button>').join('') + '</div>';
 }
@@ -87,7 +90,7 @@ function hero() {
     '<div class="hero-label"><span class="status-dot"></span> PARCHE 1.0.1 <span aria-hidden="true">·</span> MERCENARIO</div>' +
     '<h1 id="hero-title">Cazador de <em>brujas</em></h1>' +
     '<p>Congela con la ballesta y detona el golpe. Una ruta en español para jugar solo, desde la primera saeta hasta el Atlas.</p>' +
-    '<div class="hero-actions"><button type="button" class="button button-primary" data-scroll>Seguir mi ruta <span aria-hidden="true">↓</span></button>' +
+    '<div class="hero-actions"><button type="button" class="button button-primary" data-scroll="contenido">Seguir mi ruta <span aria-hidden="true">↓</span></button>' +
     sourceLink(primarySource, 'Guía original de Pohx', 'button button-ghost') + '</div></div></section>';
 }
 
@@ -125,7 +128,7 @@ function rotation(stage) {
       (state.fullCombo ? ' checked' : '') + '> Mostrar el tercer botón opcional</label>' : '') +
     '<ol class="rotation-steps">' + steps.map(([id, detail], index) => {
       const skill = skillsById.get(id);
-      return '<li><span class="step-index">' + (index + 1) + '</span><span>' +
+      return '<li><span class="step-visual">' + skillImage(id, 'rotation-icon') + '<span class="step-index">' + (index + 1) + '</span></span><span>' +
         skillButton(id) + '<small>' + secondName(skill) + '</small><span class="step-copy">' + detail + '</span></span></li>';
     }).join('') + '</ol>';
 }
@@ -167,10 +170,14 @@ function gearLinks(stage) {
 function gemTable(stage) {
   return '<div class="gem-list">' + stage.skills.map(([id, role, supports]) => {
     const skill = skillsById.get(id);
-    const gems = supports.length ? supports.map(support => skillButton(support, 'gem-chip')).join('') :
-      '<span class="muted">Según la etapa y los espacios disponibles</span>';
-    return '<article class="gem-row"><div>' + skillButton(id) + '<small>' + secondName(skill) + ' · ' + role +
-      '</small></div><div class="gem-chips">' + gems + '</div></article>';
+    const gems = supports.length ? supports.map(support => {
+      const gem = skillsById.get(support);
+      return '<button type="button" class="support-tile" data-skill="' + support + '">' +
+        skillImage(support, 'support-icon') + '<span>' + escapeText(displayName(gem)) + '</span></button>';
+    }).join('') : '<span class="muted">Sin asistencias en esta referencia</span>';
+    return '<article class="gem-row"><div class="gem-primary">' + skillImage(id, 'gem-main-icon') + '<div>' +
+      skillButton(id) + '<small>' + escapeText(secondName(skill)) + '</small><span class="gem-role">' +
+      escapeText(role) + '</span></div></div><div class="gem-chips">' + gems + '</div></article>';
   }).join('') + '</div>';
 }
 
@@ -183,18 +190,30 @@ function stagePager(stage) {
     navLink(stages[index - 1], '← Anterior') + navLink(stages[index + 1], 'Siguiente →') + '</nav>';
 }
 
+function equipmentContent(stage) {
+  return equipmentView(stage, state.names, weaponSet, selectedGear, sourceLink);
+}
+
 function route(stage) {
+  const sectionNav = [
+    ['equipo-actual', 'Equipo'], ['gemas-actuales', 'Gemas'], ['rotation-panel', 'Rotación'], ['progreso-actual', 'Progreso'],
+  ].map(([id, label]) => '<button type="button" data-scroll="' + id + '">' + label + '</button>').join('');
   return hero() + '<main class="workbench" id="contenido" tabindex="-1">' + stageNav(stage) +
     '<div class="guide-content"><div class="stage-head"><div class="stage-path">' + stage.label + '<span aria-hidden="true">/</span>' + stage.route +
     '</div><h2>' + stage.title + '</h2><p>' + stage.intro + '</p></div>' +
-    '<div class="active-grid">' + section('Rotación', rotation(stage), 'id="rotation-panel"') +
-    '<aside class="panel focus-panel"><h3>Tu progreso</h3><div id="stage-track">' + track(stage) + '</div>' +
+    '<nav class="stage-sections" aria-label="Ir a una sección de la etapa">' + sectionNav + '</nav>' +
+    '<section class="panel equipment-panel route-section" id="equipo-actual" tabindex="-1"><h3>Equipo de la etapa</h3>' +
+    '<div id="equipment-content">' + equipmentContent(stage) + '</div>' +
+    '<details class="gear-upgrades"><summary>Mejoras recomendadas para esta etapa</summary><div>' +
+    bulletList(stage.gear) + gearLinks(stage) + '</div></details></section>' +
+    '<section class="panel stage-gems route-section" id="gemas-actuales" tabindex="-1"><h3>Gemas y asistencias</h3>' +
+    '<p class="muted">Selecciona un icono para ver qué hace y cómo se llama en el juego.</p>' + gemTable(stage) + '</section>' +
+    '<div class="active-grid">' + section('Rotación', rotation(stage), 'id="rotation-panel" tabindex="-1"') +
+    '<aside class="panel focus-panel route-section" id="progreso-actual" tabindex="-1"><h3>Tu progreso</h3><div id="stage-track">' + track(stage) + '</div>' +
     checklist(stage, stage.tasks) + '<div class="priority"><small>Prioridad de la etapa</small>' + skillButton(stage.immediate) + '</div></aside></div>' +
-    '<div class="section-intro"><h3>Configuración de la etapa</h3><p>Abre una habilidad para ver su función y el nombre en ambos idiomas.</p></div>' +
-    '<div class="accordion">' + details('Gemas y asistencias', gemTable(stage), true) +
-    details('Árbol y ascendencia', bulletList(stage.passives) + stageSource(stage)) +
-    details('Equipo y mejoras', bulletList(stage.gear) + gearLinks(stage)) +
+    '<div class="accordion">' +
     (stage.rewards.length ? details('Recompensas permanentes y objetivos del acto', checklist(stage, stage.rewards, true)) : '') +
+    details('Árbol y ascendencia', bulletList(stage.passives) + stageSource(stage)) +
     '</div>' + stagePager(stage) + '</div></main>';
 }
 
@@ -246,7 +265,7 @@ function skillResults() {
   );
   return '<p class="result-count" role="status">' + matches.length + (matches.length === 1 ? ' resultado' : ' resultados') +
     '</p>' + (matches.length ? '<div class="catalog-grid">' + matches.map(skill =>
-      '<article class="panel catalog-card"><span class="category-label">' + skill.kind + '</span><h2>' +
+      '<article class="panel catalog-card">' + skillImage(skill.id, 'catalog-icon') + '<span class="category-label">' + skill.kind + '</span><h2>' +
       skillButton(skill.id) + '</h2><small>' + secondName(skill) + '</small><p>' + skill.detail + '</p></article>',
     ).join('') + '</div>' : '<p class="empty">Prueba con otro nombre en español o en inglés.</p>');
 }
@@ -265,7 +284,7 @@ function glossary() {
 
 function footer() {
   return '<footer><div class="footer-inner"><div><strong>Guía de Wraeclast</strong>' +
-    '<p>Adaptación de la build de Pohx para PoE 2 1.0.1, revisada el 24 de diciembre de 2026.</p>' +
+    '<p>Equipo de ejemplo de Pohx. Iconos de Path of Exile 2 (Grinding Gear Games), desde Mobalytics.</p>' +
     '<p id="save-status" aria-live="polite">El progreso se guarda en este navegador.</p></div><div class="footer-links">' +
     sourceLink(primarySource, 'Pohx / Mobalytics') + sourceLink(glossarySource, 'PoE2DB en español') +
     sourceLink(patchSource, 'Notas de GGG') + sourceLink(languageSource, 'Idiomas del cliente') + '</div></div></footer>';
@@ -310,7 +329,7 @@ function showSkill(id, trigger) {
   const dialog = document.querySelector('#skill-dialog');
   lastFocus = trigger;
   document.querySelector('#skill-detail').innerHTML = '<form method="dialog"><button type="submit" class="close-button" aria-label="Cerrar detalle">×</button></form>' +
-    '<span class="category-label">' + skill.kind + '</span><h2 id="skill-title">' + displayName(skill) + '</h2><small>' +
+    skillImage(skill.id, 'dialog-gem-icon') + '<span class="category-label">' + skill.kind + '</span><h2 id="skill-title">' + displayName(skill) + '</h2><small>' +
     secondName(skill) + '</small><p>' + skill.detail + '</p>' + sourceLink(skill.url, 'Ver ficha en PoE2DB', 'text-link');
   dialog.addEventListener('close', () => lastFocus?.focus({ preventScroll: true }), { once: true });
   dialog.showModal();
@@ -321,9 +340,20 @@ app.addEventListener('click', event => {
   if (!button) return;
   const data = button.dataset;
   if (data.skill) showSkill(data.skill, button);
-  if ('scroll' in data) {
-    document.querySelector('main').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-    document.querySelector('main').focus({ preventScroll: true });
+  if (data.scroll) jumpTo(data.scroll);
+  if (data.gearSet || data.gearSlot) {
+    if (data.gearSet) weaponSet = Number(data.gearSet);
+    if (data.gearSlot) selectedGear = data.gearSlot;
+    const equipment = document.querySelector('#equipment-content');
+    equipment.innerHTML = equipmentContent(currentPage().stage);
+    const target = data.gearSet ? '[data-gear-set="' + weaponSet + '"]' : '[data-gear-slot="' + selectedGear + '"]';
+    equipment.querySelector(target)?.focus({ preventScroll: true });
+    if (data.gearSlot && matchMedia('(max-width: 850px)').matches) {
+      const panel = document.querySelector('#gear-detail');
+      if (panel.getBoundingClientRect().top > innerHeight - 140) {
+        panel.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      }
+    }
   }
   if (data.names && state.names !== data.names) {
     state.names = data.names;
@@ -387,10 +417,17 @@ document.querySelector('.skip-link').addEventListener('click', event => {
   main.scrollIntoView({ block: 'start' });
 });
 
+function jumpTo(id) {
+  const anchor = document.getElementById(id);
+  anchor?.focus({ preventScroll: true });
+  anchor?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+}
+
 function syncStage() {
   const { stage } = currentPage();
   if (stage && state.stage !== stage.id) {
     state.stage = stage.id;
+    selectedGear = 'weapon';
     return true;
   }
   return false;

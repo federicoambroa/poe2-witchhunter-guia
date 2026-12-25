@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import { equipmentFor } from '../src/equipment.js';
 import { cleanState, normalizeSearch, stageProgress } from '../src/state.js';
 
 const stages = JSON.parse(await readFile(new URL('../src/data/stages.json', import.meta.url), 'utf8'));
@@ -29,6 +30,24 @@ test('las rotaciones de jefes tienen dos habilidades principales y hasta una opc
     assert.equal(stage.boss.filter(([, , optional]) => !optional).length, 2);
     assert.ok(stage.boss.length <= 3, stage.id);
   }
+});
+
+test('cada etapa tiene un inventario válido con iconos y afijos localizados', () => {
+  for (const stage of stages) {
+    const items = equipmentFor(stage);
+    const slots = new Set(items.map(item => item.slot));
+    assert.equal(slots.size, items.length, stage.id);
+    assert.ok(slots.has('weapon'), stage.id);
+    for (const item of items) {
+      assert.ok(Number.isInteger(item.icon), item.name);
+      assert.equal(item.mods.length, item.modsEn.length, item.name);
+      if (item.unique) assert.ok(item.mods.length && item.wiki, item.name);
+    }
+  }
+  const mapping = equipmentFor(stages.find(stage => stage.id === 'barrera'));
+  const weapon = mapping.find(item => item.slot === 'weapon');
+  assert.ok(weapon.mods.some(mod => mod.includes('daño físico')));
+  assert.ok(weapon.mods.some(mod => mod.includes('habilidades de proyectiles')));
 });
 
 test('se conserva solo el progreso válido y los nombres se buscan sin tildes', () => {

@@ -1,0 +1,2138 @@
+{
+  "atlas": {
+    "columns": 10,
+    "rows": 9,
+    "count": 89
+  },
+  "skillIcons": {
+    "Permafrost_Bolts": 0,
+    "Fragmentation_Rounds": 1,
+    "Freezing_Mark": 3,
+    "Frost_Bomb": 10,
+    "Thunderstorm": 5,
+    "Crossbow_Shot": 8,
+    "Herald_of_Ice": 4,
+    "Shard_Scavenger": 6,
+    "Eternal_Rage": 2,
+    "Wind_Dancer": 9,
+    "Supporting_Fire": 11,
+    "Sorcery_Ward": 12,
+    "Ice_Bite_I": 69,
+    "Ice_Bite_II": 69,
+    "Elemental_Armament_I": 79,
+    "Elemental_Armament_II": 79,
+    "Concentrated_Area": 60,
+    "Magnified_Area_I": 70,
+    "Magnified_Area_II": 70,
+    "Brutality_I": 57,
+    "Bidding_I": 55,
+    "Freeze": 68,
+    "Elemental_Focus": 63,
+    "Prolonged_Duration_I": 73,
+    "Prolonged_Duration_II": 73,
+    "Eternal_Mark": 78,
+    "Blazing_Critical": 56,
+    "Cold_Attunement": 54,
+    "Precision_I": 74,
+    "Projectile_Acceleration_I": 67,
+    "Ricochet_II": 77,
+    "Oil_Grenade": 7,
+    "Potent_Exposure": 76,
+    "Deep_Freeze": 62,
+    "Charged_Mark": 58,
+    "Close_Combat_II": 59,
+    "Rageforged_II": 75,
+    "Compressed_Duration_II": 71,
+    "Expanse": 65,
+    "Embitter": 64,
+    "Lightning_Exposure": 72,
+    "Precision_II": 74,
+    "Execute_II": 66
+  },
+  "variants": {
+    "Act 1": [
+      {
+        "slot": "weapon",
+        "name": "Ballesta barnizada",
+        "en": "Varnished Crossbow",
+        "level": 16,
+        "unique": false,
+        "mods": [
+          "Agrega de 1 a 4 de daño de rayo",
+          "Ganas 4 de vida por enemigo eliminado",
+          "+21 de precisión",
+          "Aumenta 36% · daño elemental con ataques",
+          "Aumenta 10% · radio de luz"
+        ],
+        "modsEn": [
+          "Adds 1 to 4 Lightning Damage",
+          "Gain 4 Life per enemy killed",
+          "+21 to Accuracy Rating",
+          "36% increased Elemental Damage with Attacks",
+          "10% increased Light Radius"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Varnished_Crossbow",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3TQUWrDMBAE0LvMtwmR11EkXaWEoDjbInAtI8lNg9m7l9Q_Lqr_JIbHLLMgF1_mDLcgTiXEEQ6Z-zn528CQ5jfPcG8LynNiOPjxjgbvYSic1iDc4cDf0xD6UA4vcCUibeyRqEODLz_M_Gr4DCOcEmn-N9qejFXK1KbbM9oqS213rkm732POHVmjTWVI7xnV6vW8U4XUUeQil80k61TXzX_z7H3hj5iefxZ_sJ_ieOhTzPkWHxARkZ8BAJHtsM2cAQAA",
+        "icon": 85
+      },
+      {
+        "slot": "ring1",
+        "name": "Anillo de hierro",
+        "en": "Iron Ring",
+        "level": null,
+        "unique": false,
+        "mods": [
+          "+5 de inteligencia",
+          "+15 de maná máximo"
+        ],
+        "modsEn": [
+          "+5 to Intelligence",
+          "+15 to maximum Mana"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Iron_Ring",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_2yP0YqDMBBF_-U-B0lWA7v5lUUkjVMJpIkksVRk_r1YXyzt2wyHw5nZUKqtS4HZkObqU4RBIbdkewkEFi9eYP431HUmGNg4QuDqQ6V8AD_CgB5z8M7XZheG9udXd-pPKgjcbVhoD9x8hNHM4quipJZK6q7tPhylmXvuT9XjmuG0n0ZnK00pr29PWeeolJTXJvs4gZmZnwMArQNxvP4AAAA",
+        "icon": 81
+      },
+      {
+        "slot": "helm",
+        "name": "Máscara cubreboca",
+        "en": "Face Mask",
+        "level": 10,
+        "unique": false,
+        "mods": [
+          "+6% a resistencia al fuego",
+          "Regenera 1 de vida por segundo",
+          "+6 de maná máximo",
+          "Aumenta 21% · evasión y escudo de energía"
+        ],
+        "modsEn": [
+          "+6% to Fire Resistance",
+          "1 Life Regeneration per second",
+          "+6 to maximum Mana",
+          "21% increased Evasion and Energy Shield"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Face_Mask",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_4yQ4WqEMBCE32V-ixhzHppXKYekum0DMZFkU3rIvnux9oflKNyvnWWY_djZkNlyyTAb4souBhhkmkqyr54g1Y-fYV428H0lGNgwo8Kb80zpMNwMgzVTmWN9jJEjWz-Sp4XCrhJll9mGiVDh0_pCO3FxAeYqUv3eoK_Vu8lxvUNHrduu73XTXh8y6r-MarpGNd1FX57nqGEYlNJ9-5hplchNbqd3jxrG036Sk2V6j-n-p02bllhS_UF-IYaIiHwPAGfRCqN2AQAA",
+        "icon": 32
+      },
+      {
+        "slot": "body",
+        "name": "Cota de malla",
+        "en": "Chain Mail",
+        "level": 1,
+        "unique": false,
+        "mods": [
+          "+6% a resistencia al frío",
+          "+6% a resistencia al rayo",
+          "De 1 a 3 de daño físico de espinas",
+          "+9 de armadura",
+          "+6 de evasión"
+        ],
+        "modsEn": [
+          "+6% to Cold Resistance",
+          "+6% to Lightning Resistance",
+          "1 to 3 Physical Thorns damage",
+          "+9 to Armour",
+          "+6 to Evasion Rating"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Chain_Mail",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3SQ0Wq0MBCF3-Vci6iru9m8ys8i-eO0DcREkknpIvPuxdoLi-zVnOHwzWHOisyGS4ZeERd2MUAjky3J_PcEqX78DP1vBT8XgoYJEyq8Oc-UdsNN0FgylSnW-xg5svEjeZopbCpRdplNsIQKn8YX2hJnF6DbTqT6PUJfi3fWcb2ljp1SbXdXN9WcoVfMpVf9dbgNTXti7q-Y4dL0Q9OrE3EVecjj8OxewnjYD9IapveYnn-6NGmOJdX2gzJDRES-BwA_wShicwEAAA",
+        "icon": 19
+      },
+      {
+        "slot": "amulet",
+        "name": "Amuleto de jade",
+        "en": "Jade Amulet",
+        "level": 8,
+        "unique": false,
+        "mods": [],
+        "modsEn": [],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Jade_Amulet",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_1SNQQrCQAxF7_LXxQPMVaRIjFEKY1OSzGIYcndRN9Pdf7wPb8CDojnKgB6x6Y4CF25G9yrI5ecd5ToQ_RAU0P7AgudWQ-wr1lwn_N9uE0-TKeSl1k81YhZ3tX6hd6sSyMzMzwAgrJc7mQAAAA",
+        "icon": 14
+      },
+      {
+        "slot": "ring2",
+        "name": "Anillo de hierro",
+        "en": "Iron Ring",
+        "level": null,
+        "unique": false,
+        "mods": [
+          "Ganas 2 de maná por enemigo eliminado",
+          "+15 de maná máximo"
+        ],
+        "modsEn": [
+          "Gain 2 Mana per enemy killed",
+          "+15 to maximum Mana"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Iron_Ring",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_2yPXaqDMBBG9_I9BzH-XC_ZShFJ41QCaSJJLBWZvRfri6V9m-FwODMbUtZ5SVAbwpxt8FBIZJaor47A4s0T1GVDXmeCgvYjBG7WZYoHsCMU6Dk7a2wudmGQ9d9_1UnZSQg8tFtoL9yth6qYxW-nbEtZtk3dfDmyZe65P2WPc4bTfhqNzjSFuH58pY2hlEJci2j9BGZmfg0AnHIZyv8AAAA",
+        "icon": 81
+      },
+      {
+        "slot": "gloves",
+        "name": "Brazales firmes",
+        "en": "Firm Bracers",
+        "level": 11,
+        "unique": false,
+        "mods": [
+          "Aumenta 6% · rareza de los objetos encontrados",
+          "+20 de vida máxima",
+          "Agrega de 2 a 4 de daño físico a los ataques",
+          "+18 de evasión"
+        ],
+        "modsEn": [
+          "6% increased Rarity of Items found",
+          "+20 to maximum Life",
+          "Adds 2 to 4 Physical Damage to Attacks",
+          "+18 to Evasion Rating"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Firm_Bracers",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3TQ3WrDMAwF4Hc516E4ttPafpVRipdqxeDGwT9lJejdR9ebjCx3EocPcbSgVF9bgVuQ5hrSBIdCY8v-MxK4-80L3MeC-pwJDn66osNXiJXyOwhXOND3HMMY6uEFLsr2J21sryU6PHxs9LpwDxPckbn730hrlT4JrTZGil0klBysOBqzRXtmUEIPQm9Fb5jPfF61e7e-rPbVOPpKt5Sff57n8z21fLjF9KACZmb-GQBIkbTBZQEAAA",
+        "icon": 27
+      },
+      {
+        "slot": "belt",
+        "name": "Cinturón de lino",
+        "en": "Linen Belt",
+        "level": null,
+        "unique": false,
+        "mods": [
+          "+9 de fuerza"
+        ],
+        "modsEn": [
+          "+9 to Strength"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Linen_Belt",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_1SO0QqDMAxF_-U-izgow_VXhkit2Qh0Vpo4JpJ_H84X95ZwuOfeDaJBF4HfkGflPMFDKC4lDIlg1Y8L_H2DrjPBI0wjKjw4KZUD8AgP-syJI2u9B3rXtI27tFfnUOEd0kJ7w4sn-JtZZ93JcJj70386Y1B65rL-DQwxkkguaz1QUpiZ2XcADRKuncoAAAA",
+        "icon": 37
+      },
+      {
+        "slot": "boots",
+        "name": "Escarpes de malla",
+        "en": "Mail Sabatons",
+        "level": 6,
+        "unique": false,
+        "mods": [
+          "+10 de vida máxima",
+          "Regenera 1 de vida por segundo",
+          "+15 de maná máximo",
+          "Aumenta 10% · velocidad de movimiento"
+        ],
+        "modsEn": [
+          "+10 to maximum Life",
+          "1 Life Regeneration per second",
+          "+15 to maximum Mana",
+          "10% increased Movement Speed"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Mail_Sabatons",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3TQ0WrDMAwF0H-5z6EoVry0_pVRipt6w5DGwZbHStC_j64vGVneJC4HcbWgiJda4BakWWKa4FDCULO_jgHa_OYF7n2BPOYABz_d0OAjjhLyK4g3OITveYxDlMMTXNicTtz11DEafPmxhueFe5zgWlJt_kds7PHIZN62aM-0ZKkl23G3NXYPGWPJMve23yJSPet5VfBV_LLaV-PgJXym_PjzP5_vqebDNSUpUFXVnwEAroEm-mcBAAA",
+        "icon": 25
+      },
+      {
+        "slot": "flask0",
+        "name": "Frasco de vida mediano",
+        "en": "Medium Life Flask",
+        "level": 4,
+        "unique": false,
+        "mods": [],
+        "modsEn": [],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Medium_Life_Flask",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_1SNQQoCMQxF7_LXgwfIVWSQOKZSDNPSpItScndRN3X3H-_DmzBn7waaKNVzOUEwOXrjuwpi-3oDXSd8VAGBzwc2pKwu7SP22Bf83W4LL_Ngl2dp46-WlO110ZwEERHxHgBzwtubkwAAAA",
+        "icon": 46
+      },
+      {
+        "slot": "charm0",
+        "name": "Vial de zafiro",
+        "en": "Sapphire Charm",
+        "level": 5,
+        "unique": false,
+        "mods": [],
+        "modsEn": [],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Sapphire_Charm",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_wBfAKD_eyJzdGF0dXMiOnsib3B0aW9uIjoic2VjdXJhYmxlIn0sInR5cGUiOiJTYXBwaGlyZSBDaGFybSIsInN0YXRzIjpbeyJ0eXBlIjoiYW5kIiwiZmlsdGVycyI6W119XX0DAB7XA41fAAAA",
+        "icon": 42
+      },
+      {
+        "slot": "flask1",
+        "name": "Frasco de maná mediano",
+        "en": "Medium Mana Flask",
+        "level": 4,
+        "unique": false,
+        "mods": [],
+        "modsEn": [],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Medium_Mana_Flask",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_1SNQQoCMQxF7_LXgwfIVWSQOKZSrG1p0kUpubuom87uP96HN6HG1hU0UarFkkFQOXrjexL49vMKuk7YqAIC5wc2hJhM2lfsvi_4v90WXubBJs_SxqkWEuvr8ubMcHf3zwDzNGvokwAAAA",
+        "icon": 51
+      }
+    ],
+    "Act 2": [
+      {
+        "slot": "weapon",
+        "name": "Ballesta de aleación",
+        "en": "Alloy Crossbow",
+        "level": 26,
+        "unique": false,
+        "mods": [
+          "Agrega de 1 a 4 de daño de rayo",
+          "Aumenta 8% · velocidad de ataque",
+          "+10 de precisión",
+          "Aumenta 80% · daño físico",
+          "+16 de precisión",
+          "+1.01% de probabilidad de golpe crítico",
+          "Aumenta 5% · radio de luz"
+        ],
+        "modsEn": [
+          "Adds 1 to 4 Lightning Damage",
+          "8% increased Attack Speed",
+          "+10 to Accuracy Rating",
+          "80% increased Physical Damage",
+          "+16 to Accuracy Rating",
+          "+1.01% to Critical Hit Chance",
+          "5% increased Light Radius"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Alloy_Crossbow",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_5SRwWrrMBRE_2XWJki6lizpVx4hKI5eEbiWseSmwdx_L2k2Lq4X3UkMh8PMXVFqqEuBX5GnmvIIjxL7ZQ7XIYKb77zA_1tRH1OERxhvaPA_DTXOryDd4BE_pyH1qZ6ewIWIjHWCqEWDjzAs8Wl4TyO8ZG5-ZZQUwnSG9A6xR4hx0pFqu71FmSNGauEktUrZvUccQVpa5VRn_lBHKkPGaev2fTTzmc-bEV_jXjb_zbMPNb7l-fHjRvcYpjye-jmXcs13MDPz1wBsGv7MzgEAAA",
+        "icon": 86
+      },
+      {
+        "slot": "ring1",
+        "name": "Anillo de hierro",
+        "en": "Iron Ring",
+        "level": null,
+        "unique": false,
+        "mods": [
+          "+5 de inteligencia",
+          "+15 de maná máximo"
+        ],
+        "modsEn": [
+          "+5 to Intelligence",
+          "+15 to maximum Mana"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Iron_Ring",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_2yP0YqDMBBF_-U-B0lWA7v5lUUkjVMJpIkksVRk_r1YXyzt2wyHw5nZUKqtS4HZkObqU4RBIbdkewkEFi9eYP431HUmGNg4QuDqQ6V8AD_CgB5z8M7XZheG9udXd-pPKgjcbVhoD9x8hNHM4quipJZK6q7tPhylmXvuT9XjmuG0n0ZnK00pr29PWeeolJTXJvs4gZmZnwMArQNxvP4AAAA",
+        "icon": 81
+      },
+      {
+        "slot": "helm",
+        "name": "Corona con cuernos",
+        "en": "Horned Crown",
+        "level": 10,
+        "unique": false,
+        "mods": [
+          "+4% a resistencia al caos",
+          "+11% a resistencia al frío",
+          "+11% a resistencia al rayo",
+          "Aumenta 27% · armadura y escudo de energía"
+        ],
+        "modsEn": [
+          "+4% to Chaos Resistance",
+          "+11% to Cold Resistance",
+          "+11% to Lightning Resistance",
+          "27% increased Armour and Energy Shield"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Horned_Crown",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_2SQ4UrEMBCE32V-l6Jp77R5FTnK2q4aSJOQbMSj7LtLrXA97lcmDN_M7q4oQlIL7IqYxMUAi8JTzfTuGdr8-QX2bYVcE8OCwowGH84L591wMyz4J3k3OWk3YDSD6frXszkNaPBNvvLWsLgA26s2_0wqXOfY7s8oUciP7HnhsKnMxRWhMPFDhjG3kPvirjPPZzM89adH6EX1opfD7PtO4-F_kBMJf8Z8vTsN5SXW3H6xX1igqqq_AwAQnILhQwEAAA",
+        "icon": 33
+      },
+      {
+        "slot": "body",
+        "name": "Jubón de ocultamiento",
+        "en": "Shrouded Vest",
+        "level": 16,
+        "unique": false,
+        "mods": [
+          "+30 de vida máxima",
+          "+34 de Espíritu",
+          "+11% a resistencia al frío",
+          "+5 de destreza",
+          "+50 a umbral de aturdimiento"
+        ],
+        "modsEn": [
+          "+30 to maximum Life",
+          "+34 to Spirit",
+          "+11% to Cold Resistance",
+          "+5 to Dexterity",
+          "+50 to Stun Threshold"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Shrouded_Vest",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3SR4WqFMAyF3yW_RVr1qu2rjIt0NdsKtZU2HbtI3n04f8zh7q-ccPhy4GSDTIZKBr1BXMnFABoy2pLMq0fg6sfPoF82oMeKoMGEGSp4c54wHYabQQN-rd5ZR_UOTG2jVNsNomuhgk_jC-4JiwugW8Fc_Q-pUTadGIb-CnW_0JqxzLE-xkSRjJ_Q44JhVwmzy2SCxcsRKZ8mN70chWy7a_LtGaPkbejVKJorIpjvfD-VdJQ3nfaTtIbwPabHnx-YtMSSavuBmYCZmb8HADBKSQGrAQAA",
+        "icon": 17
+      },
+      {
+        "slot": "amulet",
+        "name": "Amuleto de ámbar",
+        "en": "Amber Amulet",
+        "level": 8,
+        "unique": false,
+        "mods": [
+          "+34 de Espíritu",
+          "+9 de fuerza"
+        ],
+        "modsEn": [
+          "+34 to Spirit",
+          "+9 to Strength"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Amber_Amulet",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_2yP3WqAMAxG3-W7LqKz-NNXGSJdzUahWmnTMZG8-3DeOLa7hMPhJCcyWy4Z5kTc2ccNBplcSfYtEET98AzzeoKPnWBgtwUK7z4wpRv4BQb0tQfvPFeXMLfj0Lzouu87KHzaUOgqrH6DabWI-lfS9VDrZui0_iONIpNMj-x9zvzYH6OzTB8xHb--ss5RzjEdlV1LIIaIiHwPAH8sXVMBAQAA",
+        "icon": 13
+      },
+      {
+        "slot": "ring2",
+        "name": "Anillo de zafiro",
+        "en": "Sapphire Ring",
+        "level": 12,
+        "unique": false,
+        "mods": [
+          "Ganas 10 de vida por enemigo eliminado",
+          "Agrega de 1 a 3 de daño físico a los ataques",
+          "+33 de precisión",
+          "Agrega de 1 a 2 de daño de frío a los ataques",
+          "Roba como vida un 5% del daño físico de ataque"
+        ],
+        "modsEn": [
+          "Gain 10 Life per enemy killed",
+          "Adds 1 to 3 Physical Damage to Attacks",
+          "+33 to Accuracy Rating",
+          "Adds 1 to 2 Cold damage to Attacks",
+          "Leech 5% of Physical Attack Damage as Life"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Sapphire_Ring",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_4zQUWrDMBAE0LvMtwmyZcmSrlJCUJVtELiWkeRSY_buJc2PixvI3y7DY2A2lOrrUuA2pLnGNMGhUFiyfx8J3PzmBe5tQ11ngoOfrmjwEcdK-RHEKxzoex5jiPV0BxeprTK2bU2PBl9-XOje8BknuFYwN_8jITtlhTbmiJ4ZI-QgBy3bA5HymemFHoTu-q5_vadTarBaWXEsUsxnPu8meUx12f27M_hKt5TXP4v7EKiUlNdTjtMNzMz8MwBoB8E5mwEAAA",
+        "icon": 83
+      },
+      {
+        "slot": "gloves",
+        "name": "Brazaletes antiguos",
+        "en": "Aged Cuffs",
+        "level": 16,
+        "unique": false,
+        "mods": [
+          "Ganas 6 de maná por enemigo eliminado",
+          "+6% a resistencia al fuego",
+          "Agrega de 2 a 4 de daño físico a los ataques",
+          "+5 de inteligencia"
+        ],
+        "modsEn": [
+          "Gain 6 Mana per enemy killed",
+          "+6% to Fire Resistance",
+          "Adds 2 to 4 Physical Damage to Attacks",
+          "+5 to Intelligence"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Aged_Cuffs",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3yQ4WqEMBCE32V-ixitnpdXKYekuj0CMZFkc_SQffdi7Q8PaX9lwvDt7M6KxIZzgl4RFrbBQyPRmKP5cAQpfvwE_b6CnwtBw_gJBT6tY4q7YSdo0Nfi7Gi53IBBNV1fX5S6KBR4GJdpS5ith-5Eil9mSZSnUO7PwIGNG8jRTH5TkZJNbPxI_814zW2qpm6vVdf3J6b-k6n79k1dq_OqrchNbodj9xKGw_8gR8N0D_H50qWJc8ixvLvwoAQREfkeAFyDjXd0AQAA",
+        "icon": 29
+      },
+      {
+        "slot": "belt",
+        "name": "Cinturón de lino",
+        "en": "Linen Belt",
+        "level": null,
+        "unique": false,
+        "mods": [
+          "+9 de fuerza"
+        ],
+        "modsEn": [
+          "+9 to Strength"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Linen_Belt",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_1SO0QqDMAxF_-U-izgow_VXhkit2Qh0Vpo4JpJ_H84X95ZwuOfeDaJBF4HfkGflPMFDKC4lDIlg1Y8L_H2DrjPBI0wjKjw4KZUD8AgP-syJI2u9B3rXtI27tFfnUOEd0kJ7w4sn-JtZZ93JcJj70386Y1B65rL-DQwxkkguaz1QUpiZ2XcADRKuncoAAAA",
+        "icon": 37
+      },
+      {
+        "slot": "boots",
+        "name": "Escarpes de malla",
+        "en": "Mail Sabatons",
+        "level": 6,
+        "unique": false,
+        "mods": [
+          "+10 de vida máxima",
+          "Regenera 1 de vida por segundo",
+          "+15 de maná máximo",
+          "Aumenta 10% · velocidad de movimiento"
+        ],
+        "modsEn": [
+          "+10 to maximum Life",
+          "1 Life Regeneration per second",
+          "+15 to maximum Mana",
+          "10% increased Movement Speed"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Mail_Sabatons",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3TQ0WrDMAwF0H-5z6EoVry0_pVRipt6w5DGwZbHStC_j64vGVneJC4HcbWgiJda4BakWWKa4FDCULO_jgHa_OYF7n2BPOYABz_d0OAjjhLyK4g3OITveYxDlMMTXNicTtz11DEafPmxhueFe5zgWlJt_kds7PHIZN62aM-0ZKkl23G3NXYPGWPJMve23yJSPet5VfBV_LLaV-PgJXym_PjzP5_vqebDNSUpUFXVnwEAroEm-mcBAAA",
+        "icon": 25
+      },
+      {
+        "slot": "flask0",
+        "name": "Frasco de vida gigante",
+        "en": "Giant Life Flask",
+        "level": 23,
+        "unique": false,
+        "mods": [
+          "Aumenta 23% · cargas obtenidas",
+          "Aumenta 46% · cantidad recuperada"
+        ],
+        "modsEn": [
+          "23% increased Charges gained",
+          "46% increased Amount Recovered"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Giant_Life_Flask",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_2yP0QqCQBBF_-U-L6Kuae6vhMimYyxtKu4Yicy_h_li1NsMh8OZWRHY8hxgVgwju6GHQaBmnuzVE0R9eIC5rOBlJBjYvoVC5zzTtAPXwoBeo3eN42gTap2U-TnVpzKBwtP6mbbCw_UwqRZRf6UijnVS6CL7cbJcpJLqkN3PqQ_7YWws022Ylq-vOm_DPfKuI4iIyHsAQ-hw1fsAAAA",
+        "icon": 47
+      },
+      {
+        "slot": "charm0",
+        "name": "Aire de las montañas",
+        "en": "Breath of the Mountains",
+        "level": null,
+        "unique": true,
+        "mods": [
+          "Se activa al recibir un golpe que inflige daño de frío.",
+          "Gasta entre 10 y 15% menos cargas por activación.",
+          "Te da una carga de poder cuando se activa."
+        ],
+        "modsEn": [
+          "Triggers when you take Cold Damage from a hit.",
+          "Uses 10–15% fewer Charges.",
+          "Grants a Power Charge on use."
+        ],
+        "note": "Talismán orientado al frío. Es un ejemplo de la ruta de Pohx; un talismán que resuelva un estado alterado puede ser más útil si estás empezando.",
+        "wiki": "https://poe2db.tw/sp/Breath_of_the_Mountains",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_1SOwQrCMBBEfyXMOV-Qo3e_QIqsuqWBuqnJ7qGE_XepXtLbPOYxTEdTUmtIHWXTXAQJjZ9W6bEyPELozUi4VCZdQpmDLhyuxUQpS0P8DTSkW4fu26GSvBAx51W5HsXk04B_7T7wECvVrPvpjEn-GMPd3b8DAPreZQauAAAA",
+        "icon": 44,
+        "base": "Vial de zafiro",
+        "baseEn": "Sapphire Charm"
+      },
+      {
+        "slot": "charm1",
+        "name": "Vial de deshielo",
+        "en": "Thawing Charm",
+        "level": 12,
+        "unique": false,
+        "mods": [],
+        "modsEn": [],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Thawing_Charm",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_wBeAKH_eyJzdGF0dXMiOnsib3B0aW9uIjoic2VjdXJhYmxlIn0sInR5cGUiOiJUaGF3aW5nIENoYXJtIiwic3RhdHMiOlt7InR5cGUiOiJhbmQiLCJmaWx0ZXJzIjpbXX1dfQMAyeX8Xl4AAAA",
+        "icon": 43
+      },
+      {
+        "slot": "flask1",
+        "name": "Frasco de maná mediano",
+        "en": "Medium Mana Flask",
+        "level": 4,
+        "unique": false,
+        "mods": [],
+        "modsEn": [],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Medium_Mana_Flask",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_1SNQQoCMQxF7_LXgwfIVWSQOKZSrG1p0kUpubuom87uP96HN6HG1hU0UarFkkFQOXrjexL49vMKuk7YqAIC5wc2hJhM2lfsvi_4v90WXubBJs_SxqkWEuvr8ubMcHf3zwDzNGvokwAAAA",
+        "icon": 51
+      }
+    ],
+    "Act 3": [
+      {
+        "slot": "weapon",
+        "name": "Ballesta de construcción",
+        "en": "Construct Crossbow",
+        "level": 38,
+        "unique": false,
+        "mods": [
+          "Ganas 10 de vida por enemigo eliminado",
+          "+14% de bonificación de daño crítico",
+          "Agrega de 11 a 17 de daño de frío",
+          "Aumenta 65% · daño físico",
+          "Agrega de 8 a 14 de daño físico",
+          "+3 a nivel de todas las habilidades de proyectiles"
+        ],
+        "modsEn": [
+          "Gain 10 Life per enemy killed",
+          "+14% to Critical Damage Bonus",
+          "Adds 11 to 17 Cold Damage",
+          "65% increased Physical Damage",
+          "Adds 8 to 14 Physical Damage",
+          "+3 to Level of all Projectile Skills"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Construct_Crossbow",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3TRTWrDMBAF4Lu8tQn6t6SrlBAURy0C1zKW3DSYuXtJs3FRvZvh8THwZkOpoa4FfkOea8oTPEoc1iVcxwjqfvMC_7ahPuYIjzDd0OE9jTUuryDd4BG_5zENqZ6e4CKN09ZxbhU6fIVxjc8Ln2mC54yo-xcJ45SywmjdInWEOJM9d7JnrkX8EGnmuFRC2AYZfYicYtboXvMG2UMjmJCMm142RhKd6bxr8tXwZbfvxiHU-JGXx59H3WOY83QallzKNd9BREQ_AwBPDp6g0wEAAA",
+        "icon": 88
+      },
+      {
+        "slot": "ring1",
+        "name": "Anillo de topacio",
+        "en": "Topaz Ring",
+        "level": 16,
+        "unique": false,
+        "mods": [
+          "Aumenta 12% · rareza de los objetos encontrados",
+          "+13 de fuerza",
+          "+17 de destreza",
+          "+39 de evasión",
+          "Aumenta 15% · daño de fuego"
+        ],
+        "modsEn": [
+          "12% increased Rarity of Items found",
+          "+13 to Strength",
+          "+17 to Dexterity",
+          "+39 to Evasion Rating",
+          "15% increased Fire Damage"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Topaz_Ring",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3TQ3WqEMBAF4Hc517LkZ9Qkr1KWJc2mS8CqJLFUZN69bPfGYr2b4fBx4Gwo1delwG2Y5pqmEQ4lhiX79yGCm9-8wL1tqOsc4eDHOxp8pKHG_ArSHQ7xex5SSPXyBDdtZU_GSlJo8OWHJT4bPtMIJxVz8y8iYQRJ0xEdkT5DWnXSCKmpO6L-DClJJK0SbXtA2p422U6p3ghrjk0t85Wvu1lec912_-4MvsbHlNc_q_sQYilTXi85jQ8wM_PPAHOsX7qfAQAA",
+        "icon": 84
+      },
+      {
+        "slot": "helm",
+        "name": "Corona con cuernos",
+        "en": "Horned Crown",
+        "level": 10,
+        "unique": false,
+        "mods": [
+          "+4% a resistencia al caos",
+          "+11% a resistencia al frío",
+          "+11% a resistencia al rayo",
+          "Aumenta 27% · armadura y escudo de energía"
+        ],
+        "modsEn": [
+          "+4% to Chaos Resistance",
+          "+11% to Cold Resistance",
+          "+11% to Lightning Resistance",
+          "27% increased Armour and Energy Shield"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Horned_Crown",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_2SQ4UrEMBCE32V-l6Jp77R5FTnK2q4aSJOQbMSj7LtLrXA97lcmDN_M7q4oQlIL7IqYxMUAi8JTzfTuGdr8-QX2bYVcE8OCwowGH84L591wMyz4J3k3OWk3YDSD6frXszkNaPBNvvLWsLgA26s2_0wqXOfY7s8oUciP7HnhsKnMxRWhMPFDhjG3kPvirjPPZzM89adH6EX1opfD7PtO4-F_kBMJf8Z8vTsN5SXW3H6xX1igqqq_AwAQnILhQwEAAA",
+        "icon": 33
+      },
+      {
+        "slot": "body",
+        "name": "Cota de malla cubierta",
+        "en": "Cloaked Mail",
+        "level": 26,
+        "unique": false,
+        "mods": [
+          "+8% a resistencia al caos",
+          "+60 de vida máxima",
+          "De 5 a 7 de daño físico de espinas",
+          "+17 de armadura",
+          "+15 de evasión",
+          "Aumenta 21% · armadura y evasión",
+          "+50 a umbral de aturdimiento",
+          "Reduce 36% · duración de las quemaduras sobre ti"
+        ],
+        "modsEn": [
+          "+8% to Chaos Resistance",
+          "+60 to maximum Life",
+          "5 to 7 Physical Thorns damage",
+          "+17 to Armour",
+          "+15 to Evasion Rating",
+          "21% increased Armour and Evasion",
+          "+50 to Stun Threshold",
+          "36% reduced Ignite Duration on you"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Cloaked_Mail",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3TS3WrDMAwF4HfRdSi2_Cf7VUYpXupthjQJiTNWgt59dL3JcH1nIz4O6GiHtcSyrRB2mOaSpxECrKnflvg-JODub75CeNuh3OcEAeJ4hQ4-8lDS8hzkKwRIP_OQ-1xOD3BBj0qTReOhg-84bOmRcMsjBGLuXhqF3ivthFaVsaKFkEiiJ0eiQqYZpElb44yQlZGuhYwS2ghNNWnmoDZSC7RoKoSyhbw0znoSWBnTXIInq7wTL3agLPOZz4e-nj1eDv_Ds48lfU7L_d85xOU2bcup_0prAWZm_h0AU-nRjzYCAAA",
+        "icon": 21
+      },
+      {
+        "slot": "amulet",
+        "name": "Amuleto de ámbar",
+        "en": "Amber Amulet",
+        "level": 8,
+        "unique": false,
+        "mods": [
+          "+34 de Espíritu",
+          "+9 de fuerza"
+        ],
+        "modsEn": [
+          "+34 to Spirit",
+          "+9 to Strength"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Amber_Amulet",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_2yP3WqAMAxG3-W7LqKz-NNXGSJdzUahWmnTMZG8-3DeOLa7hMPhJCcyWy4Z5kTc2ccNBplcSfYtEET98AzzeoKPnWBgtwUK7z4wpRv4BQb0tQfvPFeXMLfj0Lzouu87KHzaUOgqrH6DabWI-lfS9VDrZui0_iONIpNMj-x9zvzYH6OzTB8xHb--ss5RzjEdlV1LIIaIiHwPAH8sXVMBAQAA",
+        "icon": 13
+      },
+      {
+        "slot": "ring2",
+        "name": "Anillo de amatista",
+        "en": "Amethyst Ring",
+        "level": 20,
+        "unique": false,
+        "mods": [
+          "+6% a resistencia al fuego",
+          "+21% a resistencia al frío",
+          "Agrega de 6 a 10 de daño de fuego a los ataques",
+          "+13 de destreza",
+          "+52 de evasión"
+        ],
+        "modsEn": [
+          "+6% to Fire Resistance",
+          "+21% to Cold Resistance",
+          "Adds 6 to 10 Fire damage to Attacks",
+          "+13 to Dexterity",
+          "+52 to Evasion Rating"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Amethyst_Ring",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3SQXWrEMAyE76LnEGI7P62vUpbgOupi8NrBUkpD0N1Lmj5kCfukEcOnQbMBseOFwG6QZw45gQVCvxT3GRGk-vMJ7McGvM4IFlyaoIKvEBnLYYQJLMyEy5TrY4yc2cURIz4w7aogBWKXPEIF3y4uuCc-QgKrB5Hq_wj-zDH4wPWeOqpuMMo0Q99eoP4VY3Sv3hpl2v7CKPMK0qpt1btuuu4CdVrkJrfTw0cR42k_Se8Y77msT30675Eol7UuId1BRER-BwB_KCvNeQEAAA",
+        "icon": 80
+      },
+      {
+        "slot": "gloves",
+        "name": "Brazaletes de oro",
+        "en": "Goldcast Cuffs",
+        "level": 33,
+        "unique": false,
+        "mods": [
+          "+40 de vida máxima",
+          "+11% a resistencia al fuego",
+          "+16% a resistencia al frío",
+          "+17 de destreza",
+          "+6 de armadura",
+          "+5 de escudo de energía máximo",
+          "Aumenta 14% · armadura y escudo de energía"
+        ],
+        "modsEn": [
+          "+40 to maximum Life",
+          "+11% to Fire Resistance",
+          "+16% to Cold Resistance",
+          "+17 to Dexterity",
+          "+6 to Armour",
+          "+5 to maximum Energy Shield",
+          "14% increased Armour and Energy Shield"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Goldcast_Cuffs",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3TR_2qEMAwH8HfJ33K0tv7qq4xDOs2OQrXSxmOH5N2HczC34l9NCZ98IdkgkaU1gdkgLOTCDAYSDmu07x6Bi-9-AvO2Ab0WBAN2HqGAD-cJ49FwIxjAz8W7wdFtB70qu07pRmgFBTytX3FPmNwMRgvm4gctCdcx3I6np0DW9-hxwnmvIiaXyM4DZkPK5nfI_-RatkIqXWdIXiPd6rpqKiEzVF8ZLapSqEa3VWaqyxxVyrrshM6N1Mx3vp82e2y8P_1P5WAJHyG-_hzOxims8fbw4YkJmJn5awC6tAwK4QEAAA",
+        "icon": 30
+      },
+      {
+        "slot": "belt",
+        "name": "Cinturón de lino",
+        "en": "Linen Belt",
+        "level": null,
+        "unique": false,
+        "mods": [
+          "+9 de fuerza"
+        ],
+        "modsEn": [
+          "+9 to Strength"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Linen_Belt",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_1SO0QqDMAxF_-U-izgow_VXhkit2Qh0Vpo4JpJ_H84X95ZwuOfeDaJBF4HfkGflPMFDKC4lDIlg1Y8L_H2DrjPBI0wjKjw4KZUD8AgP-syJI2u9B3rXtI27tFfnUOEd0kJ7w4sn-JtZZ93JcJj70386Y1B65rL-DQwxkkguaz1QUpiZ2XcADRKuncoAAAA",
+        "icon": 37
+      },
+      {
+        "slot": "boots",
+        "name": "Escarpes fortificados",
+        "en": "Stacked Sabatons",
+        "level": 33,
+        "unique": false,
+        "mods": [
+          "+20 de vida máxima",
+          "Regenera 2.1 de vida por segundo",
+          "+5 de fuerza",
+          "Aumenta 20% · velocidad de movimiento",
+          "+47 de armadura",
+          "+42 de evasión",
+          "+73 a umbral de aturdimiento"
+        ],
+        "modsEn": [
+          "+20 to maximum Life",
+          "2.1 Life Regeneration per second",
+          "+5 to Strength",
+          "20% increased Movement Speed",
+          "+47 to Armour",
+          "+42 to Evasion Rating",
+          "+73 to Stun Threshold"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Stacked_Sabatons",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_5TRwWrEIBAG4HeZc1gmOhONr1KWxc3aImRjiKZ0CfPuZbuXFJtDb8rPh878G-Tiy5rBbZDmEtMEDnIY1sVfxwDS_OQZ3NsG5TEHcOCnGzTwHscSllcQb-AgfM1jHGI5PcFFq77XZJA0NPDpxzU8X7jHCZxCkeZvpBVbq1F1NToyhBaptR1RZfjIKMXIWhs2__kcWerYMLYVInOEWCMxkq3J4UB9y6brLarKGC1ylvNu969OLrv77jj4Ej7S8vhVrV_uaV1O15RKBhER-R4ABh5XCAICAAA",
+        "icon": 26
+      },
+      {
+        "slot": "flask0",
+        "name": "Frasco de vida gigantesco",
+        "en": "Gargantuan Life Flask",
+        "level": 40,
+        "unique": false,
+        "mods": [
+          "Aumenta 31% · cargas máximas",
+          "Aumenta 51% · cantidad recuperada"
+        ],
+        "modsEn": [
+          "31% increased maximum Charges",
+          "51% increased Amount Recovered"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Gargantuan_Life_Flask",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_2yP0cqDMAxG3-W7LtJSf5W-yo9Ip3GUdSo2jonk3YfzxrHdJRwOJ9mQ2POS4DaME4dxgEOidpn9JRJEvXmC-9_A60Rw8EMHhT5EpvkAoYMDPacY2sDZLjTGFkWV60JXUHj4uNBeuIcBzhoR9VMqtbamtGX-5fwZkVrqU_Y4pzntp7H1TNdxXj--6qNPtyyGniAiIq8BAA1xwUT7AAAA",
+        "icon": 48
+      },
+      {
+        "slot": "charm0",
+        "name": "Aire de las montañas",
+        "en": "Breath of the Mountains",
+        "level": null,
+        "unique": true,
+        "mods": [
+          "Se activa al recibir un golpe que inflige daño de frío.",
+          "Gasta entre 10 y 15% menos cargas por activación.",
+          "Te da una carga de poder cuando se activa."
+        ],
+        "modsEn": [
+          "Triggers when you take Cold Damage from a hit.",
+          "Uses 10–15% fewer Charges.",
+          "Grants a Power Charge on use."
+        ],
+        "note": "Talismán orientado al frío. Es un ejemplo de la ruta de Pohx; un talismán que resuelva un estado alterado puede ser más útil si estás empezando.",
+        "wiki": "https://poe2db.tw/sp/Breath_of_the_Mountains",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_1SOwQrCMBBEfyXMOV-Qo3e_QIqsuqWBuqnJ7qGE_XepXtLbPOYxTEdTUmtIHWXTXAQJjZ9W6bEyPELozUi4VCZdQpmDLhyuxUQpS0P8DTSkW4fu26GSvBAx51W5HsXk04B_7T7wECvVrPvpjEn-GMPd3b8DAPreZQauAAAA",
+        "icon": 44,
+        "base": "Vial de zafiro",
+        "baseEn": "Sapphire Charm"
+      },
+      {
+        "slot": "charm1",
+        "name": "Vial de deshielo",
+        "en": "Thawing Charm",
+        "level": 12,
+        "unique": false,
+        "mods": [],
+        "modsEn": [],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Thawing_Charm",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_wBeAKH_eyJzdGF0dXMiOnsib3B0aW9uIjoic2VjdXJhYmxlIn0sInR5cGUiOiJUaGF3aW5nIENoYXJtIiwic3RhdHMiOlt7InR5cGUiOiJhbmQiLCJmaWx0ZXJzIjpbXX1dfQMAyeX8Xl4AAAA",
+        "icon": 43
+      },
+      {
+        "slot": "flask1",
+        "name": "Frasco de maná colosal",
+        "en": "Colossal Mana Flask",
+        "level": 30,
+        "unique": false,
+        "mods": [
+          "Aumenta 39% · cargas obtenidas"
+        ],
+        "modsEn": [
+          "39% increased Charges gained"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Colossal_Mana_Flask",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_1SOUaqDUAxE9zLfIvjklZqtFJFUYwm9XsUbS0Wy92L9sX8JhzkzG5KxLQm0YZxMxwhCknaZ-R4Enn15At022DoJCBw7ZOg1mMwH0A4EeU9BW7V8DzRlUV2uf-V_VSDDi8Mie8OgEVRW7rXXJ8Whbk7_6WzZ5DHO68_CPnB65gNHhru7fwYAuRyGvscAAAA",
+        "icon": 52
+      }
+    ],
+    "Act 4 + Tree Respec": [
+      {
+        "slot": "weapon",
+        "name": "Ballesta de construcción",
+        "en": "Construct Crossbow",
+        "level": 38,
+        "unique": false,
+        "mods": [
+          "Ganas 10 de vida por enemigo eliminado",
+          "+14% de bonificación de daño crítico",
+          "Agrega de 11 a 17 de daño de frío",
+          "Aumenta 65% · daño físico",
+          "Agrega de 8 a 14 de daño físico",
+          "+3 a nivel de todas las habilidades de proyectiles"
+        ],
+        "modsEn": [
+          "Gain 10 Life per enemy killed",
+          "+14% to Critical Damage Bonus",
+          "Adds 11 to 17 Cold Damage",
+          "65% increased Physical Damage",
+          "Adds 8 to 14 Physical Damage",
+          "+3 to Level of all Projectile Skills"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Construct_Crossbow",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3TRTWrDMBAF4Lu8tQn6t6SrlBAURy0C1zKW3DSYuXtJs3FRvZvh8THwZkOpoa4FfkOea8oTPEoc1iVcxwjqfvMC_7ahPuYIjzDd0OE9jTUuryDd4BG_5zENqZ6e4CKN09ZxbhU6fIVxjc8Ln2mC54yo-xcJ45SywmjdInWEOJM9d7JnrkX8EGnmuFRC2AYZfYicYtboXvMG2UMjmJCMm142RhKd6bxr8tXwZbfvxiHU-JGXx59H3WOY83QallzKNd9BREQ_AwBPDp6g0wEAAA",
+        "icon": 88
+      },
+      {
+        "slot": "ring1",
+        "name": "Anillo de topacio",
+        "en": "Topaz Ring",
+        "level": 16,
+        "unique": false,
+        "mods": [
+          "+3% a todas las resistencias elementales",
+          "Aumenta 8% · velocidad de regeneración de maná",
+          "+16% a resistencia al rayo",
+          "Agrega de 1 a 4 de daño de rayo a los ataques",
+          "Aumenta 5% · radio de luz"
+        ],
+        "modsEn": [
+          "+3% to all Elemental Resistances",
+          "8% increased Mana Regeneration Rate",
+          "+16% to Lightning Resistance",
+          "Adds 1 to 4 Lightning damage to Attacks",
+          "5% increased Light Radius"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Topaz_Ring",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3SR3WqEMBCF32WuRWrX-JNXKYtM43QJZBPJjKUi8-7FWqjF3atkGL7zwZkVWFBmBrtCmsSnCBaY3JzxPRBo8bNnsG8ryDIRWMA4QgEfPgjlfeFHsDAxzWMq92eQJBgGDGGgQHeK25SJPQtGRwwFfGKYadPefQR7US1-g-hrCt55KTfz0HZ9VbX9S3dCuj_kkfuR95RRNc-8VWvqujbGNGfoKfPaXJredL05MUb1qtdDbXudw2E-fB0K3VJe_l0FnSPmlJcy-3gDVVX9HgBvtVIIvwEAAA",
+        "icon": 84
+      },
+      {
+        "slot": "helm",
+        "name": "Yelmo cerrado",
+        "en": "Closed Helm",
+        "level": 45,
+        "unique": false,
+        "mods": [
+          "+40 de vida máxima",
+          "+16% a resistencia al rayo",
+          "+17 de inteligencia",
+          "+6 de maná máximo",
+          "Aumenta 6% · armadura y evasión"
+        ],
+        "modsEn": [
+          "+40 to maximum Life",
+          "+16% to Lightning Resistance",
+          "+17 to Intelligence",
+          "+6 to maximum Mana",
+          "6% increased Armour and Evasion"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Closed_Helm",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3SR4WqEMBCE32V_iySa3NW8Sjkk1W0biIkkm9JD9t2LtVBbz1-ZMHwzMLtAJkslg1kgzuRiAAMZh5Lsi0fg6tvPYJ4XoPuMYMCGESp4dZ4wbYYbwQB-zt4NjuoV6Num61p1FaqFCj6sL7g2TC6AUYK5-oHmjGWM9fb0FMn6Hj1OGFaVMLtMNgx4CJGX35D_zU9ayU7II3M9Y6TQQgqtWnWATnsapaUSzaXRj5gb33Ybbdv1u_9ODpbwLab7nxPYNMWS6nf0ExIwM_PXAJo9zNGrAQAA",
+        "icon": 35
+      },
+      {
+        "slot": "body",
+        "name": "Armadura de caballero",
+        "en": "Knight Armour",
+        "level": 45,
+        "unique": false,
+        "mods": [
+          "+100 de vida máxima",
+          "+43 de Espíritu",
+          "+16% a resistencia al frío",
+          "Regenera 2.1 de vida por segundo",
+          "+21 de fuerza",
+          "+17 de armadura",
+          "+11 de evasión"
+        ],
+        "modsEn": [
+          "+100 to maximum Life",
+          "+43 to Spirit",
+          "+16% to Cold Resistance",
+          "2.1 Life Regeneration per second",
+          "+21 to Strength",
+          "+17 to Armour",
+          "+11 to Evasion Rating"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Knight_Armour",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3TRwWqEMBCA4XeZsyyJGTWbVymLpDptA9FIEksXmXcv1kMtqadMGD7-w2yQss1rArNBWLILMxhINKzRvnoCrn72CczLBvm5EBiw8wgVvDmfKR4LN4IB-lq8G1y-7aBX9f2usBOooIJP61faC5ObwUghmKv_1V3LGkXXtYVC9YuWROsYbsfT55Ct78nTRPM-RUouZTsPVKbby7KqG62VqMtyfWVQaIFSt4ilkZch1Ng2XSNkgWR3hRolsBGoSyKZH_w4neM4U3_6n8bBZnoP8fnn2jZOYY234YNSBmZm_h4A29MWsxUCAAA",
+        "icon": 22
+      },
+      {
+        "slot": "amulet",
+        "name": "Amuleto nacarado",
+        "en": "Pearlescent Amulet",
+        "level": 30,
+        "unique": false,
+        "mods": [
+          "+38 de Espíritu",
+          "+21% a resistencia al rayo",
+          "+17 de fuerza",
+          "+13 de destreza",
+          "Aumenta 23% · daño de hechizos",
+          "Aumenta 5% · escudo de energía máximo"
+        ],
+        "modsEn": [
+          "+38 to Spirit",
+          "+21% to Lightning Resistance",
+          "+17 to Strength",
+          "+13 to Dexterity",
+          "23% increased Spell Damage",
+          "5% increased maximum Energy Shield"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Pearlescent_Amulet",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3TR0WqFMAwG4HfJtRxsrVr7KuMgXc1GoVqxcUwk7z6cg3koXjUlfEn5u0MiS2sCs0OcyccJDCR062LfAwIXv_0E5m0H2mYEA3YaoIAPHwiXs-EHMIDfc_DO0-MAfdVpIVXZtg0U8GXDiseG0U9gKs1c_KE54TrEx3n0FMmGHgOOOB3VgsknspPDbIgU_0NeN6tSl0roRqkMifYOVbIRuhSVyp8rqjsku1Yp0QrVZUjeI6WlrmWtc1QzP_l5ifaMvL_cL6WzhJ9x2V5-zjqHKcVle9hxDUjAzMw_AwBWb0jo5QEAAA",
+        "icon": 15
+      },
+      {
+        "slot": "ring2",
+        "name": "Anillo de amatista",
+        "en": "Amethyst Ring",
+        "level": 20,
+        "unique": false,
+        "mods": [
+          "+6% a resistencia al fuego",
+          "+21% a resistencia al frío",
+          "Agrega de 6 a 10 de daño de fuego a los ataques",
+          "+13 de destreza",
+          "+52 de evasión"
+        ],
+        "modsEn": [
+          "+6% to Fire Resistance",
+          "+21% to Cold Resistance",
+          "Adds 6 to 10 Fire damage to Attacks",
+          "+13 to Dexterity",
+          "+52 to Evasion Rating"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Amethyst_Ring",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3SQXWrEMAyE76LnEGI7P62vUpbgOupi8NrBUkpD0N1Lmj5kCfukEcOnQbMBseOFwG6QZw45gQVCvxT3GRGk-vMJ7McGvM4IFlyaoIKvEBnLYYQJLMyEy5TrY4yc2cURIz4w7aogBWKXPEIF3y4uuCc-QgKrB5Hq_wj-zDH4wPWeOqpuMMo0Q99eoP4VY3Sv3hpl2v7CKPMK0qpt1btuuu4CdVrkJrfTw0cR42k_Se8Y77msT30675Eol7UuId1BRER-BwB_KCvNeQEAAA",
+        "icon": 80
+      },
+      {
+        "slot": "gloves",
+        "name": "Brazaletes de oro",
+        "en": "Goldcast Cuffs",
+        "level": 33,
+        "unique": false,
+        "mods": [
+          "+40 de vida máxima",
+          "+11% a resistencia al fuego",
+          "+16% a resistencia al frío",
+          "+17 de destreza",
+          "+6 de armadura",
+          "+5 de escudo de energía máximo",
+          "Aumenta 14% · armadura y escudo de energía"
+        ],
+        "modsEn": [
+          "+40 to maximum Life",
+          "+11% to Fire Resistance",
+          "+16% to Cold Resistance",
+          "+17 to Dexterity",
+          "+6 to Armour",
+          "+5 to maximum Energy Shield",
+          "14% increased Armour and Energy Shield"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Goldcast_Cuffs",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3TR_2qEMAwH8HfJ33K0tv7qq4xDOs2OQrXSxmOH5N2HczC34l9NCZ98IdkgkaU1gdkgLOTCDAYSDmu07x6Bi-9-AvO2Ab0WBAN2HqGAD-cJ49FwIxjAz8W7wdFtB70qu07pRmgFBTytX3FPmNwMRgvm4gctCdcx3I6np0DW9-hxwnmvIiaXyM4DZkPK5nfI_-RatkIqXWdIXiPd6rpqKiEzVF8ZLapSqEa3VWaqyxxVyrrshM6N1Mx3vp82e2y8P_1P5WAJHyG-_hzOxims8fbw4YkJmJn5awC6tAwK4QEAAA",
+        "icon": 30
+      },
+      {
+        "slot": "belt",
+        "name": "Cinturón de placas",
+        "en": "Plate Belt",
+        "level": 24,
+        "unique": false,
+        "mods": [
+          "+60 de vida máxima",
+          "Aumenta 23% · cargas de talismán obtenidas"
+        ],
+        "modsEn": [
+          "+60 to maximum Life",
+          "23% increased Charm Charges gained"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Plate_Belt",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_2yP0WqGMAxG3-W7LiKt3WZfZYjUmo1CZ6WNYyJ59-G8cfz_XcLhcJIDlT1vFe5AXjnmBQ6Vwlb8lAii_niFez_A-0pw8MsMhY-YmMoF4gwH-llTDJGbUxiN7nvTvbadgcK3Txudha-4wL20Iuq5ZN-sNVpb-yBpIzLIcOte94y3_TYGz_SZy_7vLR8C1ZrL3kyUGCIi8jsAWd77TwABAAA",
+        "icon": 39
+      },
+      {
+        "slot": "boots",
+        "name": "Escarpes fortificados",
+        "en": "Stacked Sabatons",
+        "level": 33,
+        "unique": false,
+        "mods": [
+          "+20 de vida máxima",
+          "Regenera 2.1 de vida por segundo",
+          "+5 de fuerza",
+          "Aumenta 20% · velocidad de movimiento",
+          "+47 de armadura",
+          "+42 de evasión",
+          "+73 a umbral de aturdimiento"
+        ],
+        "modsEn": [
+          "+20 to maximum Life",
+          "2.1 Life Regeneration per second",
+          "+5 to Strength",
+          "20% increased Movement Speed",
+          "+47 to Armour",
+          "+42 to Evasion Rating",
+          "+73 to Stun Threshold"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Stacked_Sabatons",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_5TRwWrEIBAG4HeZc1gmOhONr1KWxc3aImRjiKZ0CfPuZbuXFJtDb8rPh878G-Tiy5rBbZDmEtMEDnIY1sVfxwDS_OQZ3NsG5TEHcOCnGzTwHscSllcQb-AgfM1jHGI5PcFFq77XZJA0NPDpxzU8X7jHCZxCkeZvpBVbq1F1NToyhBaptR1RZfjIKMXIWhs2__kcWerYMLYVInOEWCMxkq3J4UB9y6brLarKGC1ylvNu969OLrv77jj4Ej7S8vhVrV_uaV1O15RKBhER-R4ABh5XCAICAAA",
+        "icon": 26
+      },
+      {
+        "slot": "flask0",
+        "name": "Frasco de vida gigantesco",
+        "en": "Gargantuan Life Flask",
+        "level": 40,
+        "unique": false,
+        "mods": [
+          "Aumenta 31% · cargas máximas",
+          "Aumenta 51% · cantidad recuperada"
+        ],
+        "modsEn": [
+          "31% increased maximum Charges",
+          "51% increased Amount Recovered"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Gargantuan_Life_Flask",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_2yP0cqDMAxG3-W7LtJSf5W-yo9Ip3GUdSo2jonk3YfzxrHdJRwOJ9mQ2POS4DaME4dxgEOidpn9JRJEvXmC-9_A60Rw8EMHhT5EpvkAoYMDPacY2sDZLjTGFkWV60JXUHj4uNBeuIcBzhoR9VMqtbamtGX-5fwZkVrqU_Y4pzntp7H1TNdxXj--6qNPtyyGniAiIq8BAA1xwUT7AAAA",
+        "icon": 48
+      },
+      {
+        "slot": "charm0",
+        "name": "Aire de las montañas",
+        "en": "Breath of the Mountains",
+        "level": null,
+        "unique": true,
+        "mods": [
+          "Se activa al recibir un golpe que inflige daño de frío.",
+          "Gasta entre 10 y 15% menos cargas por activación.",
+          "Te da una carga de poder cuando se activa."
+        ],
+        "modsEn": [
+          "Triggers when you take Cold Damage from a hit.",
+          "Uses 10–15% fewer Charges.",
+          "Grants a Power Charge on use."
+        ],
+        "note": "Talismán orientado al frío. Es un ejemplo de la ruta de Pohx; un talismán que resuelva un estado alterado puede ser más útil si estás empezando.",
+        "wiki": "https://poe2db.tw/sp/Breath_of_the_Mountains",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_1SOwQrCMBBEfyXMOV-Qo3e_QIqsuqWBuqnJ7qGE_XepXtLbPOYxTEdTUmtIHWXTXAQJjZ9W6bEyPELozUi4VCZdQpmDLhyuxUQpS0P8DTSkW4fu26GSvBAx51W5HsXk04B_7T7wECvVrPvpjEn-GMPd3b8DAPreZQauAAAA",
+        "icon": 44,
+        "base": "Vial de zafiro",
+        "baseEn": "Sapphire Charm"
+      },
+      {
+        "slot": "charm1",
+        "name": "Vial de deshielo",
+        "en": "Thawing Charm",
+        "level": 12,
+        "unique": false,
+        "mods": [],
+        "modsEn": [],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Thawing_Charm",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_wBeAKH_eyJzdGF0dXMiOnsib3B0aW9uIjoic2VjdXJhYmxlIn0sInR5cGUiOiJUaGF3aW5nIENoYXJtIiwic3RhdHMiOlt7InR5cGUiOiJhbmQiLCJmaWx0ZXJzIjpbXX1dfQMAyeX8Xl4AAAA",
+        "icon": 43
+      },
+      {
+        "slot": "flask1",
+        "name": "Frasco de maná colosal",
+        "en": "Colossal Mana Flask",
+        "level": 30,
+        "unique": false,
+        "mods": [
+          "Aumenta 39% · cargas obtenidas"
+        ],
+        "modsEn": [
+          "39% increased Charges gained"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Colossal_Mana_Flask",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_1SOUaqDUAxE9zLfIvjklZqtFJFUYwm9XsUbS0Wy92L9sX8JhzkzG5KxLQm0YZxMxwhCknaZ-R4Enn15At022DoJCBw7ZOg1mMwH0A4EeU9BW7V8DzRlUV2uf-V_VSDDi8Mie8OgEVRW7rXXJ8Whbk7_6WzZ5DHO68_CPnB65gNHhru7fwYAuRyGvscAAAA",
+        "icon": 52
+      }
+    ],
+    "Later Acts": [
+      {
+        "slot": "weapon",
+        "name": "Ballesta de cañoneo",
+        "en": "Cannonade Crossbow",
+        "level": 59,
+        "unique": false,
+        "mods": [
+          "Ganas 4 de maná por enemigo eliminado",
+          "Otorga 3 de vida por enemigo golpeado",
+          "Agrega de 40 a 62 de daño de frío",
+          "Aumenta 35% · daño físico",
+          "+73 de precisión",
+          "Agrega de 10 a 18 de daño físico",
+          "Reduce 20% · requisitos de atributos"
+        ],
+        "modsEn": [
+          "Gain 4 Mana per enemy killed",
+          "Grants 3 Life per Enemy Hit",
+          "Adds 40 to 62 Cold Damage",
+          "35% increased Physical Damage",
+          "+73 to Accuracy Rating",
+          "Adds 10 to 18 Physical Damage",
+          "20% reduced Attribute Requirements"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Cannonade_Crossbow",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3TR34rrIBgE8HeZ61D81MQ_r3IoxaaeRcjGEM12S_jefen2JkuaO2X4MTKuKDXUpcCvyFNNeYRHif0yh-sQwc1vXuD_raiPKcIjjDc0-J-GGudXkG7wiN_TkPpUT09wIdVZaYgMocFXGJb4bPhMI7xmbt4aK0lIstLuiDoiJJQhp4xw-xpxiFrhSGn5rqg9Qp0jp6Q2emfM8eucFrZrTbsfgQTzmc-bHV_7Xjb3zbEPNX7k-fHnm-4xTHk89XMu5ZrvYGbmnwEAKR2LvNEBAAA",
+        "icon": 87
+      },
+      {
+        "slot": "ring1",
+        "name": "Anillo de topacio",
+        "en": "Topaz Ring",
+        "level": 16,
+        "unique": false,
+        "mods": [
+          "+3% a todas las resistencias elementales",
+          "Aumenta 8% · velocidad de regeneración de maná",
+          "+16% a resistencia al rayo",
+          "Agrega de 1 a 4 de daño de rayo a los ataques",
+          "Aumenta 5% · radio de luz"
+        ],
+        "modsEn": [
+          "+3% to all Elemental Resistances",
+          "8% increased Mana Regeneration Rate",
+          "+16% to Lightning Resistance",
+          "Adds 1 to 4 Lightning damage to Attacks",
+          "5% increased Light Radius"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Topaz_Ring",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3SR3WqEMBCF32WuRWrX-JNXKYtM43QJZBPJjKUi8-7FWqjF3atkGL7zwZkVWFBmBrtCmsSnCBaY3JzxPRBo8bNnsG8ryDIRWMA4QgEfPgjlfeFHsDAxzWMq92eQJBgGDGGgQHeK25SJPQtGRwwFfGKYadPefQR7US1-g-hrCt55KTfz0HZ9VbX9S3dCuj_kkfuR95RRNc-8VWvqujbGNGfoKfPaXJredL05MUb1qtdDbXudw2E-fB0K3VJe_l0FnSPmlJcy-3gDVVX9HgBvtVIIvwEAAA",
+        "icon": 84
+      },
+      {
+        "slot": "helm",
+        "name": "Yelmo cerrado",
+        "en": "Closed Helm",
+        "level": 45,
+        "unique": false,
+        "mods": [
+          "+40 de vida máxima",
+          "+16% a resistencia al rayo",
+          "+17 de inteligencia",
+          "+6 de maná máximo",
+          "Aumenta 6% · armadura y evasión"
+        ],
+        "modsEn": [
+          "+40 to maximum Life",
+          "+16% to Lightning Resistance",
+          "+17 to Intelligence",
+          "+6 to maximum Mana",
+          "6% increased Armour and Evasion"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Closed_Helm",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3SR4WqEMBCE32V_iySa3NW8Sjkk1W0biIkkm9JD9t2LtVBbz1-ZMHwzMLtAJkslg1kgzuRiAAMZh5Lsi0fg6tvPYJ4XoPuMYMCGESp4dZ4wbYYbwQB-zt4NjuoV6Num61p1FaqFCj6sL7g2TC6AUYK5-oHmjGWM9fb0FMn6Hj1OGFaVMLtMNgx4CJGX35D_zU9ayU7II3M9Y6TQQgqtWnWATnsapaUSzaXRj5gb33Ybbdv1u_9ODpbwLab7nxPYNMWS6nf0ExIwM_PXAJo9zNGrAQAA",
+        "icon": 35
+      },
+      {
+        "slot": "body",
+        "name": "Armadura de caballero",
+        "en": "Knight Armour",
+        "level": 45,
+        "unique": false,
+        "mods": [
+          "+100 de vida máxima",
+          "+43 de Espíritu",
+          "+16% a resistencia al frío",
+          "Regenera 2.1 de vida por segundo",
+          "+21 de fuerza",
+          "+17 de armadura",
+          "+11 de evasión"
+        ],
+        "modsEn": [
+          "+100 to maximum Life",
+          "+43 to Spirit",
+          "+16% to Cold Resistance",
+          "2.1 Life Regeneration per second",
+          "+21 to Strength",
+          "+17 to Armour",
+          "+11 to Evasion Rating"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Knight_Armour",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3TRwWqEMBCA4XeZsyyJGTWbVymLpDptA9FIEksXmXcv1kMtqadMGD7-w2yQss1rArNBWLILMxhINKzRvnoCrn72CczLBvm5EBiw8wgVvDmfKR4LN4IB-lq8G1y-7aBX9f2usBOooIJP61faC5ObwUghmKv_1V3LGkXXtYVC9YuWROsYbsfT55Ct78nTRPM-RUouZTsPVKbby7KqG62VqMtyfWVQaIFSt4ilkZch1Ng2XSNkgWR3hRolsBGoSyKZH_w4neM4U3_6n8bBZnoP8fnn2jZOYY234YNSBmZm_h4A29MWsxUCAAA",
+        "icon": 22
+      },
+      {
+        "slot": "amulet",
+        "name": "Amuleto nacarado",
+        "en": "Pearlescent Amulet",
+        "level": 30,
+        "unique": false,
+        "mods": [
+          "+38 de Espíritu",
+          "+21% a resistencia al rayo",
+          "+17 de fuerza",
+          "+13 de destreza",
+          "Aumenta 23% · daño de hechizos",
+          "Aumenta 5% · escudo de energía máximo"
+        ],
+        "modsEn": [
+          "+38 to Spirit",
+          "+21% to Lightning Resistance",
+          "+17 to Strength",
+          "+13 to Dexterity",
+          "23% increased Spell Damage",
+          "5% increased maximum Energy Shield"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Pearlescent_Amulet",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3TR0WqFMAwG4HfJtRxsrVr7KuMgXc1GoVqxcUwk7z6cg3koXjUlfEn5u0MiS2sCs0OcyccJDCR062LfAwIXv_0E5m0H2mYEA3YaoIAPHwiXs-EHMIDfc_DO0-MAfdVpIVXZtg0U8GXDiseG0U9gKs1c_KE54TrEx3n0FMmGHgOOOB3VgsknspPDbIgU_0NeN6tSl0roRqkMifYOVbIRuhSVyp8rqjsku1Yp0QrVZUjeI6WlrmWtc1QzP_l5ifaMvL_cL6WzhJ9x2V5-zjqHKcVle9hxDUjAzMw_AwBWb0jo5QEAAA",
+        "icon": 15
+      },
+      {
+        "slot": "ring2",
+        "name": "Anillo de amatista",
+        "en": "Amethyst Ring",
+        "level": 20,
+        "unique": false,
+        "mods": [
+          "+6% a resistencia al fuego",
+          "+21% a resistencia al frío",
+          "Agrega de 6 a 10 de daño de fuego a los ataques",
+          "+13 de destreza",
+          "+52 de evasión"
+        ],
+        "modsEn": [
+          "+6% to Fire Resistance",
+          "+21% to Cold Resistance",
+          "Adds 6 to 10 Fire damage to Attacks",
+          "+13 to Dexterity",
+          "+52 to Evasion Rating"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Amethyst_Ring",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3SQXWrEMAyE76LnEGI7P62vUpbgOupi8NrBUkpD0N1Lmj5kCfukEcOnQbMBseOFwG6QZw45gQVCvxT3GRGk-vMJ7McGvM4IFlyaoIKvEBnLYYQJLMyEy5TrY4yc2cURIz4w7aogBWKXPEIF3y4uuCc-QgKrB5Hq_wj-zDH4wPWeOqpuMMo0Q99eoP4VY3Sv3hpl2v7CKPMK0qpt1btuuu4CdVrkJrfTw0cR42k_Se8Y77msT30675Eol7UuId1BRER-BwB_KCvNeQEAAA",
+        "icon": 80
+      },
+      {
+        "slot": "gloves",
+        "name": "Brazaletes de oro",
+        "en": "Goldcast Cuffs",
+        "level": 33,
+        "unique": false,
+        "mods": [
+          "+40 de vida máxima",
+          "+11% a resistencia al fuego",
+          "+16% a resistencia al frío",
+          "+17 de destreza",
+          "+6 de armadura",
+          "+5 de escudo de energía máximo",
+          "Aumenta 14% · armadura y escudo de energía"
+        ],
+        "modsEn": [
+          "+40 to maximum Life",
+          "+11% to Fire Resistance",
+          "+16% to Cold Resistance",
+          "+17 to Dexterity",
+          "+6 to Armour",
+          "+5 to maximum Energy Shield",
+          "14% increased Armour and Energy Shield"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Goldcast_Cuffs",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3TR_2qEMAwH8HfJ33K0tv7qq4xDOs2OQrXSxmOH5N2HczC34l9NCZ98IdkgkaU1gdkgLOTCDAYSDmu07x6Bi-9-AvO2Ab0WBAN2HqGAD-cJ49FwIxjAz8W7wdFtB70qu07pRmgFBTytX3FPmNwMRgvm4gctCdcx3I6np0DW9-hxwnmvIiaXyM4DZkPK5nfI_-RatkIqXWdIXiPd6rpqKiEzVF8ZLapSqEa3VWaqyxxVyrrshM6N1Mx3vp82e2y8P_1P5WAJHyG-_hzOxims8fbw4YkJmJn5awC6tAwK4QEAAA",
+        "icon": 30
+      },
+      {
+        "slot": "belt",
+        "name": "Cinturón de placas",
+        "en": "Plate Belt",
+        "level": 24,
+        "unique": false,
+        "mods": [
+          "+60 de vida máxima",
+          "Aumenta 23% · cargas de talismán obtenidas"
+        ],
+        "modsEn": [
+          "+60 to maximum Life",
+          "23% increased Charm Charges gained"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Plate_Belt",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_2yP0WqGMAxG3-W7LiKt3WZfZYjUmo1CZ6WNYyJ59-G8cfz_XcLhcJIDlT1vFe5AXjnmBQ6Vwlb8lAii_niFez_A-0pw8MsMhY-YmMoF4gwH-llTDJGbUxiN7nvTvbadgcK3Txudha-4wL20Iuq5ZN-sNVpb-yBpIzLIcOte94y3_TYGz_SZy_7vLR8C1ZrL3kyUGCIi8jsAWd77TwABAAA",
+        "icon": 39
+      },
+      {
+        "slot": "boots",
+        "name": "Grebas elegantes",
+        "en": "Elegant Greaves",
+        "level": 54,
+        "unique": false,
+        "mods": [
+          "+100 de vida máxima",
+          "+11% a resistencia al frío",
+          "+11% a resistencia al rayo",
+          "+21 de fuerza",
+          "Aumenta 25% · velocidad de movimiento",
+          "+99 de armadura"
+        ],
+        "modsEn": [
+          "+100 to maximum Life",
+          "+11% to Cold Resistance",
+          "+11% to Lightning Resistance",
+          "+21 to Strength",
+          "25% increased Movement Speed",
+          "+99 to Armour"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Elegant_Greaves",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3SRUYq0MBCE79LPItEko-YqP4NktP8lEBNJOssO0ndfXBfWQeYpFYqvCqo3yGSpZDAbxJVcDGAg41SSfXgErn78DObfBvRcEQzYMEMF_50nTIfhZjCAX6t3k6N6B0bZDoNUnVASKvi0vuDesLgAphGCufql1oxljvXxjBTJ-hE9Lhh2lTC7TDZMeElp27-Q12oleqGa_qbUFWreQW2rhZay090V0u8gqXp1050WzQUaBuY73087HfuNp_9JTpbwI6bnyxlsWmJJ9SNGysDMzN8DALPl3wCuAQAA",
+        "icon": 24
+      },
+      {
+        "slot": "flask0",
+        "name": "Frasco de maná colosal",
+        "en": "Colossal Mana Flask",
+        "level": 30,
+        "unique": false,
+        "mods": [
+          "Aumenta 39% · cargas obtenidas"
+        ],
+        "modsEn": [
+          "39% increased Charges gained"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Colossal_Mana_Flask",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_1SOUaqDUAxE9zLfIvjklZqtFJFUYwm9XsUbS0Wy92L9sX8JhzkzG5KxLQm0YZxMxwhCknaZ-R4Enn15At022DoJCBw7ZOg1mMwH0A4EeU9BW7V8DzRlUV2uf-V_VSDDi8Mie8OgEVRW7rXXJ8Whbk7_6WzZ5DHO68_CPnB65gNHhru7fwYAuRyGvscAAAA",
+        "icon": 52
+      },
+      {
+        "slot": "charm0",
+        "name": "Aire de las montañas",
+        "en": "Breath of the Mountains",
+        "level": null,
+        "unique": true,
+        "mods": [
+          "Se activa al recibir un golpe que inflige daño de frío.",
+          "Gasta entre 10 y 15% menos cargas por activación.",
+          "Te da una carga de poder cuando se activa."
+        ],
+        "modsEn": [
+          "Triggers when you take Cold Damage from a hit.",
+          "Uses 10–15% fewer Charges.",
+          "Grants a Power Charge on use."
+        ],
+        "note": "Talismán orientado al frío. Es un ejemplo de la ruta de Pohx; un talismán que resuelva un estado alterado puede ser más útil si estás empezando.",
+        "wiki": "https://poe2db.tw/sp/Breath_of_the_Mountains",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_1SOwQrCMBBEfyXMOV-Qo3e_QIqsuqWBuqnJ7qGE_XepXtLbPOYxTEdTUmtIHWXTXAQJjZ9W6bEyPELozUi4VCZdQpmDLhyuxUQpS0P8DTSkW4fu26GSvBAx51W5HsXk04B_7T7wECvVrPvpjEn-GMPd3b8DAPreZQauAAAA",
+        "icon": 44,
+        "base": "Vial de zafiro",
+        "baseEn": "Sapphire Charm"
+      },
+      {
+        "slot": "charm1",
+        "name": "Vial de deshielo",
+        "en": "Thawing Charm",
+        "level": 12,
+        "unique": false,
+        "mods": [],
+        "modsEn": [],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Thawing_Charm",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_wBeAKH_eyJzdGF0dXMiOnsib3B0aW9uIjoic2VjdXJhYmxlIn0sInR5cGUiOiJUaGF3aW5nIENoYXJtIiwic3RhdHMiOlt7InR5cGUiOiJhbmQiLCJmaWx0ZXJzIjpbXX1dfQMAyeX8Xl4AAAA",
+        "icon": 43
+      },
+      {
+        "slot": "flask1",
+        "name": "Frasco de vida trascendental",
+        "en": "Transcendent Life Flask",
+        "level": 50,
+        "unique": false,
+        "mods": [
+          "21% de probabilidad de ganar una carga al eliminar a un enemigo",
+          "Aumenta 61% · vida recuperada",
+          "Al usarlo, resta del maná un 15% de la vida recuperada"
+        ],
+        "modsEn": [
+          "21% Chance to gain a charge when you kill an enemy",
+          "61% increased Life Recovered",
+          "Removes 15% of Life Recovered from Mana when used"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Transcendent_Life_Flask",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3TQXWqFMBAF4L2c5yAmahqzlSKS6lhCUxUTS0Vm78X64sV732Y4fMzPjphcWiPsjmlOfhphEalbF_cRCCz-8wj7viNtM8HCjT0EBh8SLWfge1jQ7xx851N2gNYoUxVFaXII_Liw0jHg24-wSjKLp0YqLWuj3nR5Q_ol0qXJZV1JczOyYm64uax6ntBe-kvZuUSf07I9fGIILn5lwQ8EZmb-GwDM6kp5LwEAAA",
+        "icon": 49
+      }
+    ],
+    "Early/Mid Mapping": [
+      {
+        "slot": "weapon",
+        "name": "Ballesta de cañoneo",
+        "en": "Cannonade Crossbow",
+        "level": 59,
+        "unique": false,
+        "mods": [
+          "+10 de precisión",
+          "Agrega de 31 a 47 de daño de frío",
+          "Aumenta 65% · daño físico",
+          "Agrega de 1 a 4 de daño físico",
+          "Las granadas tienen 15% de probabilidad de activarse otra vez",
+          "+3 a nivel de todas las habilidades de proyectiles",
+          "Aumenta 5% · radio de luz"
+        ],
+        "modsEn": [
+          "+10 to Accuracy Rating",
+          "Adds 31 to 47 Cold Damage",
+          "65% increased Physical Damage",
+          "Adds 1 to 4 Physical Damage",
+          "Grenades have 15% chance to activate a second time",
+          "+3 to Level of all Projectile Skills",
+          "5% increased Light Radius"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Cannonade_Crossbow",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3TRXWrDMAzA8bvoORQ7ij_kq4xS3NQbhiwOsbOuBN19dH3J8PxmI378QdohF1-2DG6HtJSYZnCQw7it_joF4O53nsG97VAeSwAHfr5BB-9xKmF9DeINHITvZYpjLKcnuGiShP1gBujgy09beAY-4wxOCubuXyMFGkloBFUIZRMpQRKHvrcV0qqJaBBWK6NkhZohhZasFFrVpN3pRY9CaoMVwrbRqElZqkOK-cznw-5fN7kc_ofn6Ev4SOvjz2nvwS9pPo1ryvma7sDMzD8DAJ_7a7EFAgAA",
+        "icon": 87
+      },
+      {
+        "slot": "ring1",
+        "name": "Anillo prismático",
+        "en": "Prismatic Ring",
+        "level": 35,
+        "unique": false,
+        "mods": [
+          "Ganas 10 de vida por enemigo eliminado",
+          "Agrega de 5 a 9 de daño físico a los ataques",
+          "+21 de fuerza",
+          "+25 de destreza",
+          "+65 de maná máximo",
+          "Agrega de 1 a 4 de daño de rayo a los ataques"
+        ],
+        "modsEn": [
+          "Gain 10 Life per enemy killed",
+          "Adds 5 to 9 Physical Damage to Attacks",
+          "+21 to Strength",
+          "+25 to Dexterity",
+          "+65 to maximum Mana",
+          "Adds 1 to 4 Lightning damage to Attacks"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Prismatic_Ring",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3SR0WqEMBBF_-U-y5LRJI35lbIsaTZdAlYliaUi8-9l64sl69sMl8OBezfk4sqSYTdMc4nTCIsc_JLcxxDAzV-eYd83lHUOsHDjHQ0-41BC2oN4h0X4mYfoY7k8gVune2V6IiPR4NsNS3gavuIIS4K5eQ2JrlW90MZUkDpjpDBCktGyFrV0Kmo1GUGd1DV0aiKhBAklu9qkz6E3JaVUStUmYr7y9dDk3vDt8B9O70p4TGn9N5TzPuQ8pfWS4vgAMzP_DgCPHGq20gEAAA",
+        "icon": 82
+      },
+      {
+        "slot": "helm",
+        "name": "Yelmo de cassis",
+        "en": "Cassis Helm",
+        "level": 59,
+        "unique": false,
+        "mods": [
+          "+140 de vida máxima",
+          "+21% a resistencia al rayo",
+          "+15 de maná máximo",
+          "+38% de la armadura también se aplica al daño elemental",
+          "Los enemigos que marcas reciben un 4% de daño aumentado"
+        ],
+        "modsEn": [
+          "+140 to maximum Life",
+          "+21% to Lightning Resistance",
+          "+15 to maximum Mana",
+          "+38% of Armour also applies to Elemental Damage",
+          "Enemies you Mark take 4% increased Damage"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Cassis_Helm",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3SR3WrrMBCE32WvjdGfE0evcghGx962Alky0qo0mH334rpQB5MrjRi-GTFaoZCjWsCukBbyKYKFgmPN7n9A4ObHL2D_rUCPBcGCixM08OYDYd4NP4EF_FqCHz21GzBodbtpcxVGQwOfLlTcGmYfwUojmJtfailYp9Tux0CJXBgw4IxxUxmLL-TiiKcUJf9Cnqul6IQUndHmXN29grS-qF6q6-X8Xt2_gpToteh61csTZJjvfD_MtM83HO4HOTrC95QfT7_g8pxqbj8wzEjAzMzfAwDVe1A7rgEAAA",
+        "icon": 34
+      },
+      {
+        "slot": "body",
+        "name": "Armadura de cobarde",
+        "en": "Dastard Armour",
+        "level": 65,
+        "unique": false,
+        "mods": [
+          "+100 de vida máxima",
+          "+21% a resistencia al fuego",
+          "+31% a resistencia al frío",
+          "+26% a resistencia al rayo",
+          "+24 de armadura",
+          "+22 de evasión",
+          "Aumenta 48% · armadura y evasión"
+        ],
+        "modsEn": [
+          "+100 to maximum Life",
+          "+21% to Fire Resistance",
+          "+31% to Cold Resistance",
+          "+26% to Lightning Resistance",
+          "+24 to Armour",
+          "+22 to Evasion Rating",
+          "48% increased Armour and Evasion"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Dastard_Armour",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3SR4WqEMBCE32V_i8S4Ob28Sjkk1W0biEaStfSQffdiLdSe3K9MGL4ZmF0hs-Mlg10hzuzjBBYy9Utyr4FAih8_g31Zge8zgQU3DVDAmw9MaTf8ABboaw6-91xuQFfr67XGRmENBXy6sNDWMPoJbKWUSPFLzZmWIZb703FkFzoKNNK0qUTZZ3ZTT6eUpv0LeajGFi-mMao6QRqfQaZWaBS2Z0Q_QzSaCpW-aHOCsBW5ye2w0r5ed_gfZO-Y3mO6_zuCS2NcUtl_UGYQEZHvAQAKt0EHrAEAAA",
+        "icon": 20
+      },
+      {
+        "slot": "amulet",
+        "name": "Amuleto nacarado",
+        "en": "Pearlescent Amulet",
+        "level": 30,
+        "unique": false,
+        "mods": [
+          "+38 de Espíritu",
+          "+21% a resistencia al rayo",
+          "+17 de fuerza",
+          "+13 de destreza",
+          "Aumenta 23% · daño de hechizos",
+          "Aumenta 5% · escudo de energía máximo"
+        ],
+        "modsEn": [
+          "+38 to Spirit",
+          "+21% to Lightning Resistance",
+          "+17 to Strength",
+          "+13 to Dexterity",
+          "23% increased Spell Damage",
+          "5% increased maximum Energy Shield"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Pearlescent_Amulet",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3TR0WqFMAwG4HfJtRxsrVr7KuMgXc1GoVqxcUwk7z6cg3koXjUlfEn5u0MiS2sCs0OcyccJDCR062LfAwIXv_0E5m0H2mYEA3YaoIAPHwiXs-EHMIDfc_DO0-MAfdVpIVXZtg0U8GXDiseG0U9gKs1c_KE54TrEx3n0FMmGHgOOOB3VgsknspPDbIgU_0NeN6tSl0roRqkMifYOVbIRuhSVyp8rqjsku1Yp0QrVZUjeI6WlrmWtc1QzP_l5ifaMvL_cL6WzhJ9x2V5-zjqHKcVle9hxDUjAzMw_AwBWb0jo5QEAAA",
+        "icon": 15
+      },
+      {
+        "slot": "ring2",
+        "name": "Anillo de amatista",
+        "en": "Amethyst Ring",
+        "level": 20,
+        "unique": false,
+        "mods": [
+          "+6% a resistencia al fuego",
+          "+21% a resistencia al frío",
+          "Agrega de 6 a 10 de daño de fuego a los ataques",
+          "+13 de destreza",
+          "+52 de evasión"
+        ],
+        "modsEn": [
+          "+6% to Fire Resistance",
+          "+21% to Cold Resistance",
+          "Adds 6 to 10 Fire damage to Attacks",
+          "+13 to Dexterity",
+          "+52 to Evasion Rating"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Amethyst_Ring",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3SQXWrEMAyE76LnEGI7P62vUpbgOupi8NrBUkpD0N1Lmj5kCfukEcOnQbMBseOFwG6QZw45gQVCvxT3GRGk-vMJ7McGvM4IFlyaoIKvEBnLYYQJLMyEy5TrY4yc2cURIz4w7aogBWKXPEIF3y4uuCc-QgKrB5Hq_wj-zDH4wPWeOqpuMMo0Q99eoP4VY3Sv3hpl2v7CKPMK0qpt1btuuu4CdVrkJrfTw0cR42k_Se8Y77msT30675Eol7UuId1BRER-BwB_KCvNeQEAAA",
+        "icon": 80
+      },
+      {
+        "slot": "gloves",
+        "name": "Guanteletes de placas",
+        "en": "Plate Gauntlets",
+        "level": 45,
+        "unique": false,
+        "mods": [
+          "+140 de vida máxima",
+          "Agrega de 10 a 18 de daño físico a los ataques",
+          "Aumenta 11% · velocidad de ataque",
+          "+5 de destreza",
+          "Agrega de 21 a 32 de daño de frío a los ataques",
+          "Roba como vida un 6% del daño físico de ataque"
+        ],
+        "modsEn": [
+          "+140 to maximum Life",
+          "Adds 10 to 18 Physical Damage to Attacks",
+          "11% increased Attack Speed",
+          "+5 to Dexterity",
+          "Adds 21 to 32 Cold damage to Attacks",
+          "Leech 6% of Physical Attack Damage as Life"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Plate_Gauntlets",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3TRTWrDMBAF4LvM2oTR39jWVUoIqqMGgWIZSQ4NZu5e0mxcVO8kHh8P3mxQqqtrAbtBWmpIM1goflqz-4weuPvNC9iPDepz8WDBzVfo4CvE6vM7CFew4L-XGKZQTy9wUXIcle5RK-jg4eLqXw33MIMVGpm7_xUqaUakYWjVIZICkXpSpjXisEiSGFAoTQ0yR0Yj9UhSS90YeVgkjelHMiOKBhHzmc-7Jd8LX3b_3XNy1d9Sfv45lMv3tObTLaaHL8DMzD8DAMmIhlnRAQAA",
+        "icon": 31
+      },
+      {
+        "slot": "belt",
+        "name": "Cinturón pesado",
+        "en": "Heavy Belt",
+        "level": 50,
+        "unique": false,
+        "mods": [
+          "+160 de vida máxima",
+          "Regenera 6.1 de vida por segundo",
+          "+17 de fuerza",
+          "+10 de maná máximo",
+          "+141 de armadura",
+          "+13% a resistencia al fuego y al caos"
+        ],
+        "modsEn": [
+          "+160 to maximum Life",
+          "6.1 Life Regeneration per second",
+          "+17 to Strength",
+          "+10 to maximum Mana",
+          "+141 to Armour",
+          "+13% to Fire and Chaos Resistances"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Heavy_Belt",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_4SR4WqEMBCE32V_yxGT6GlepRySi9s2kDOSXUtF8u7F-qMWz_ZXJgzfzMIsQGx5IjALxJF9HMAAoZuSvQeEXHz7BOZlAZ5HBAN26KGAVx8Y02b4Hgzg5xi883xZgU7JtlX6KrSCAj5smHBtePgBTFmLnIvnlJJV0ygh6wNVnzFaNEKXTa31sel6BpWiEqWotHoCnV7XiFbKVtbiyOjyBxoJpz5etqfjyDZ0GPCBw6oSkie2g8Njivo7xL3bSP8F3PJtN842Wrf776SzjG8xzb-2t84hUUzz5Y6BIeec89cAYzR4FiUCAAA",
+        "icon": 40
+      },
+      {
+        "slot": "boots",
+        "name": "Grebas elegantes",
+        "en": "Elegant Greaves",
+        "level": 54,
+        "unique": false,
+        "mods": [
+          "+8% a resistencia al caos",
+          "+60 de vida máxima",
+          "+26% a resistencia al fuego",
+          "+26% a resistencia al rayo",
+          "+90 de maná máximo",
+          "Aumenta 20% · velocidad de movimiento"
+        ],
+        "modsEn": [
+          "+8% to Chaos Resistance",
+          "+60 to maximum Life",
+          "+26% to Fire Resistance",
+          "+26% to Lightning Resistance",
+          "+90 to maximum Mana",
+          "20% increased Movement Speed"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Elegant_Greaves",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3SR4WrDMAyE30W_Q3DtuKn9KqMEN9GGwbGDLY-VoHcfWX4sI-svnTg-HZxWKOSoFrArpIV8imCh4FizewQEbn78AvZtBXouCBZcnKCBdx8I8274CSzg1xL86KndgEEaqbrbVWoDDXy6UHFLmH0Ee2Nu_mWUNEZ1vejUibmKX2gpWKfU7mOgRC4MGHDGuKmMxRdyccTTES1fJV-EFhehO9WdICNeQVJqoZXqdX-CpGC-8_3Q0t7ecNgPcnSEHyk__zzB5TnV3D5SogLMzPw9ADg6yXesAQAA",
+        "icon": 24
+      },
+      {
+        "slot": "flask0",
+        "name": "Frasco de vida definitivo",
+        "en": "Ultimate Life Flask",
+        "level": 60,
+        "unique": false,
+        "mods": [
+          "81% más de recuperación si se usa con vida baja"
+        ],
+        "modsEn": [
+          "81% more Recovery if used while on Low Life"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Ultimate_Life_Flask",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_1SO0aqDQAxE_2WeRZALt-v-ShFJNZbQVMWNpSL592J92b4lHObM7EhGtibEHdNsMo2ISNytC92U4cWXJ8TrDttmRgSNPQoMosbLCaRHBL9nlU6sPAJtCP_1X1VfAgq8SFc-Cp4yIobKvfEmM5zmNvuzsyPj-7RsPwMHpfQoVQaGu7t_BgAjH4MHxgAAAA",
+        "icon": 50
+      },
+      {
+        "slot": "charm0",
+        "name": "Aire de las montañas",
+        "en": "Breath of the Mountains",
+        "level": null,
+        "unique": true,
+        "mods": [
+          "Se activa al recibir un golpe que inflige daño de frío.",
+          "Gasta entre 10 y 15% menos cargas por activación.",
+          "Te da una carga de poder cuando se activa."
+        ],
+        "modsEn": [
+          "Triggers when you take Cold Damage from a hit.",
+          "Uses 10–15% fewer Charges.",
+          "Grants a Power Charge on use."
+        ],
+        "note": "Talismán orientado al frío. Es un ejemplo de la ruta de Pohx; un talismán que resuelva un estado alterado puede ser más útil si estás empezando.",
+        "wiki": "https://poe2db.tw/sp/Breath_of_the_Mountains",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_1SOwQrCMBBEfyXMOV-Qo3e_QIqsuqWBuqnJ7qGE_XepXtLbPOYxTEdTUmtIHWXTXAQJjZ9W6bEyPELozUi4VCZdQpmDLhyuxUQpS0P8DTSkW4fu26GSvBAx51W5HsXk04B_7T7wECvVrPvpjEn-GMPd3b8DAPreZQauAAAA",
+        "icon": 44,
+        "base": "Vial de zafiro",
+        "baseEn": "Sapphire Charm"
+      },
+      {
+        "slot": "charm1",
+        "name": "Vial de deshielo",
+        "en": "Thawing Charm",
+        "level": 12,
+        "unique": false,
+        "mods": [],
+        "modsEn": [],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Thawing_Charm",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_wBeAKH_eyJzdGF0dXMiOnsib3B0aW9uIjoic2VjdXJhYmxlIn0sInR5cGUiOiJUaGF3aW5nIENoYXJtIiwic3RhdHMiOlt7InR5cGUiOiJhbmQiLCJmaWx0ZXJzIjpbXX1dfQMAyeX8Xl4AAAA",
+        "icon": 43
+      },
+      {
+        "slot": "charm2",
+        "name": "Sanguis Heroum",
+        "en": "Sanguis Heroum",
+        "level": null,
+        "unique": true,
+        "mods": [
+          "Se activa si empiezas a sangrar y te otorga inmunidad al sangrado.",
+          "Recupera entre 0,15 y 0,20 cargas por segundo.",
+          "Crea suelo consagrado al activarse."
+        ],
+        "modsEn": [
+          "Triggers when you start Bleeding and grants Bleeding immunity.",
+          "Gains 0.15–0.20 Charges per second.",
+          "Creates Consecrated Ground on use."
+        ],
+        "note": "Talismán único del ejemplo de mapas. Si no lo tienes, prioriza el estado alterado que te esté haciendo perder peleas.",
+        "wiki": "https://poe2db.tw/sp/Sanguis_Heroum",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_1SOTQrCMBSEryKzzglyAvcupchTnxJok_p-FiW8u0t1k-7mY76B6VAjc0XuaKuVVpGh_HCh-8yIhEoLI-NC9e1FT2eW5gvSb6fI1w7b1t2g-kTCq8zGshdTTAP-tdvAQxSSYtvhg9fycUZERHwHAGtkTwulAAAA",
+        "icon": 45,
+        "base": "Vial de contención",
+        "baseEn": "Staunching Charm",
+        "requirement": 18
+      },
+      {
+        "slot": "flask1",
+        "name": "Espíritus de Lavianga",
+        "en": "Lavianga's Spirits",
+        "level": null,
+        "unique": true,
+        "mods": [
+          "Recupera maná de forma continua, sin activación manual.",
+          "Recupera entre 70 y 80% menos maná que un frasco de la misma base sin ese modificador."
+        ],
+        "modsEn": [
+          "Continuously applies Mana recovery without manual activation.",
+          "Recovers 70–80% less Mana than the equivalent base flask without the modifier."
+        ],
+        "note": "Frasco de maná único de las variantes de mapas. Si todavía no lo tienes, busca un frasco de maná que puedas sostener durante un jefe.",
+        "wiki": "https://poe2db.tw/sp/Laviangas_Spirits",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_1SOwQoCMQxEf0Xm4qVf0G_w5lEWiVolsGZrkgpLyb_L6qXe5jFvYDrMyZshdyzVeRFkWLk2pctcEAlCz4KMA72Z5EF72x0rK7shfbeGfOrwtW4WyQ0Jd5696FZMMQ34084DD1FJ2de_H0341QoiIuIzAHxM1qepAAAA",
+        "icon": 53,
+        "base": "Frasco de maná gigantesco",
+        "baseEn": "Gargantuan Mana Flask",
+        "requirement": 49
+      }
+    ],
+    "Sorc Ward Swap": [
+      {
+        "slot": "weapon",
+        "name": "Ballesta grabada",
+        "en": "Engraved Crossbow",
+        "level": 70,
+        "unique": false,
+        "mods": [
+          "Ganas 10 de vida por enemigo eliminado",
+          "Agrega de 77 a 115 de daño de frío",
+          "Aumenta 155% · daño físico",
+          "Agrega de 21 a 36 de daño físico",
+          "+4 a nivel de todas las habilidades de proyectiles",
+          "20% de probabilidad de ganar Embestida al asestar el golpe final con esta arma"
+        ],
+        "modsEn": [
+          "Gain 10 Life per enemy killed",
+          "Adds 77 to 115 Cold Damage",
+          "155% increased Physical Damage",
+          "Adds 21 to 36 Physical Damage",
+          "+4 to Level of all Projectile Skills",
+          "20% chance to gain Onslaught on Killing Hits with this Weapon"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Engraved_Crossbow",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3TRTWrDMBQE4LvM2gQ9ybJ-rlJCUBy1CFzLWHLTYN7dS5qNi-udxPAxMG9FqaEuBX5FnmrKIzxK7Jc5XIcIbn7zAv-2oj6mCI8w3tDgPQ01zq8g3eARv6ch9amenuCiOqetI7ItGnyFYYnPhs80wpNgbv5FJJQhp4xwO2TMIdLCkWqltPsmrQ-Va4XttNG0U5IOkRRSCeqM2qH20FhLUglD-yGkYD7zebPla-PL5r959qHGjzw__pzqHsOUx1M_51Ku-Q5mZv4ZAESE6CrVAQAA",
+        "icon": 85
+      },
+      {
+        "slot": "ring1",
+        "name": "Anillo de amatista",
+        "en": "Amethyst Ring",
+        "level": 20,
+        "unique": false,
+        "mods": [
+          "+16% a resistencia al caos",
+          "+120 de vida máxima",
+          "Agrega de 10 a 18 de daño físico a los ataques",
+          "+31 de destreza",
+          "Aumenta 24% · daño de frío",
+          "+13% a resistencia al rayo y al caos"
+        ],
+        "modsEn": [
+          "+16% to Chaos Resistance",
+          "+120 to maximum Life",
+          "Adds 10 to 18 Physical Damage to Attacks",
+          "+31 to Dexterity",
+          "24% increased Cold Damage",
+          "+13% to Lightning and Chaos Resistances"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Amethyst_Ring",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_4TRz26tIBAG8HeZtTH8UY7wKjcnhovTUxIOGMCmxvDujXVRG2q7Ysjk983i2yBlnZcEaoMwZxs8KEholqj_O4TSfO4TqH8b5HVGUKD9BA28WJcxHgs7gQJ8n501Nrc7GJlkvBsE6yU08KbdgvuFp_WgqCil-RFxJiXvbqTjNWLkUhHOeknEMNTqGjFBB0J5JyrE6TWSVPQDufUVYt0XmhMuU2iPZ8whazeiwyf6fYqYbMraG6xCKP89xLzqkP4KuJf7qZ2jtfH0P41GZ3yEuH4rXxuDKYW4ttH6B5RSSvkYAO_NYMkmAgAA",
+        "icon": 80
+      },
+      {
+        "slot": "helm",
+        "name": "Temblores de calor",
+        "en": "Heatshiver",
+        "level": null,
+        "unique": true,
+        "mods": [
+          "Aumenta la evasión entre 50 y 70%.",
+          "Agrega entre 60 y 100 de maná máximo.",
+          "Otorga entre 20 y 30% de resistencia al fuego y entre 20 y 30% al frío.",
+          "Por cada 1% de escarchamiento del enemigo, ganas 1% de daño de frío como daño de fuego adicional."
+        ],
+        "modsEn": [
+          "50–70% increased Evasion.",
+          "+60–100 to maximum Mana.",
+          "+20–30% to Fire Resistance and +20–30% to Cold Resistance.",
+          "Gain 1% of Cold Damage as extra Fire Damage per 1% Chill magnitude on the enemy."
+        ],
+        "note": "Casco ofensivo de la variante de Barrera mágica. Si te falta supervivencia, considera un casco raro con defensas y las resistencias que tengas bajas.",
+        "wiki": "https://poe2db.tw/sp/Heatshiver",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_1SNSwrCQBBE71LrOcGcwDtIkFZbbIiT2B8hDH13iW4mu3q8KqrDnDwMtWNZXZaGCuNbKF1nRhY0ejEqTkxuT_mwovw2hnru8G3dLbU7Ch4yO-suppwG_NcuAw9RScW3w380eQcjMzO_AwDaimMhoQAAAA",
+        "icon": 36,
+        "base": "Gorro de terciopelo",
+        "baseEn": "Velvet Cap"
+      },
+      {
+        "slot": "body",
+        "name": "Jubón de impacto rápido",
+        "en": "Slipstrike Vest",
+        "level": 70,
+        "unique": false,
+        "mods": [
+          "+20% a resistencia al caos",
+          "Ganas desvío equivalente al 18% de tu evasión",
+          "+31% a resistencia al rayo",
+          "+175 de evasión",
+          "+71 de evasión",
+          "Aumenta 107% · evasión"
+        ],
+        "modsEn": [
+          "+20% to Chaos Resistance",
+          "Gain Deflection Rating equal to 18% of Evasion Rating",
+          "+31% to Lightning Resistance",
+          "+175 to Evasion Rating",
+          "+71 to Evasion Rating",
+          "107% increased Evasion Rating"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Slipstrike_Vest",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3SRXWrEMAyE76LnsPgn2XV8lbIEN1Fbg2MHWy5dgu5e0jw0Jd0njRg-DYxWKOSoFrArpIV8imCh4Fizew0I3Pz4BezLCvRYECy4OEEDbz4Q5t3wE1jAryX40dNlAwbVK92aq-p6aODThYpbwuwjWCWYm38hLbTWN2mMPEHS_EJLwTqlyz4GSuTCgAFnjJvKWHwhF0c8HdHyWXKnRduJ1pwQ1V6fMVK1puuFECdIihvzne-Hlvb2hsN-kKMjfE_58ecJLs-p5sv4gYWAmZm_BwBGOPMfrAEAAA",
+        "icon": 18
+      },
+      {
+        "slot": "amulet",
+        "name": "Amuleto solar",
+        "en": "Solar Amulet",
+        "level": 30,
+        "unique": false,
+        "mods": [
+          "+9% a todas las resistencias elementales",
+          "+47 de Espíritu",
+          "+36% a resistencia al fuego",
+          "+25 de fuerza",
+          "+85 de precisión",
+          "Aumenta 39% · armadura"
+        ],
+        "modsEn": [
+          "+9% to all Elemental Resistances",
+          "+47 to Spirit",
+          "+36% to Fire Resistance",
+          "+25 to Strength",
+          "+85 to Accuracy Rating",
+          "39% increased Armour"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Solar_Amulet",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3SR0WqFMAyG3yXXImq7Wvsq4yBdzUahWrFxTCTvPpyDOXq8akP4_g_y75DI0prA7BBn8nECAwnduti3gMDFzz6Bed2BthnBgJ0GKODdB8LlXPgBDMwJ1yGW59NTJBt6G0KPAUecjmnB5BPZyWGCAj5tWPHQjn4C0zEXv0H4NQfvPJWHuRedrhtZta3KGNn-Qc_sz8xZiFB3ZlnpStZaSZlBzcsdpCvRilaJOmP0LdNopYSqZVNlkOiYH_y4nPusob_Ml6-zhB9x2f61aZ3DlOKylXZcAxIwM_P3AKjpM1_5AQAA",
+        "icon": 16
+      },
+      {
+        "slot": "ring2",
+        "name": "Anillo de zafiro",
+        "en": "Sapphire Ring",
+        "level": 12,
+        "unique": false,
+        "mods": [
+          "+31% a resistencia al fuego",
+          "+41% a resistencia al frío",
+          "Agrega de 6 a 12 de daño físico a los ataques",
+          "Regenera 1 de vida por segundo",
+          "+124 de precisión",
+          "Agrega de 14 a 22 de daño de frío a los ataques"
+        ],
+        "modsEn": [
+          "+31% to Fire Resistance",
+          "+41% to Cold Resistance",
+          "Adds 6 to 12 Physical Damage to Attacks",
+          "1 Life Regeneration per second",
+          "+124 to Accuracy Rating",
+          "Adds 14 to 22 Cold damage to Attacks"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Sapphire_Ring",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3SR4WqEMBCE32V_i-QSL6Z5lXJIGrdHIJdIspaK7LsXa39YxF87y_DtwOwKlRzNFewKeaKQE1io6OfiPiICN79-Bfu-Ai0TggWXRmjgM0TCshthBAtTxXnM7T4GyuTigBFfmDZVsIZKLnmEBr5cnHFLfIUEtpfMzd8R_J5i8IHaLXVQQsn7m9DGnCB9ySh5N0YJqU_M7YoxQvWq1-p2RmR3BXVC90LLTnZnqmN-8ONQ0l7ecNgP0jvCZy7Lvx8477HWXJa2hPQEZmb-GQA6eWNurQEAAA",
+        "icon": 83
+      },
+      {
+        "slot": "gloves",
+        "name": "Brazales pulidas",
+        "en": "Polished Bracers",
+        "level": 80,
+        "unique": false,
+        "mods": [
+          "+42 de vida máxima",
+          "+16% a resistencia al frío",
+          "+31% a resistencia al rayo",
+          "+31 de destreza",
+          "Agrega de 1 a 4 de daño de rayo a los ataques",
+          "+108 de evasión",
+          "Aumenta 39% · evasión"
+        ],
+        "modsEn": [
+          "+42 to maximum Life",
+          "+16% to Cold Resistance",
+          "+31% to Lightning Resistance",
+          "+31 to Dexterity",
+          "Adds 1 to 4 Lightning damage to Attacks",
+          "+108 to Evasion Rating",
+          "39% increased Evasion Rating"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Polished_Bracers",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3TR4WqEMAwH8HfJZ5Fq21P7KuOQTrOjUK208dgheffhHMyt-Kkp4Zc_JBsksrQmMBuEhVyYwUDCYY323SNw8d1PYN42oNeCYMDOIxTw4TxhPBpuBAP4uXg3OCp30Mu666RqhJJQwNP6FfeEyc1gVM1c_KAl4TqG8nh6CmR9jx4nnPcqYnKJ7DxgPqT5HfI_-Va1opLqliFZXaGq0UoprXWOLo2WQmmh2lyI9jKnVq3uhBAZkh3zne-nxR4L70__UzlYwkeIrz93s3EKaywfPjwxATMzfw0A-xR8juABAAA",
+        "icon": 28
+      },
+      {
+        "slot": "belt",
+        "name": "Cinturón largo",
+        "en": "Long Belt",
+        "level": 20,
+        "unique": false,
+        "mods": [
+          "+160 de vida máxima",
+          "+31% a resistencia al fuego",
+          "+36% a resistencia al rayo",
+          "+90 de maná máximo",
+          "+254 a umbral de aturdimiento",
+          "Aumenta 23% · velocidad de recuperación de vida del frasco"
+        ],
+        "modsEn": [
+          "+160 to maximum Life",
+          "+31% to Fire Resistance",
+          "+36% to Lightning Resistance",
+          "+90 to maximum Mana",
+          "+254 to Stun Threshold",
+          "23% increased Flask Life Recovery rate"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Long_Belt",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_3SRUYq0MBCE79LPIlETneQqP4NkYv9LIJNI0i4r0ndfXBfWQeYpFYqvCqo3KGRpKWA2SDP5FMFAQbdk-wgIXP34Bcy_DWidEQzYOEEF_30gzIfhJzCAX3PwzlO9A2PXat3JQcgOKvi0YcG94ekjmKYXzNUvNRdcplQfz0iJbBgx4BPjrjIWX8hGh5eUfvgLea1uhBKNULKTF0iLd5Bu1NDrm2gvTKvkO0g1Wsv-pq5Mx3zn-2mlY73x9D9JZwk_Ul5fjmCdw1JSXusHBgJmZv4eAHS42a-uAQAA",
+        "icon": 38
+      },
+      {
+        "slot": "boots",
+        "name": "Botas de cuero de draco",
+        "en": "Drakeskin Boots",
+        "level": 80,
+        "unique": false,
+        "mods": [
+          "+42 de vida máxima",
+          "+31% a resistencia al frío",
+          "Regenera 18.1 de vida por segundo",
+          "+31 de destreza",
+          "Aumenta 30% · velocidad de movimiento",
+          "Aumenta 66% · evasión"
+        ],
+        "modsEn": [
+          "+42 to maximum Life",
+          "+31% to Cold Resistance",
+          "18.1 Life Regeneration per second",
+          "+31 to Dexterity",
+          "30% increased Movement Speed",
+          "66% increased Evasion Rating"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Drakeskin_Boots",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_5SR3WqFMBCE32WvRWLib16lHCRHtyUQE0k2pQfZdy_WQm3lXPQqE4ZvBmY3SGQoJ9AbhJVs8KAh4ZSjuTsELr78BPplA3qsCBqMn6GAV-sI42HYGTTgx-rsZKncgVHJYVB1J2oFBbwbl3FvWKwHXUvm4htaE-Y5lMczUiDjRnS4oN9VxGQTGT_hJURVPyF_mpVs-l4J2V6gqn8KybbqRaXq9h9NUjaiUapruisknkGVrPtmEEJcmLZlvvHtNO0x-Xj6n-RkCN9CfPy6nIlLyLG8h0AJmJn5cwCGUXQm4QEAAA",
+        "icon": 23
+      },
+      {
+        "slot": "flask0",
+        "name": "Frasco de vida definitivo",
+        "en": "Ultimate Life Flask",
+        "level": 60,
+        "unique": false,
+        "mods": [
+          "Gana 0.25 cargas por segundo",
+          "Recuperación instantánea",
+          "Reduce 50% · cantidad recuperada"
+        ],
+        "modsEn": [
+          "Gains 0.25 Charges per Second",
+          "Instant Recovery",
+          "50% reduced Amount Recovered"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Ultimate_Life_Flask",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_2yP0QqDMAxF_-U-F2Fq59ZfGSKdxlEWVGwck5J_H5svCntLOCcckhDFyxLhEsZJwjjAIVK7zP7OBDU_HuFuCbJOBAc_dDDoAwvNGwgdHOg9cWiDZN-D5nSpisrmpa1g8PK8EFxSNf9lm5-vRWHz8iDXWu86W7_Z7bux9UKPcV4Pb_Ts4zPj0BNUVfUzAEpiHvjsAAAA",
+        "icon": 50
+      },
+      {
+        "slot": "charm0",
+        "name": "Vial de deshielo",
+        "en": "Thawing Charm",
+        "level": 12,
+        "unique": false,
+        "mods": [],
+        "modsEn": [],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Thawing_Charm",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_wBeAKH_eyJzdGF0dXMiOnsib3B0aW9uIjoic2VjdXJhYmxlIn0sInR5cGUiOiJUaGF3aW5nIENoYXJtIiwic3RhdHMiOlt7InR5cGUiOiJhbmQiLCJmaWx0ZXJzIjpbXX1dfQMAyeX8Xl4AAAA",
+        "icon": 43
+      },
+      {
+        "slot": "charm1",
+        "name": "Vial de extinción",
+        "en": "Dousing Charm",
+        "level": 32,
+        "unique": false,
+        "mods": [
+          "Gana 0.25 cargas por segundo",
+          "Aumenta 36% · duración"
+        ],
+        "modsEn": [
+          "Gains 0.25 Charges per Second",
+          "36% increased Duration"
+        ],
+        "note": null,
+        "wiki": "https://poe2db.tw/sp/Dousing_Charm",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_zTL3QoCIRBH8VeJ_7UEfSzG3NZbxBK2O9WAqegYhfjuUdH1Ob-Gok5rATXEpBIDCIWnmt3ZM7qBvhKDcIi1SLgu9jeX7zBfVkDH9h9cmGFwEa-cf0FmEPiZvEyiyw84rXZ2Y4f1drAweDhfGdR6H_vY3wMAWiJ2i4oAAAA",
+        "icon": 41
+      },
+      {
+        "slot": "flask1",
+        "name": "Espíritus de Lavianga",
+        "en": "Lavianga's Spirits",
+        "level": null,
+        "unique": true,
+        "mods": [
+          "Recupera maná de forma continua, sin activación manual.",
+          "Recupera entre 70 y 80% menos maná que un frasco de la misma base sin ese modificador."
+        ],
+        "modsEn": [
+          "Continuously applies Mana recovery without manual activation.",
+          "Recovers 70–80% less Mana than the equivalent base flask without the modifier."
+        ],
+        "note": "Frasco de maná único de las variantes de mapas. Si todavía no lo tienes, busca un frasco de maná que puedas sostener durante un jefe.",
+        "wiki": "https://poe2db.tw/sp/Laviangas_Spirits",
+        "trade": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAA_1SOwQoCMQxEf0Xm4qVf0G_w5lEWiVolsGZrkgpLyb_L6qXe5jFvYDrMyZshdyzVeRFkWLk2pctcEAlCz4KMA72Z5EF72x0rK7shfbeGfOrwtW4WyQ0Jd5696FZMMQ34084DD1FJ2de_H0341QoiIuIzAHxM1qepAAAA",
+        "icon": 53,
+        "base": "Frasco de maná gigantesco",
+        "baseEn": "Gargantuan Mana Flask",
+        "requirement": 49
+      }
+    ]
+  }
+}
