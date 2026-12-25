@@ -44,7 +44,7 @@
     "es": "Disparo con ballesta",
     "en": "Crossbow Shot",
     "kind": "Habilidad activa",
-    "detail": "Usa el disparo de ballesta para la configuración opcional de disparo con ambos clics.",
+    "detail": "Es el ataque básico mientras no cargaste munición especial. Después de cargar Escarcha o Fragmentación, úsalo para disparar las saetas preparadas.",
     "url": "https://poe2db.tw/sp/Crossbow_Shot"
   },
   {
@@ -92,7 +92,7 @@
     "es": "Fuego de apoyo",
     "en": "Supporting Fire",
     "kind": "Ascendencia",
-    "detail": "Herramienta de daño adicional durante la ruta de campaña con Estratega.",
+    "detail": "Con Estratega, puedes poner su orden Muerte desde las alturas en una tecla para disparar artillería cuando la necesites.",
     "url": "https://poe2db.tw/sp/Supporting_Fire"
   },
   {

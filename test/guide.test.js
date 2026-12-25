@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { equipmentFor } from '../src/equipment.js';
+import { hotbarPlan } from '../src/hotbar.js';
 import { cleanState, normalizeSearch, stageProgress } from '../src/state.js';
 import { adjacency, buildPlans, characterProgress, progressionSettings, questPoints, variantIndex } from '../src/tree/plans.js';
 
@@ -33,6 +34,30 @@ test('las rotaciones de jefes tienen dos habilidades principales y hasta una opc
     assert.equal(stage.boss.filter(([, , optional]) => !optional).length, 2);
     assert.ok(stage.boss.length <= 3, stage.id);
   }
+});
+
+test('cada acto conserva las teclas de carga y habilita los dos clics al llegar a los sets', () => {
+  const available = new Set(skills.map(skill => skill.id));
+  for (const [index, stage] of stages.entries()) {
+    const standard = hotbarPlan(stage, 'standard');
+    const advanced = hotbarPlan(stage, 'dual');
+    assert.deepEqual(standard.keys.slice(0, 2).map(([key, skill]) => [key, skill]), [
+      ['Q', 'Permafrost_Bolts'], ['E', 'Fragmentation_Rounds'],
+    ]);
+    assert.equal(standard.mouse[0][1], null);
+    assert.equal(standard.mouse[2][1], 'Crossbow_Shot');
+    assert.equal(standard.keys[2][1], stage.boss.find(([, , extra]) => extra)?.[0]);
+    assert.equal(advanced.mode, index < 3 ? 'standard' : 'dual');
+    if (advanced.mode === 'dual') {
+      assert.equal(advanced.mouse[0][1], 'Crossbow_Shot');
+      assert.equal(advanced.keys[4][2].startsWith('Solo moverse'), true);
+    }
+    assert.deepEqual(advanced.keys.slice(0, 3), standard.keys.slice(0, 3));
+    for (const [, skill] of [...standard.mouse, ...standard.keys]) {
+      if (skill) assert.ok(available.has(skill), stage.id + ': ' + skill);
+    }
+  }
+  assert.equal(cleanState({ hotbar: 'dual' }, stages).hotbar, 'dual');
 });
 
 test('cada etapa tiene un inventario válido con iconos y afijos localizados', () => {

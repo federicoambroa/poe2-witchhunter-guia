@@ -11,6 +11,8 @@ import { mountPlanner, plannerPlaceholder } from './tree/planner.js';
 import { buildPlans, maxCharacterLevel } from './tree/plans.js';
 import { craftingPage, craftingPhase, craftingRecipe } from './crafting.js';
 import { prioritiesPanel, refreshPassive, refreshReward } from './priorities.js';
+import { hotbarContent, hotbarPanel } from './hotbar.js';
+import './hotbar.css';
 import './wide.css';
 
 const primarySource = 'https://mobalytics.gg/poe-2/builds/pohx-shatter-tactician';
@@ -209,13 +211,15 @@ function equipmentContent(stage) {
 
 function route(stage) {
   const sectionNav = [
-    ['prioridades-etapa', 'Prioridades'], ['equipo-actual', 'Equipo'], ['gemas-actuales', 'Gemas'], ['rotation-panel', 'Rotación'], ['progreso-actual', 'Progreso'],
+    ['prioridades-etapa', 'Prioridades'], ['controles-etapa', 'Controles'], ['equipo-actual', 'Equipo'],
+    ['gemas-actuales', 'Gemas'], ['rotation-panel', 'Rotación'], ['progreso-actual', 'Progreso'],
   ].map(([id, label]) => '<button type="button" data-scroll="' + id + '">' + label + '</button>').join('') +
     '<a href="#arbol" class="stage-tree-link">Árbol</a>' + (['mapas', 'barrera'].includes(stage.id) ? '<a href="#atlas" class="stage-tree-link">Atlas</a>' : '');
   return hero() + '<main class="workbench" id="contenido" tabindex="-1">' + stageNav(stage) +
     '<div class="guide-content"><div class="stage-head"><div class="stage-path">' + stage.label + '<span aria-hidden="true">/</span>' + stage.route +
     '</div><h2>' + stage.title + '</h2><p>' + stage.intro + '</p></div>' +
     '<nav class="stage-sections" aria-label="Ir a una sección de la etapa">' + sectionNav + '</nav>' + prioritiesPanel(stages, stage, state) +
+    hotbarPanel(stage, state.hotbar, skillsById, state.names) +
     '<section class="panel equipment-panel route-section" id="equipo-actual" tabindex="-1"><h3>Equipo de la etapa</h3>' +
     '<div id="equipment-content">' + equipmentContent(stage) + '</div>' +
     '<details class="gear-upgrades"><summary>Mejoras recomendadas para esta etapa</summary><div>' +
@@ -410,6 +414,13 @@ app.addEventListener('click', event => {
     state.combat = data.combat;
     persist();
     updateRotation('[data-combat="' + state.combat + '"]');
+  }
+  if (data.hotbarMode && data.hotbarMode !== state.hotbar) {
+    const content = document.querySelector('#hotbar-content');
+    state.hotbar = data.hotbarMode;
+    content.innerHTML = hotbarContent(currentPage().stage, state.hotbar, skillsById, state.names);
+    content.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+    persist();
   }
   if (data.set) {
     weaponSet = Number(data.set);

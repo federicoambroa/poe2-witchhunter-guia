@@ -8,6 +8,7 @@ export const defaults = {
   names: 'es',
   combat: 'pack',
   fullCombo: false,
+  hotbar: 'standard',
   spirit: 100,
 };
 
@@ -45,6 +46,7 @@ export function cleanState(value, stages) {
     names: saved.names === 'en' ? 'en' : 'es',
     combat: saved.combat === 'boss' ? 'boss' : 'pack',
     fullCombo: saved.fullCombo === true,
+    hotbar: saved.hotbar === 'dual' ? 'dual' : defaults.hotbar,
     spirit: typeof saved.spirit === 'number' && Number.isFinite(saved.spirit)
       ? Math.min(250, Math.max(0, Math.round(saved.spirit / 5) * 5))
       : defaults.spirit,

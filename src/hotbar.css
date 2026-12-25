@@ -1,0 +1,161 @@
+.hotbar-panel {
+  margin-bottom: 1rem;
+  border-color: #415676;
+  background: linear-gradient(130deg, #1d2a40, #141c2a 72%);
+}
+.hotbar-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  margin: .5rem 0 .8rem;
+}
+.hotbar-heading p { color: var(--muted); font-size: .88rem; }
+.hotbar-modes button { min-height: 2rem; }
+.hotbar-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(13rem, 1fr);
+  gap: .72rem;
+  align-items: start;
+}
+.hotbar-board, .hotbar-combo {
+  min-width: 0;
+  border: 1px solid #354861;
+  background: #101a2a;
+  border-radius: 8px;
+}
+.hotbar-board { padding: .65rem; }
+.hotbar-board h4 {
+  margin: 0 0 .34rem;
+  color: #c5d7e9;
+  font-size: .78rem;
+}
+.hotbar-board .hotbar-slots + h4 { margin-top: .67rem; }
+.hotbar-slots {
+  display: grid;
+  grid-template-columns: repeat(var(--hotbar-columns), minmax(0, 1fr));
+  gap: .35rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.hotbar-slots--mouse { --hotbar-columns: 3; }
+.hotbar-slots--keyboard { --hotbar-columns: 5; }
+.hotbar-slot {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+  padding: .27rem;
+  border: 1px solid #415879;
+  background: linear-gradient(#18273d, #111d2f);
+  border-radius: 6px;
+  text-align: center;
+}
+.hotbar-slot--free { background: #131c2a; border-color: #334257; }
+.hotbar-panel kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.4rem;
+  padding: .13rem .32rem;
+  border: 1px solid #607796;
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: #243951;
+  color: #eef7ff;
+  font: inherit;
+  font-size: .73rem;
+  font-weight: 750;
+  line-height: 1.15;
+}
+.hotbar-slot > kbd {
+  justify-self: center;
+  margin: .03rem 0 .22rem;
+}
+.hotbar-slot > button, .hotbar-slot-label {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: .16rem;
+  border: 0;
+  padding: .13rem .07rem .25rem;
+  background: transparent;
+  color: #d8ebff;
+  line-height: 1.15;
+  font-size: .76rem;
+  overflow-wrap: anywhere;
+}
+.hotbar-slot button:hover { color: #a6eaff; }
+.hotbar-slot small { color: #adbed1; font-size: .68rem; line-height: 1.28; }
+.hotbar-slot--free strong { color: #b0bfd3; }
+.hotbar-icon {
+  width: 2.3rem;
+  border: 1px solid #466383;
+  background-color: #1a2b41;
+}
+.hotbar-empty-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 5px;
+  border-style: dashed;
+  background: #101a2a;
+  color: #b0c2d7;
+  font-size: 1rem;
+}
+.hotbar-move-icon::after {
+  content: '';
+  width: .8rem;
+  height: 1rem;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 64%, 56% 65%, 73% 91%, 57% 100%, 37% 74%, 8% 100%);
+}
+.hotbar-combos { display: grid; gap: .45rem; }
+.hotbar-combo { padding: .55rem .67rem; }
+.hotbar-combo h4 { margin: 0; font-size: .93rem; color: #f2d7a8; }
+.hotbar-combo p, .hotbar-passives, .hotbar-setup > div {
+  color: #c7d6e6;
+  font-size: .85rem;
+  line-height: 1.45;
+}
+.hotbar-sequence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .22rem;
+  align-items: center;
+  margin: .3rem 0;
+  color: #a8c2dc;
+}
+.hotbar-passives { margin-top: .7rem; }
+.hotbar-passives strong { color: #dcecff; }
+.hotbar-setup {
+  margin-top: .58rem;
+  border: 1px solid #364964;
+  background: #121e30;
+  border-radius: 6px;
+  color: #d1e6fb;
+}
+.hotbar-setup summary { padding: .45rem .65rem; cursor: pointer; font-size: .84rem; font-weight: 730; }
+.hotbar-setup > div { padding: 0 .7rem .6rem; }
+.hotbar-setup ol { padding-inline-start: 1.3rem; margin: .26rem 0 .5rem; }
+.hotbar-setup li { margin-bottom: .2rem; }
+
+@media (max-width: 1000px) {
+  .hotbar-layout { grid-template-columns: minmax(0, 1fr); }
+  .hotbar-combos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 530px) {
+  .hotbar-slots--keyboard { --hotbar-columns: 3; }
+  .hotbar-combos { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 120em) {
+  .hotbar-layout { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: .8rem; }
+  .hotbar-slot > button, .hotbar-slot-label { font-size: .9rem; }
+  .hotbar-slot small { font-size: .76rem; }
+  .hotbar-icon { width: 2.65rem; }
+  .hotbar-combo p, .hotbar-passives { font-size: .93rem; }
+}

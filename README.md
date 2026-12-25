@@ -26,6 +26,7 @@ Abre la dirección que imprime Vite. Para revisar la versión compilada, ejecuta
 - Tarjeta de prioridades con el siguiente punto de pasiva, un objetivo de equipo y una recompensa pendiente.
 - Crafteo de ballestas SSF con bases, afijos y pasos de inversión para campaña, primeros mapas y endgame.
 - Rotaciones para grupos y jefes. En las peleas con un tercer botón opcional puedes desplegarlo desde el panel de rotación.
+- Barra de habilidades recomendada para cada acto y el endgame. Incluye los botones de carga y disparo, un apoyo opcional para jefes y una configuración de dos clics cuando uses los sets de armas.
 - Herramientas para configurar una ballesta con dos sets, estimar el presupuesto de Espíritu y resolver problemas de daño, recarga o reserva.
 - Glosario que busca por nombres localizados o ingleses. GGG lista español de España para el cliente y las fichas de PoE2DB recogen sus nombres. La interfaz y las explicaciones están en español latino.
 - El progreso, la etapa y tus preferencias se guardan en este navegador mediante almacenamiento local.
