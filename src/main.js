@@ -109,7 +109,7 @@ function hero() {
   return '<section class="hero" aria-labelledby="hero-title"><div class="hero-inner">' +
     '<div class="hero-label"><span class="status-dot"></span> PARCHE 1.0.1 <span aria-hidden="true">·</span> MERCENARIO</div>' +
     '<h1 id="hero-title">Cazador de <em>brujas</em></h1>' +
-    '<p>Congela con la ballesta y detona el golpe. Una ruta en español para jugar solo, desde la primera saeta hasta el Atlas.</p>' +
+    '<p>Guia para el chick, hecha con el claudito. Sape 😎🤘</p>' +
     '<div class="hero-actions"><button type="button" class="button button-primary" data-scroll="contenido">Seguir mi ruta <span aria-hidden="true">↓</span></button>' +
     sourceLink(primarySource, 'Guía original de Pohx', 'button button-ghost') + '</div></div></section>';
 }
