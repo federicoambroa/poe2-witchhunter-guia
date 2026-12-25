@@ -30,9 +30,9 @@ Los datos editables están en `src/data/stages.json`, `src/data/skills.json` y `
 
 ## Compilación y Pages
 
-GitHub Actions genera un ZIP con la salida de Vite en cada cambio a `main`. Puedes descargarlo desde la pestaña **Actions**. Para verlo localmente, sirve el contenido con un servidor HTTP estático o usa `npm run preview` en el proyecto.
+Cada push a `main` ejecuta las pruebas y compila la guía con Vite. Cuando ambas tareas pasan, GitHub Actions publica el sitio en GitHub Pages. Las solicitudes de incorporación ejecutan las mismas comprobaciones. Puedes descargar el ZIP de la compilación desde **Actions**.
 
-El flujo de trabajo también admite un despliegue manual. Para usarlo, configura **Settings → Pages → Source → GitHub Actions** en un repo y plan compatibles, y ejecuta **Compilar y publicar** en Actions con **Publicar en Pages** activado. Comprueba antes la visibilidad del sitio en Pages: un repositorio privado no implica que su página también lo sea.
+Para volver a publicar manualmente, ejecuta **Compilar y publicar** en **Actions**, selecciona `main` y activa **Publicar en Pages**. El origen del sitio se configura en **Settings → Pages → Source → GitHub Actions**.
 
 ## Fuentes
 
