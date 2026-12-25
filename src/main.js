@@ -227,11 +227,11 @@ function route(stage) {
     '<aside class="panel focus-panel route-section" id="progreso-actual" tabindex="-1"><h3>Tu progreso</h3><div id="stage-track">' + track(stage) + '</div>' +
     checklist(stage, stage.tasks) + '<div class="priority"><small>Prioridad de la etapa</small>' + skillButton(stage.immediate) + '</div></aside></div>' +
     '<div class="accordion">' +
-    (stage.rewards.length ? details('Recompensas permanentes y objetivos del acto', checklist(stage, stage.rewards, true)) : '') +
+    (stage.rewards.length ? details('Recompensas permanentes y objetivos del acto', checklist(stage, stage.rewards, true), true) : '') +
     details('Árbol y ascendencia', bulletList(stage.passives) +
       '<div class="external-links"><a href="#arbol" class="text-link">Ver el árbol interactivo</a>' +
       (['mapas', 'barrera'].includes(stage.id) ? '<a href="#atlas" class="text-link">Abrir el Atlas</a>' : '') +
-      stageSource(stage) + '</div>') +
+      stageSource(stage) + '</div>', true) +
     '</div>' + stagePager(stage) + '</div></main>';
 }
 
