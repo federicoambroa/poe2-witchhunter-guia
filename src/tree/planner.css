@@ -1,0 +1,234 @@
+.tree-page {
+  max-width: 1370px;
+  margin: 0 auto;
+  padding: 2.1rem 2.4rem 3.25rem;
+}
+.tree-heading { margin-bottom: 1.2rem; }
+.tree-heading h1 {
+  margin: .35rem 0;
+  font: 700 clamp(2.1rem, 5vw, 4.05rem)/1.1 var(--display);
+  letter-spacing: -.04em;
+  color: #f3e5cd;
+}
+.tree-heading p { max-width: 62ch; color: #b8c4d2; }
+.stage-tree-link {
+  display: inline-flex;
+  align-items: center;
+  padding: .3rem .87rem;
+  text-decoration: none;
+  color: #d8c293;
+  background: #252337;
+  border: 1px solid #675641;
+  border-radius: 5px;
+  font-weight: 700;
+  font-size: .84rem;
+}
+.tree-controls {
+  padding: .92rem 1rem .8rem;
+  margin-bottom: .8rem;
+  border: 1px solid #4a3e2e;
+  border-radius: 9px;
+  background: linear-gradient(102deg, #211e1a, #191b25 68%);
+}
+.tree-controls-top {
+  display: grid;
+  grid-template-columns: minmax(205px, .6fr) minmax(0, 1.7fr);
+  gap: 1.1rem;
+  align-items: start;
+}
+.tree-page label {
+  display: block;
+  margin-bottom: .26rem;
+  font-weight: 700;
+  color: #eee0c7;
+  font-size: .84rem;
+}
+.tree-page select, .tree-page input[type=number], .tree-page input[type=search] {
+  min-width: 0;
+  width: 100%;
+  min-height: 37px;
+  border: 1px solid #5a4a34;
+  border-radius: 5px;
+  background: #15151b;
+  color: #f4e8d5;
+  padding: .34rem .5rem;
+  font: inherit;
+  font-size: .88rem;
+}
+.tree-range-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4.4rem;
+  gap: .8rem;
+  align-items: center;
+}
+.tree-range-row input[type=range] { width: 100%; min-width: 0; accent-color: #dbad68; cursor: pointer; }
+.tree-range-row input[type=number] { text-align: center; font-weight: 800; font-variant-numeric: tabular-nums; }
+.tree-range-ends { display: flex; justify-content: space-between; margin: .2rem 5.15rem 0 0; color: #c7b899; font-size: .72rem; }
+.tree-control-options { display: flex; flex-wrap: wrap; gap: .2rem 1.15rem; margin-top: .48rem; }
+.tree-control-options label { display: inline-flex; gap: .4rem; align-items: center; font-size: .78rem; font-weight: 550; }
+.tree-control-options input { accent-color: #deb777; }
+.tree-views, .tree-zoom { display: flex; flex-wrap: wrap; gap: .32rem; }
+.tree-views { margin-top: .35rem; }
+.tree-views button, .tree-zoom button {
+  border: 1px solid #5a4935;
+  background: #221e1b;
+  color: #e7d6b6;
+  border-radius: 5px;
+  padding: .31rem .65rem;
+  min-height: 34px;
+  font: inherit;
+  font-size: .78rem;
+  font-weight: 730;
+}
+.tree-views button:hover, .tree-zoom button:hover { border-color: #d0aa73; background: #3b2d21; }
+.tree-views button[aria-pressed=true] { border-color: #be9257; color: #ffe2a9; background: #39291b; }
+.tree-layout { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: .85rem; align-items: start; }
+.tree-main, .tree-side { min-width: 0; }
+.tree-map {
+  border: 1px solid #5b4630;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #111014;
+  box-shadow: 0 13px 38px #05060962;
+}
+.tree-map-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding: .54rem .68rem;
+  background: linear-gradient(90deg, #2a231b, #19191f);
+  border-bottom: 1px solid #534131;
+}
+#tree-map-label { color: #f5e2bc; font-size: .88rem; font-weight: 780; }
+.tree-zoom button { min-height: 30px; padding-inline: .48rem; }
+.tree-stage {
+  position: relative;
+  background: radial-gradient(ellipse at 52% 47%, #221b17 0, #151316 44%, #0c0c11 78%);
+  isolation: isolate;
+}
+.tree-stage canvas {
+  display: block;
+  width: 100%;
+  height: clamp(460px, 63vh, 760px);
+  cursor: grab;
+  touch-action: none;
+}
+.tree-stage canvas:focus-visible { outline: 2px solid #efc485; outline-offset: -3px; }
+.tree-stage.dragging canvas { cursor: grabbing; }
+.tree-map-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem .8rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: .53rem .68rem;
+  border-top: 1px solid #493829;
+  font-size: .68rem;
+  color: #c5bba8;
+  background: #191719;
+}
+.tree-legend { display: flex; flex-wrap: wrap; gap: .22rem .55rem; }
+.tree-legend span { display: inline-flex; gap: .25rem; align-items: center; }
+.tree-legend i { width: .55rem; height: .55rem; border-radius: 50%; background: var(--legend); }
+.legend-done { --legend: #e9bd78; }
+.legend-next { --legend: #8de8f3; }
+.legend-future { --legend: #b88f60; }
+.legend-one { --legend: #ed8279; }
+.legend-two { --legend: #8fd29d; }
+.legend-refund { --legend: #ef786b; }
+.tree-card, .tree-search, .tree-route {
+  color: #d9d0bf;
+  background: #1b191d;
+  border: 1px solid #4e4032;
+  border-radius: 8px;
+  padding: .86rem;
+}
+.tree-card { margin-bottom: .65rem; }
+.tree-card h4 { margin: 0 0 .37rem; color: #f1d5a5; font-size: 1.02rem; }
+.tree-card p, .tree-card li, .tree-card details { font-size: .84rem; line-height: 1.47; }
+.tree-card p + p, .tree-card label, .tree-card details { margin-top: .52rem; }
+.tree-card .tree-budget {
+  color: #e5d2ae;
+  padding: .4rem .54rem;
+  background: #111317;
+  border-left: 2px solid #ae8555;
+  border-radius: 4px;
+}
+.tree-note { color: #c2b8a9; display: block; }
+.tree-next {
+  margin-top: .44rem;
+  display: grid;
+  gap: .12rem;
+  padding: .43rem .5rem;
+  border: 1px solid #534438;
+  border-radius: 5px;
+  background: #201c1b;
+}
+.tree-next span { color: #e7c899; font-size: .72rem; }
+.tree-node-link {
+  font: inherit;
+  text-align: left;
+  color: #a6e2ef;
+  font-weight: 750;
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+.tree-node-link:hover { color: #fce5b7; text-decoration: underline; }
+.tree-tooltip {
+  position: absolute;
+  width: min(310px, calc(100% - 16px));
+  padding: .58rem .72rem;
+  background: #171316f7;
+  border: 1px solid #886846;
+  border-radius: 6px;
+  box-shadow: 0 7px 18px #0009;
+  pointer-events: none;
+  z-index: 3;
+  font-size: .79rem;
+  line-height: 1.33;
+  color: #f1e5cf;
+}
+.tree-kicker { display: block; font-size: .69rem; color: #d8b77e; }
+.tree-inspect-title { display: block; color: #ffdf9f; font-size: .98rem; line-height: 1.2; margin-top: .2rem; }
+.tree-tooltip small, .tree-inspect small { display: block; color: #b8cad7; font-size: .76rem; margin-bottom: .36rem; }
+.tree-tooltip ul, .tree-card ul { margin: .25rem 0 0; padding-inline-start: 1.04rem; }
+.tree-tooltip li, .tree-card li { padding-bottom: .2rem; }
+.tree-tooltip p, .tree-tooltip details { margin-top: .2rem; }
+.tree-search { margin-top: .65rem; }
+.tree-search ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .3rem .7rem; padding-left: 0; margin-top: .3rem; list-style: none; }
+.tree-search p, .tree-search small { display: block; color: #baac96; font-size: .74rem; margin-top: .28rem; }
+.tree-route { margin-top: .7rem; }
+.tree-route summary { color: #f1d7a9; cursor: pointer; font-weight: 760; }
+.tree-route ol { columns: 4 195px; column-gap: 1.4rem; margin: .55rem 0 0; padding-left: 1.95rem; }
+.tree-route li { break-inside: avoid; padding: .16rem .22rem; color: #aa9d86; font-size: .79rem; }
+.tree-route li.taken { color: #e2b575; }
+.tree-route li.up-next { color: #9ce6f0; background: #213237; border-radius: 4px; }
+.tree-sources { display: flex; flex-wrap: wrap; gap: .35rem .95rem; margin-top: .9rem; font-size: .81rem; }
+.tree-map:fullscreen, .tree-map.tree-expanded { display: flex; flex-direction: column; }
+.tree-map:fullscreen .tree-stage, .tree-map.tree-expanded .tree-stage { flex: 1; min-height: 0; }
+.tree-map:fullscreen canvas, .tree-map.tree-expanded canvas { height: 100%; }
+.tree-map.tree-expanded { position: fixed; inset: 0; z-index: 100; }
+
+@media (max-width: 900px) {
+  .tree-page { padding-inline: 1.35rem; }
+  .tree-layout { grid-template-columns: minmax(0, 1fr) 255px; }
+}
+@media (max-width: 860px) {
+  .tree-layout { grid-template-columns: minmax(0, 1fr); }
+  .tree-main { display: contents; }
+  .tree-side { order: 2; }
+  .tree-search { order: 3; margin-top: 0; }
+  .tree-stage canvas { height: clamp(390px, 57vh, 595px); }
+}
+@media (max-width: 550px) {
+  .tree-page { padding: 1.3rem .85rem 2.15rem; }
+  .tree-controls-top { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+  .tree-control-options { gap: .05rem .8rem; }
+  .tree-map-top { align-items: flex-start; }
+  .tree-zoom button { padding-inline: .41rem; font-size: .72rem; }
+  .stage-tree-link { padding-inline: .59rem; font-size: .78rem; }
+  .tree-stage canvas { height: min(460px, max(355px, 51vh)); }
+}

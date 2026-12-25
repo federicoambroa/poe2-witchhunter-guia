@@ -21,12 +21,14 @@ Abre la dirección que imprime Vite. Para revisar la versión compilada, ejecuta
 
 - Actos 1 a 6, mapas y Barrera mágica. Cada etapa incluye la prioridad de gemas, equipo, pasivas y un checklist de progreso y recompensas.
 - Inventario por etapa con los ejemplos de Pohx. Selecciona una pieza para ver sus afijos, las prioridades para reemplazarla y sus enlaces de consulta y comercio. Las gemas y sus asistencias se pueden inspeccionar desde la misma etapa.
+- Árbol de pasivas navegable con las siete variantes de Pohx, los dos sets de armas y las ascendencias. Guarda el nivel del 1 al 90. El orden intermedio sigue conexiones válidas del árbol y toma en cuenta los puntos de campaña estimados o marcados en tu checklist.
+- Atlas 1.0 con una vista general, siete ramas, descripciones en español e inglés y contadores independientes. Incluye rutas prioritarias de esencias y Abismo para SSF.
 - Rotaciones para grupos y jefes. En las peleas con un tercer botón opcional puedes desplegarlo desde el panel de rotación.
 - Herramientas para configurar una ballesta con dos sets, estimar el presupuesto de Espíritu y resolver problemas de daño, recarga o reserva.
 - Glosario que busca por nombres localizados o ingleses. GGG lista español de España para el cliente y las fichas de PoE2DB recogen sus nombres. La interfaz y las explicaciones están en español latino.
 - El progreso, la etapa y tus preferencias se guardan en este navegador mediante almacenamiento local.
 
-Los datos editables están en `src/data/stages.json`, `src/data/skills.json` y `src/data/equipment.json`. Los enlaces directos en el glosario permiten comprobar la ficha de cada habilidad. Para la posición exacta de cada nodo del árbol, selecciona la variante correspondiente en la guía original.
+Los datos de campaña, habilidades y equipo están en `src/data/`. La geometría, las pasivas y sus traducciones están en `src/tree/`. Los niveles sugeridos y el orden de conexión de los nodos se calculan en `src/tree/plans.js`.
 
 ## Compilación y Pages
 
@@ -38,6 +40,8 @@ Para volver a publicar manualmente, ejecuta **Compilar y publicar** en **Actions
 
 - [Build de Pohx](https://mobalytics.gg/poe-2/builds/pohx-shatter-tactician)
 - [PoE2DB en español](https://poe2db.tw/sp)
+- [Árbol de pasivas de Grinding Gear Games](https://github.com/grindinggear/poe2-skilltree-export)
+- [Fondos originales del Atlas, distribuidos por Exile Compass](https://github.com/juddisjudd/atlas.exilecompass.com/tree/main/static/assets)
 - [Notas de la 1.0.1](https://pathofexile2.com/community/post/24252)
 - [Idiomas del cliente en Steam](https://store.steampowered.com/app/2694490/Path_of_Exile_2/?l=latam)
 

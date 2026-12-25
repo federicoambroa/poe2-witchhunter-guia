@@ -7,6 +7,7 @@ import { equipmentView, escapeText, skillImage } from './equipment.js';
 import stages from './data/stages.json';
 import skills from './data/skills.json';
 import { normalizeSearch, readState, saveState, stageProgress } from './state.js';
+import { mountPlanner, plannerPlaceholder } from './tree/planner.js';
 
 const variantParam = 'ws-ngf5-f7d82102-7e77-4a44-ad24-33b67e8ae7bf';
 const passiveAnchor = '#fb2f1bb7-480e-4bcb-b204-a9eee469dd70-passive-tree-2';
@@ -34,6 +35,18 @@ let catalogQuery = '';
 let weaponSet = 1;
 let selectedGear = 'weapon';
 let lastFocus = null;
+let disposePlanner;
+
+const treePages = ['arbol', 'atlas'];
+const loadTree = {
+  arbol: async () => {
+    const [{ default: tree }, { default: strings }] = await Promise.all([
+      import('./tree/player.json'), import('./tree/player-text.json'),
+    ]);
+    return { default: { ...tree, strings } };
+  },
+  atlas: () => import('./tree/atlas.json'),
+};
 
 function stageTaskId(stage, id) {
   return stage.id + ':' + id;
@@ -41,7 +54,7 @@ function stageTaskId(stage, id) {
 
 function currentPage() {
   const hash = location.hash.slice(1);
-  if (['herramientas', 'glosario'].includes(hash)) return { page: hash };
+  if (treePages.includes(hash) || ['herramientas', 'glosario'].includes(hash)) return { page: hash };
   return { page: 'ruta', stage: stagesById.get(hash) ?? stagesById.get(state.stage) };
 }
 
@@ -59,7 +72,7 @@ function sourceLink(url, label, className = '') {
 }
 
 function controls() {
-  return '<div class="name-toggle segmented" aria-label="Idioma de los nombres de equipo y habilidades">' +
+  return '<div class="name-toggle segmented" aria-label="Idioma de los nombres de la guía">' +
     ['es', 'en'].map(name => '<button type="button" data-names="' + name + '" aria-pressed="' +
       (state.names === name) + '">' + name.toUpperCase() + '</button>').join('') + '</div>';
 }
@@ -79,7 +92,8 @@ function header(page) {
     '<a class="brand" href="#' + state.stage + '"><span class="brand-icon" aria-hidden="true">✦</span>' +
     '<span>Guía de Wraeclast<small>PATH OF EXILE 2</small></span></a>' +
     '<nav class="primary-nav" aria-label="Secciones">' +
-    [[state.stage, 'ruta', 'Ruta'], ['herramientas', 'herramientas', 'Herramientas'], ['glosario', 'glosario', 'Glosario']]
+    [[state.stage, 'ruta', 'Ruta'], ['arbol', 'arbol', 'Árbol'], ['atlas', 'atlas', 'Atlas'],
+      ['herramientas', 'herramientas', 'Herramientas'], ['glosario', 'glosario', 'Glosario']]
       .map(([hash, id, label]) => '<a href="#' + hash + '"' + (page === id ? ' aria-current="page"' : '') + '>' + label + '</a>').join('') +
     '</nav><div class="header-side"><span class="journey-total" title="Progreso total"><span class="status-dot"></span>' +
     '<span id="journey-count">' + completed + ' / ' + total + '</span></span>' + controls() + '</div></div></header>';
@@ -197,7 +211,8 @@ function equipmentContent(stage) {
 function route(stage) {
   const sectionNav = [
     ['equipo-actual', 'Equipo'], ['gemas-actuales', 'Gemas'], ['rotation-panel', 'Rotación'], ['progreso-actual', 'Progreso'],
-  ].map(([id, label]) => '<button type="button" data-scroll="' + id + '">' + label + '</button>').join('');
+  ].map(([id, label]) => '<button type="button" data-scroll="' + id + '">' + label + '</button>').join('') +
+    '<a href="#arbol" class="stage-tree-link">Árbol</a>' + (['mapas', 'barrera'].includes(stage.id) ? '<a href="#atlas" class="stage-tree-link">Atlas</a>' : '');
   return hero() + '<main class="workbench" id="contenido" tabindex="-1">' + stageNav(stage) +
     '<div class="guide-content"><div class="stage-head"><div class="stage-path">' + stage.label + '<span aria-hidden="true">/</span>' + stage.route +
     '</div><h2>' + stage.title + '</h2><p>' + stage.intro + '</p></div>' +
@@ -213,7 +228,10 @@ function route(stage) {
     checklist(stage, stage.tasks) + '<div class="priority"><small>Prioridad de la etapa</small>' + skillButton(stage.immediate) + '</div></aside></div>' +
     '<div class="accordion">' +
     (stage.rewards.length ? details('Recompensas permanentes y objetivos del acto', checklist(stage, stage.rewards, true)) : '') +
-    details('Árbol y ascendencia', bulletList(stage.passives) + stageSource(stage)) +
+    details('Árbol y ascendencia', bulletList(stage.passives) +
+      '<div class="external-links"><a href="#arbol" class="text-link">Ver el árbol interactivo</a>' +
+      (['mapas', 'barrera'].includes(stage.id) ? '<a href="#atlas" class="text-link">Abrir el Atlas</a>' : '') +
+      stageSource(stage) + '</div>') +
     '</div>' + stagePager(stage) + '</div></main>';
 }
 
@@ -292,9 +310,23 @@ function footer() {
 
 function render(focusMain = false) {
   const { page, stage } = currentPage();
-  app.innerHTML = header(page) + (page === 'ruta' ? route(stage) : page === 'herramientas' ? utilities() : glossary()) +
+  disposePlanner?.();
+  disposePlanner = undefined;
+  const isTree = treePages.includes(page);
+  const content = isTree ? plannerPlaceholder(page) : page === 'ruta' ? route(stage) : page === 'herramientas' ? utilities() : glossary();
+  app.innerHTML = header(page) + content +
     footer() + '<dialog id="skill-dialog" aria-labelledby="skill-title"><div id="skill-detail"></div></dialog>';
   if (page === 'glosario') document.querySelector('#skill-search').value = catalogQuery;
+  if (isTree) {
+    const mount = document.querySelector('#tree-mount');
+    loadTree[page]().then(({ default: tree }) => {
+      if (mount.isConnected) disposePlanner = mountPlanner(mount, tree, page === 'atlas', state, persist);
+    }).catch(() => {
+      if (!mount.isConnected) return;
+      mount.setAttribute('aria-busy', 'false');
+      mount.innerHTML = '<p role="alert">El árbol no cargó. Actualiza la página para volver a intentarlo.</p>';
+    });
+  }
   if (focusMain) {
     const main = document.querySelector('main');
     main.focus({ preventScroll: true });

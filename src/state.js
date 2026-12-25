@@ -9,6 +9,25 @@ export const defaults = {
   spirit: 100,
 };
 
+function treeState(value) {
+  const saved = value && typeof value === 'object' ? value : {};
+  const integer = (n, min, max, fallback) =>
+    Number.isInteger(n) ? Math.max(min, Math.min(max, n)) : fallback;
+  return {
+    level: integer(saved.level, 1, 90, 1),
+    variant: ['acto-1', 'acto-2', 'acto-3', 'acto-4', 'acto-5', 'mapas', 'barrera'].includes(saved.variant) ? saved.variant : 'auto',
+    view: ['one', 'two', 'asc'].includes(saved.view) ? saved.view : 'all',
+    target: saved.target === true,
+    estimate: saved.estimate !== false,
+    refunds: saved.refunds === true,
+    extra: integer(saved.extra, -1, 28, -1),
+    asc: ['1', '2'].includes(saved.asc) ? saved.asc : 'auto',
+    ascPoints: [0, 2, 4, 6, 8].includes(saved.ascPoints) ? saved.ascPoints : 0,
+    atlasGroup: integer(saved.atlasGroup, 0, 6, 0),
+    atlasPoints: Array.from({ length: 7 }, (_, i) => integer(saved.atlasPoints?.[i], 0, i ? 8 : 75, 0)),
+  };
+}
+
 export function cleanState(value, stages) {
   const saved = value && typeof value === 'object' ? value : {};
   const validTasks = new Set(stages.flatMap(stage =>
@@ -26,6 +45,7 @@ export function cleanState(value, stages) {
     spirit: typeof saved.spirit === 'number' && Number.isFinite(saved.spirit)
       ? Math.min(250, Math.max(0, Math.round(saved.spirit / 5) * 5))
       : defaults.spirit,
+    tree: treeState(saved.tree),
   };
 }
 

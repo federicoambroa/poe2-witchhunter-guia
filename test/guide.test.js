@@ -3,9 +3,12 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { equipmentFor } from '../src/equipment.js';
 import { cleanState, normalizeSearch, stageProgress } from '../src/state.js';
+import { adjacency, buildPlans, characterProgress, questPoints, variantIndex } from '../src/tree/plans.js';
 
 const stages = JSON.parse(await readFile(new URL('../src/data/stages.json', import.meta.url), 'utf8'));
 const skills = JSON.parse(await readFile(new URL('../src/data/skills.json', import.meta.url), 'utf8'));
+const player = JSON.parse(await readFile(new URL('../src/tree/player.json', import.meta.url), 'utf8'));
+const atlas = JSON.parse(await readFile(new URL('../src/tree/atlas.json', import.meta.url), 'utf8'));
 
 test('cada etapa y habilidad tiene un ID único y referencias completas', () => {
   const byId = new Set(skills.map(skill => skill.id));
@@ -59,4 +62,49 @@ test('se conserva solo el progreso válido y los nombres se buscan sin tildes', 
   assert.equal(state.names, 'en');
   assert.equal(stageProgress(stages[0], state.checked).completed, 1);
   assert.equal(normalizeSearch('  FRAGMENTACIÓN  '), 'fragmentacion');
+});
+
+test('la ruta por nivel respeta los puntos y las conexiones del Mercenario', () => {
+  const plans = buildPlans(player);
+  const links = adjacency(player.edges);
+  const follow = (roots, route) => {
+    const taken = new Set(roots);
+    for (const id of route) {
+      assert.ok([...links.get(id)].some(parent => taken.has(parent)), 'nodo desconectado ' + id);
+      taken.add(id);
+    }
+  };
+  for (const [index, plan] of plans.entries()) {
+    assert.deepEqual(new Set(plan.common), new Set(player.variants[index][0]));
+    follow([player.start], plan.common);
+    for (const [i, set] of plan.sets.entries()) {
+      assert.deepEqual(new Set(set), new Set(player.variants[index][i + 1].filter(id => !plan.common.includes(id))));
+      follow([player.start, ...plan.common], set);
+    }
+  }
+  const level = 34;
+  const index = variantIndex(level, 'auto');
+  const extra = questPoints(level, [], true);
+  const point = characterProgress(plans[index], level, extra, extra, false);
+  assert.equal(index, 2);
+  assert.equal(point.common.length, level - 1 + extra);
+  assert.equal(point.current, point.common.at(-1));
+  assert.ok(point.next);
+  assert.equal(questPoints(level, ['acto-1:crowbell'], false), 2);
+});
+
+test('el Atlas mantiene su ruta conectada y el nivel se guarda con sus límites', () => {
+  const links = adjacency(atlas.edges);
+  for (const [index, route] of atlas.routes.entries()) {
+    const taken = new Set([atlas.roots[index]]);
+    assert.ok(route.length <= (index ? 8 : 75));
+    for (const id of route) {
+      assert.ok([...links.get(id)].some(parent => taken.has(parent)), 'nodo desconectado ' + id);
+      taken.add(id);
+    }
+  }
+  const { tree } = cleanState({ tree: { level: 99, atlasGroup: 4, atlasPoints: [8, 2, 0, 0, 8] } }, stages);
+  assert.equal(tree.level, 90);
+  assert.equal(tree.atlasGroup, 4);
+  assert.deepEqual(tree.atlasPoints, [8, 2, 0, 0, 8, 0, 0]);
 });
