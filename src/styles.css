@@ -217,6 +217,9 @@ footer { border-top: 1px solid #25344a; padding: 1.45rem 2.4rem; background: #0e
   .gem-row { grid-template-columns: 1fr; gap: .4rem; }
   .secondary-page { padding-block: 2rem 3rem; }
 }
+@media (max-width: 360px) {
+  .primary-nav { flex-wrap: wrap; gap: 0 .5rem; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
 }

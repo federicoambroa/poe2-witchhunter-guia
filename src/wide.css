@@ -1,0 +1,115 @@
+@media (min-width: 100em) {
+  :root {
+    font-size: clamp(17px, .8vw, 22px);
+    --wide-content: 124rem;
+    --wide-gutter: clamp(2.4rem, 2.7vw, 4rem);
+  }
+
+  .header-inner,
+  .hero-inner,
+  .workbench,
+  .secondary-page,
+  .tree-page {
+    max-width: var(--wide-content);
+    padding-inline: var(--wide-gutter);
+  }
+
+  .header-inner { min-height: 3.9rem; }
+  .brand-icon { width: 2rem; height: 2rem; }
+  .brand small { font-size: .67rem; }
+  .primary-nav { gap: 2.1rem; }
+  .primary-nav a { font-size: .96rem; }
+  .segmented button { min-height: 1.85rem; font-size: .85rem; }
+
+  .hero {
+    background-image: linear-gradient(90deg, #08101c 4%, #0b1420ec 28%, #0b142076 56%, transparent 84%),
+      linear-gradient(0deg, #0c111b 0%, #09111b14 37%), url('./hero.webp');
+    background-size: cover, cover, min(78%, 96rem) auto;
+    background-position: center, center, right 13%;
+  }
+  .hero h1 { font-size: clamp(4.8rem, 4.8vw, 6.05rem); }
+  .hero p { max-width: 57ch; font-size: 1.1rem; }
+  .hero-inner { padding-block: 2.85rem 3.2rem; }
+  .button { min-height: 2.4rem; }
+
+  .workbench {
+    grid-template-columns: clamp(12rem, 12vw, 15rem) minmax(0, 1fr);
+    gap: clamp(1.4rem, 2.35vw, 3.1rem);
+  }
+  .route-sidebar { top: 5.4rem; }
+  .stage-link { min-height: 3.35rem; padding-inline: .65rem; }
+  .stage-number { flex-basis: 1.7rem; height: 1.7rem; }
+  .stage-link strong { font-size: .95rem; }
+  .stage-link small, .side-label { font-size: .77rem; }
+  .stage-sections button, .stage-tree-link { min-height: 2.1rem; }
+  .priorities-grid { gap: .85rem; }
+  .priority-card { padding: .85rem .92rem; }
+  .priority-card h4 { font-size: .96rem; }
+  .priority-card p { font-size: .93rem; }
+  .priority-card small, .priority-card .text-link, .priority-link { font-size: .83rem; }
+
+  .equipment-inventory { padding: .72rem; }
+  .equipment-slots, .equipment-consumables { gap: .43rem; }
+  .gear-slot { min-height: 6rem; gap: .1rem; padding: .43rem .35rem; }
+  .gear-piece-icon { width: 3.4rem; }
+  .slot-name { font-size: .76rem; }
+  .slot-item { font-size: .82rem; }
+  .equipment-consumables .gear-slot { min-height: 5rem; }
+  .equipment-consumables .slot-name, .equipment-consumables .slot-item { font-size: .7rem; }
+  .equipment-consumables .gear-piece-icon { width: 2.5rem; }
+  .gear-item-head { min-height: 4.6rem; padding: .9rem; }
+  .gear-item-head .category-label { font-size: .72rem; }
+  .gear-alt-name, .gear-level, .gear-links { font-size: .82rem; }
+  .gear-detail ul, .gear-detail .gear-note { font-size: .9rem; }
+  .support-tile { min-height: 2rem; font-size: .84rem; }
+  .check-row input, .addition input { width: 1rem; height: 1rem; flex-basis: 1rem; }
+
+  .tree-layout {
+    grid-template-columns: minmax(0, 1fr) clamp(18rem, 20vw, 24rem);
+    gap: 1.05rem;
+  }
+  .tree-stage canvas { height: clamp(34rem, 65vh, 51rem); }
+  .tree-map:is(:fullscreen, .tree-expanded) canvas { height: 100%; }
+  .tree-card p, .tree-card li, .tree-card details { font-size: .92rem; }
+  .tree-card h4 { font-size: 1.15rem; }
+  .tree-card .tree-kicker, .tree-next span { font-size: .83rem; }
+  .tree-inspect-title { font-size: 1.05rem; }
+  .tree-tooltip { width: min(21rem, calc(100% - 16px)); font-size: .9rem; }
+  .tree-zoom button { min-height: 1.8rem; font-size: .83rem; }
+  .tree-map-footer { font-size: .76rem; }
+  .tree-page select, .tree-page input[type=number], .tree-page input[type=search] { min-height: 2.15rem; }
+  .tree-controls-top { grid-template-columns: minmax(12rem, .65fr) minmax(0, 1.75fr); }
+
+  .secondary-page { padding-block-start: 2.45rem; }
+  .footer-inner { max-width: calc(var(--wide-content) - 2 * var(--wide-gutter)); }
+  footer { padding-inline: var(--wide-gutter); }
+}
+
+@media (min-width: 120em) {
+  .guide-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    column-gap: 1.05rem;
+    align-items: start;
+  }
+  .guide-content > * { grid-column: 1 / -1; min-width: 0; }
+  .guide-content > .equipment-panel { grid-column: 1; }
+  .guide-content > .stage-gems { grid-column: 2; }
+  .equipment-layout { grid-template-columns: minmax(0, 1.07fr) minmax(0, 1fr); }
+  .stage-gems .gem-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr); }
+  .stage-gems .gem-row .skill-inline { line-height: 1.22; }
+  .active-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .accordion { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(32rem, 100%), 1fr)); gap: .7rem; align-items: start; }
+  .accordion > details { margin-top: 0; }
+
+  .tree-layout { grid-template-rows: auto auto 1fr; }
+  .tree-main { display: contents; }
+  .tree-map { grid-column: 1; grid-row: 1 / span 3; }
+  .tree-side { grid-column: 2; grid-row: 1; }
+  .tree-search { grid-column: 2; grid-row: 2; margin-top: 0; }
+
+  .catalog-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .craft-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; padding-inline-start: 0; list-style-position: inside; }
+  .craft-steps li { padding: .77rem .85rem; }
+  .craft-steps p { margin-block: .42rem 0; }
+}

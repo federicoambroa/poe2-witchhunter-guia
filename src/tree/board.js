@@ -24,6 +24,7 @@ export function createBoard(elements, art, inspect) {
   const ctx = canvas.getContext('2d');
   const images = Object.fromEntries(Object.entries(art).map(([key, src]) => [key, image(src)]));
   let view;
+  let fitMode = 'route';
   let scale = 1, offsetX = 0, offsetY = 0, width = 0, height = 0;
   let hover = null, visible = new Map();
   let drag, gesture;
@@ -159,8 +160,10 @@ export function createBoard(elements, art, inspect) {
     ctx.globalAlpha = 1;
   }
 
-  function fit(nodes) {
-    if (!width || !nodes.length) return;
+  function fit(all = false) {
+    fitMode = all ? 'all' : 'route';
+    const nodes = all ? view?.nodes : view?.bounds;
+    if (!width || !height || !nodes?.length) return;
     const xs = nodes.map(n => n[1]), ys = nodes.map(n => n[2]);
     const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
     const margin = Math.min(width, height) < 450 ? 64 : 124;
@@ -180,18 +183,19 @@ export function createBoard(elements, art, inspect) {
   function resize() {
     const box = canvas.getBoundingClientRect();
     const dpr = Math.min(2, devicePixelRatio);
-    const initial = !width;
     offsetX += (box.width - width) / 2;
     offsetY += (box.height - height) / 2;
     width = box.width;
     height = box.height;
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
-    if (initial && view) fit(view.bounds);
+    hideTip();
+    if (fitMode) fit(fitMode === 'all');
     request();
   }
 
   function zoom(factor, x = width / 2, y = height / 2) {
+    fitMode = null;
     const next = Math.max(.009, Math.min(1.25, scale * factor));
     offsetX = x - (x - offsetX) * next / scale;
     offsetY = y - (y - offsetY) * next / scale;
@@ -259,6 +263,7 @@ export function createBoard(elements, art, inspect) {
     } else if (drag) {
       if (Math.hypot(x - drag.start[0], y - drag.start[1]) >= 4) drag.moved = true;
       if (!drag.moved) return;
+      fitMode = null;
       offsetX += x - drag.last[0];
       offsetY += y - drag.last[1];
       drag.last = [x, y];
@@ -288,10 +293,15 @@ export function createBoard(elements, art, inspect) {
 
   canvas.addEventListener('keydown', e => {
     const delta = { ArrowLeft: [70, 0], ArrowRight: [-70, 0], ArrowUp: [0, 70], ArrowDown: [0, -70] }[e.key];
-    if (delta) { offsetX += delta[0]; offsetY += delta[1]; request(); }
+    if (delta) {
+      fitMode = null;
+      offsetX += delta[0];
+      offsetY += delta[1];
+      request();
+    }
     else if (e.key === '+' || e.key === '=') zoom(1.23);
     else if (e.key === '-') zoom(1 / 1.23);
-    else if (e.key === 'Home' && view) fit(view.bounds);
+    else if (e.key === 'Home' && view) fit();
     else if (e.key === 'Escape') hideTip();
     else return;
     e.preventDefault();
@@ -305,14 +315,15 @@ export function createBoard(elements, art, inspect) {
     update(next, reset = false) {
       view = next;
       hideTip();
-      if (reset) fit(view.bounds);
+      if (reset) fit();
       request();
     },
     zoom,
-    fit: all => view && fit(all ? view.nodes : view.bounds),
+    fit,
     center(id) {
       const node = view?.byId.get(id);
       if (!node) return;
+      fitMode = null;
       scale = Math.max(scale, .128);
       offsetX = width / 2 - node[1] * scale;
       offsetY = height / 2 - node[2] * scale;

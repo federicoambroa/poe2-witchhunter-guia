@@ -11,6 +11,7 @@ import { mountPlanner, plannerPlaceholder } from './tree/planner.js';
 import { buildPlans, maxCharacterLevel } from './tree/plans.js';
 import { craftingPage, craftingPhase, craftingRecipe } from './crafting.js';
 import { prioritiesPanel, refreshPassive, refreshReward } from './priorities.js';
+import './wide.css';
 
 const primarySource = 'https://mobalytics.gg/poe-2/builds/pohx-shatter-tactician';
 const glossarySource = 'https://poe2db.tw/sp';
