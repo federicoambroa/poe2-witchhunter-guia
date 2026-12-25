@@ -193,6 +193,16 @@
 .gear-upgrades > div { padding: .15rem .75rem .6rem; color: #b9ccdf; font-size: .84rem; }
 .stage-gems > p { margin-top: .3rem; }
 .stage-gems .gem-list { margin-top: .5rem; }
+.gem-group + .gem-group { margin-top: .65rem; }
+.gem-group h4 {
+  margin: 0;
+  padding-top: .46rem;
+  border-top: 1px solid #354963;
+  font-size: .91rem;
+  color: #e7cb9b;
+}
+.gem-group-hint { margin-top: .22rem; color: var(--muted); font-size: .8rem; line-height: 1.45; }
+.gem-cut-note { display: block; margin-block: .28rem; color: #a9dff3; font-size: .79rem; font-weight: 680; }
 .stage-gems .gem-row { grid-template-columns: minmax(11rem, .95fr) minmax(0, 1.45fr); }
 .gem-primary { display: flex; align-items: center; gap: .66rem; }
 .gem-main-icon { width: 3.05rem; background-color: #1a2a3c; border: 1px solid #3b536f; }

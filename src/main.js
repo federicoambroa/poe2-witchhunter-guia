@@ -182,17 +182,42 @@ function gearLinks(stage) {
   ).join('') + '</div>';
 }
 
+const gemGroups = [
+  ['habilidad', 'Gemas de habilidad', 'Talla estas municiones y habilidades activas con una gema de habilidad sin tallar.'],
+  ['espiritu', 'Gemas de espíritu', 'Usa una gema de espíritu sin tallar. Activa el efecto persistente desde el panel de habilidades para que reserve Espíritu.'],
+  ['ascendencia', 'Habilidades de ascendencia', 'Desbloquéalas en el árbol de ascendencia.'],
+  ['arma', 'Habilidades del arma', 'Disparo con ballesta está disponible al equipar una ballesta.'],
+];
+
+function gemGroup(skill) {
+  if (skill.id === 'Crossbow_Shot') return 'arma';
+  if (skill.kind === 'Espíritu') return 'espiritu';
+  if (skill.kind === 'Ascendencia') return 'ascendencia';
+  return 'habilidad';
+}
+
 function gemTable(stage) {
-  return '<div class="gem-list">' + stage.skills.map(([id, role, supports]) => {
+  const row = ([id, role, supports]) => {
     const skill = skillsById.get(id);
     const gems = supports.length ? supports.map(support => {
       const gem = skillsById.get(support);
       return '<button type="button" class="support-tile" data-skill="' + support + '">' +
         skillImage(support, 'support-icon') + '<span>' + escapeText(displayName(gem)) + '</span></button>';
     }).join('') : '<span class="muted">Sin asistencias en esta referencia</span>';
+    const herald = id === 'Herald_of_Ice'
+      ? '<span class="gem-cut-note">Gema sin tallar de nivel 4 o superior · Reserva 30 de Espíritu</span>' +
+        (stage.id === 'acto-1' ? '<span class="gem-role">En Freythorn, el Rey en las Brumas te da la gema de nivel 4. Usa también la calavera que deja para obtener +30 de Espíritu.</span>' : '')
+      : '';
     return '<article class="gem-row"><div class="gem-primary">' + skillImage(id, 'gem-main-icon') + '<div>' +
       skillButton(id) + '<small>' + escapeText(secondName(skill)) + '</small><span class="gem-role">' +
-      escapeText(role) + '</span></div></div><div class="gem-chips">' + gems + '</div></article>';
+      escapeText(role) + '</span>' + herald + '</div></div><div class="gem-chips">' + gems + '</div></article>';
+  };
+  return '<div class="gem-list">' + gemGroups.map(([kind, title, hint]) => {
+    const entries = stage.skills.filter(([id]) => gemGroup(skillsById.get(id)) === kind);
+    if (!entries.length) return '';
+    const headingId = 'gemas-tipo-' + kind;
+    return '<section class="gem-group" aria-labelledby="' + headingId + '"><h4 id="' + headingId + '">' + title +
+      '</h4><p class="gem-group-hint">' + hint + '</p>' + entries.map(row).join('') + '</section>';
   }).join('') + '</div>';
 }
 
@@ -225,7 +250,8 @@ function route(stage) {
     '<details class="gear-upgrades"><summary>Mejoras recomendadas para esta etapa</summary><div>' +
     bulletList(stage.gear) + gearLinks(stage) + '</div></details></section>' +
     '<section class="panel stage-gems route-section" id="gemas-actuales" tabindex="-1"><h3>Gemas y asistencias</h3>' +
-    '<p class="muted">Selecciona un icono para ver qué hace y cómo se llama en el juego.</p>' + gemTable(stage) + '</section>' +
+    '<p class="muted">Las asistencias de cada fila se tallan con una gema de asistencia sin tallar y se engarzan en esa habilidad.</p>' +
+    gemTable(stage) + '</section>' +
     '<div class="active-grid">' + section('Rotación', rotation(stage), 'id="rotation-panel" tabindex="-1"') +
     '<aside class="panel focus-panel route-section" id="progreso-actual" tabindex="-1"><h3>Tu progreso</h3><div id="stage-track">' + track(stage) + '</div>' +
     checklist(stage, stage.tasks) + '<div class="priority"><small>Prioridad de la etapa</small>' + skillButton(stage.immediate) + '</div></aside></div>' +
