@@ -1,5 +1,5 @@
 import { createBoard, nodeName, nodeText } from './board.js';
-import { buildPlans, characterProgress, questPoints, variantIndex, variants } from './plans.js';
+import { buildPlans, characterProgress, lateGameLevel, lateGoals, maxCharacterLevel, progressionSettings, variantIndex, variants } from './plans.js';
 import { escapeText as esc } from '../equipment.js';
 import { normalizeSearch } from '../state.js';
 import ring from './art/class-ring.webp';
@@ -26,11 +26,10 @@ const art = {
       .map((src, index) => ['background' + index, src])),
   },
 };
-const source = 'https://mobalytics.gg/poe-2/builds/pohx-shatter-tactician';
 const atlasCounts = [75, 8, 8, 8, 8, 8, 8];
 const atlasIntro = [
   'Prioridad de esta guía para conseguir esencias en SSF. Consecuencias del edicto abre la ruta y Eones de escalada ayuda a sostener las piedras de ruta.',
-  'El árbol de Pohx marca una entrada en Ritual. Desde allí puedes orientar tu ruta según los favores que estés buscando.',
+  'Desde la entrada de Ritual puedes orientar tu ruta según los favores que estés buscando.',
   'Consulta bonificaciones de la Fisura. La ruta principal de esta guía se concentra en esencias y Abismo.',
   'Explora la rama de Delirio. Los puntos que consigas aquí se gastan en su propio árbol.',
   'Prioriza Ruptura expansiva y los nodos de profundidad. La ruta pone primero las mejoras de Abismo y deja las opciones de facción para después.',
@@ -49,13 +48,12 @@ const statuses = {
 const button = (label, action, extra = '') => '<button type="button" data-tree-action="' + action + '" ' + extra + '>' + label + '</button>';
 const press = value => 'aria-pressed="' + value + '"';
 const option = (value, label, selected) => '<option value="' + value + '"' + (selected ? ' selected' : '') + '>' + label + '</option>';
-const external = (url, text) => '<a class="text-link" href="' + url + '" target="_blank" rel="noopener noreferrer">' + text + ' ↗</a>';
 
 function controls(atlas, prefs, data) {
   const group = prefs.atlasGroup;
   const current = atlas ? prefs.atlasPoints[group] : prefs.level;
   const min = atlas ? 0 : 1;
-  const max = atlas ? atlasCounts[group] : 90;
+  const max = atlas ? atlasCounts[group] : maxCharacterLevel;
   const label = atlas ? 'Puntos disponibles en este árbol' : 'Nivel de tu personaje';
   return '<div class="tree-controls-top"><div class="tree-picker">' +
     (atlas ?
@@ -69,7 +67,7 @@ function controls(atlas, prefs, data) {
     '"><input type="number" id="tree-number" aria-label="' + label + ' (número)" min="' + min + '" max="' + max +
     '" value="' + current + '"></div>' +
     '<div class="tree-range-ends"><span>' + (atlas ? '0 puntos' : 'Nivel 1') + '</span><span>' +
-    (atlas ? max + ' puntos' : 'Nivel 90') + '</span></div></div></div>' +
+    (atlas ? max + ' puntos' : 'Nivel ' + max) + '</span></div></div></div>' +
     (atlas ? '' : '<div class="tree-control-options"><label><input type="checkbox" id="tree-quests"' +
       (prefs.estimate ? ' checked' : '') + '> Estimar los puntos de misión por nivel</label>' +
       '<label><input type="checkbox" id="tree-target"' + (prefs.target ? ' checked' : '') + '> Mostrar la plantilla completa</label>' +
@@ -97,8 +95,8 @@ export function plannerPlaceholder(page) {
 export function mountPlanner(root, raw, atlas, state, persist) {
   const prefs = state.tree;
   const language = state.names;
-  const plans = atlas ? null : buildPlans(raw);
-  const byId = new Map(raw.nodes.map(n => [n[0], n]));
+  const plans = atlas ? null : raw.plans ?? buildPlans(raw);
+  const byId = raw.nodesById ?? new Map(raw.nodes.map(n => [n[0], n]));
   const nodeGroups = new Map();
   const edgeGroups = new Map();
   for (const n of raw.nodes) {
@@ -139,12 +137,7 @@ export function mountPlanner(root, raw, atlas, state, persist) {
     '<input id="tree-search" type="search" placeholder="Nombre en español o inglés" autocomplete="off">' +
     '<div id="tree-results"></div></div></div>' +
     '<aside class="tree-side"><div id="tree-advice"></div><div id="tree-inspector"></div></aside></div>' +
-    '<details class="tree-route" open><summary id="tree-route-title"></summary><div id="tree-route-list"></div></details>' +
-    '<div class="tree-sources">' +
-    external(source + (atlas ? '#21a901cc-7bf0-4d0a-8716-f2703658d44a' : '#75afeda1-bcde-4039-a3f1-02d789d2c411'), 'Guía de Pohx') +
-    external('https://poe2db.tw/sp/' + (atlas ? 'atlas-skill-tree/' : 'passive-skill-tree/'), 'Árbol del juego en PoE2DB') +
-    (atlas ? external('https://pathofexile2.com/community/post/683', 'Cambios del Atlas en 1.0') :
-      external('https://github.com/grindinggear/poe2-skilltree-export', 'Arte y datos de Grinding Gear Games')) + '</div>';
+    '<details class="tree-route" open><summary id="tree-route-title"></summary><div id="tree-route-list"></div></details>';
 
   const graph = createBoard({ canvas: el('tree-canvas'), stage: el('tree-stage'), tooltip: el('tree-tooltip') }, atlas ? art.atlas : art.player, id => {
     picked = id;
@@ -185,9 +178,8 @@ export function mountPlanner(root, raw, atlas, state, persist) {
     const index = variantIndex(prefs.level, prefs.variant);
     const shape = variants[index];
     const plan = plans[index];
-    const extra = questPoints(prefs.level, state.checked, prefs.estimate);
-    const budgetExtra = prefs.estimate ? extra : prefs.extra >= 0 ? prefs.extra : extra;
-    const progress = characterProgress(plan, prefs.level, budgetExtra, Math.min(24, budgetExtra), prefs.target);
+    const { questBonus, bonus, cap } = progressionSettings(prefs, state.checked);
+    const progress = characterProgress(plan, prefs.level, bonus, cap, prefs.target, prefs.lateGoal);
     let group = 0;
     let rootId = raw.start;
     let queue = plan.common;
@@ -210,16 +202,18 @@ export function mountPlanner(root, raw, atlas, state, persist) {
       tally = progress.sets[selectedSet].length;
       subtitle += selectedSet === 0 ? ' · Set I' : ' · Set II';
     }
-    const next = queue[tally];
+    const next = group ? queue[tally] : selectedSet === null ? (progress.next ?? (progress.lateReady ? progress.nextLate : undefined))
+      : progress.nextSets[selectedSet];
     const atLevel = group || prefs.target ? null : selectedSet === null ? progress.current :
-      progress.budget > progress.common.length ? queue[tally - 1] : null;
+      progress.previous[selectedSet];
     if (prefs.refunds && previousRoute && index > 0) {
-      const future = new Set([ ...plan.common, ...plan.sets.flat() ]);
+      const future = new Set([ ...plan.common, ...plan.sets.flat(), ...progress.late ]);
       for (const id of [ ...previousRoute.common, ...previousRoute.sets.flat() ]) if (!future.has(id)) states.set(id, 'refund');
     }
     if (!group) {
       const activeCommon = new Set(progress.common);
       for (const id of plan.common) states.set(id, activeCommon.has(id) ? 'done' : 'future');
+      for (const id of progress.late) states.set(id, progress.applied.includes(id) ? 'done' : 'future');
       plan.sets.forEach((set, i) => {
         const active = new Set(progress.sets[i]);
         for (const id of set) {
@@ -232,26 +226,32 @@ export function mountPlanner(root, raw, atlas, state, persist) {
     states.set(rootId, 'done');
     if (atLevel) states.set(atLevel, 'next');
     if (next) states.set(next, 'next');
+    const late = !group && prefs.view === 'all' && progress.late.length ? {
+      queue: progress.late, tally: progress.applied.length, ready: progress.lateReady,
+    } : null;
     const advice = group ?
-      '<p>Los puntos de ascendencia salen de las pruebas. Pohx recomienda Estratega durante la campaña y exporta variantes de Cazador de brujas.</p>' +
+      '<p>Los puntos de ascendencia salen de las pruebas. Usa Estratega durante la campaña y elige Cazador de brujas cuando quieras potenciar las explosiones o el daño a jefes.</p>' +
       '<label for="asc-class">Ascendencia</label><select id="asc-class">' + option('auto', 'Por etapa', prefs.asc === 'auto') +
       option('1', 'Estratega', prefs.asc === '1') + option('2', 'Cazador de brujas', prefs.asc === '2') +
       '</select><label for="asc-points">Puntos ganados en pruebas</label><select id="asc-points">' +
       [0, 2, 4, 6, 8].map(n => option(n, n, n === prefs.ascPoints)).join('') + '</select>' +
       formatNext(next, 'Siguiente punto de ascendencia') :
       '<p>' + esc(shape.purpose) + '</p><p class="tree-budget"><strong>' + progress.budget + '</strong> puntos disponibles · <strong>' +
-      budgetExtra + '</strong> de campaña' + (prefs.extra >= 0 && !prefs.estimate ? ' ajustados' : prefs.estimate ? ' estimados' : ' marcados') + '</p>' +
+      bonus + '</strong> extra' + (prefs.extra >= 0 && !prefs.estimate ? ' ajustados' : prefs.estimate ? ' de campaña estimados' : ' de campaña marcados') + '</p>' +
       (prefs.estimate ? '' : '<label for="tree-extra">Ajustar puntos extra</label><input type="number" min="0" max="28" id="tree-extra" placeholder="' +
-        extra + ' del checklist" value="' + (prefs.extra >= 0 ? prefs.extra : '') + '">' +
+        questBonus + ' del checklist" value="' + (prefs.extra >= 0 ? prefs.extra : '') + '">' +
         '<small class="tree-note">Déjalo vacío para usar las recompensas marcadas en Ruta.</small>') +
+      (late ? '<label for="late-goal">Prioridad del 91 al 100</label><select id="late-goal">' +
+        Object.entries(lateGoals).map(([id, goal]) => option(id, goal.label, prefs.lateGoal === id)).join('') + '</select>' : '') +
       formatNext(atLevel, selectedSet === null ? 'Punto al llegar a nivel ' + prefs.level : 'Último punto en este set') +
-      formatNext(next, selectedSet === null ? 'Siguiente punto común' : 'Siguiente punto de este set') +
+      formatNext(next, selectedSet !== null ? 'Siguiente punto de este set' : progress.next ? 'Siguiente punto común' : 'Siguiente en la ruta avanzada') +
+      (prefs.view === 'all' && !atLevel ? progress.previous.map((id, i) => formatNext(id, 'Punto al nivel ' + prefs.level + ' · Set ' + (i === 0 ? 'I' : 'II'))).join('') : '') +
       (prefs.view === 'all' ? progress.nextSets.map((id, i) => formatNext(id, 'Siguiente del Set ' + (i === 0 ? 'I' : 'II'))).join('') : '') +
-      (!next && !atLevel && !progress.nextSets.some(Boolean) ? '<p class="tree-note">La ruta de referencia de esta etapa está completa. Los puntos restantes quedan disponibles según tu equipo.</p>' : '') +
-      '<details><summary>Cómo se calcula el orden</summary><p>La ruta conecta los nodos que Pohx eligió para cada etapa. Los niveles de cambio y el orden intermedio son recomendaciones de esta guía. Puedes fijar la variante si tu acto y tu nivel no coinciden.</p></details>';
+      (progress.unspent && !prefs.target ? '<p class="tree-note">Puntos libres en esta ruta: ' + progress.unspent + '.</p>' : '') +
+      '<details><summary>Cómo se calcula el orden</summary><p>La ruta usa conexiones válidas de cada variante. Se completan primero las pasivas comunes y los sets que permiten tus recompensas de campaña. Puedes fijar la variante si tu acto y tu nivel no coinciden.</p></details>';
     const guideIds = group ? [rootId, ...queue] : index === 0 ?
-      [rootId, ...queue] : [rootId, ...(progress.common.length ? progress.common : plan.common.slice(0, 18)), ...progress.sets.flat(), ...[atLevel, next].filter(Boolean)];
-    return { group, rootId, queue, tally, states, subtitle, advice, bounds: guideIds.map(id => byId.get(id)), count: queue.length };
+      [rootId, ...queue] : [rootId, ...(progress.common.length ? progress.common : plan.common.slice(0, 18)), ...progress.sets.flat(), ...progress.applied, ...[atLevel, next].filter(Boolean)];
+    return { group, rootId, queue, tally, states, subtitle, advice, late, bounds: guideIds.map(id => byId.get(id)), count: queue.length };
   }
 
   function getAtlas() {
@@ -294,9 +294,16 @@ export function mountPlanner(root, raw, atlas, state, persist) {
       el('tree-route-list').innerHTML = '<p>Explora esta rama con el mapa o el buscador.</p>';
       return;
     }
-    el('tree-route-list').innerHTML = '<ol>' + current.queue.map((id, i) => '<li class="' +
-      (i < current.tally ? 'taken' : i === current.tally ? 'up-next' : '') + '"' +
-      (i === current.tally ? ' aria-current="step"' : '') + '>' + nodeButton(id) + '</li>').join('') + '</ol>';
+    const order = (queue, tally, ready = true) => '<ol>' + queue.map((id, i) => '<li class="' +
+      (i < tally ? 'taken' : ready && i === tally ? 'up-next' : '') + '"' +
+      (ready && i === tally ? ' aria-current="step"' : '') + '>' + nodeButton(id) + '</li>').join('') + '</ol>';
+    const late = current.late;
+    el('tree-route-list').innerHTML = (late ?
+      '<section class="late-plan"><div><h3>Pasivas del 91 al 100 · ' + esc(lateGoals[prefs.lateGoal].label) + '</h3><p>' +
+      esc(lateGoals[prefs.lateGoal].purpose) + '</p></div>' +
+      '<p class="tree-note">' + (late.ready ? 'Estos puntos se agregan a los dos sets cuando terminas la ruta base.' :
+        'Termina primero las pasivas que faltan en la ruta base. Las ramas avanzadas quedan visibles para planear el cambio.') + '</p>' +
+      order(late.queue, late.tally, late.ready) + '</section>' : '') + order(current.queue, current.tally);
   }
 
   function update(reset = false, rebuild = true) {
@@ -346,15 +353,16 @@ export function mountPlanner(root, raw, atlas, state, persist) {
 
   function setValue(rawValue) {
     const min = atlas ? 0 : 1;
-    const max = atlas ? atlasCounts[prefs.atlasGroup] : 90;
+    const max = atlas ? atlasCounts[prefs.atlasGroup] : maxCharacterLevel;
     const value = Math.min(max, Math.max(min, Math.round(Number(rawValue))));
     if (!Number.isFinite(value)) return;
     const before = variantIndex(prefs.level, prefs.variant);
+    const wasLate = prefs.level >= lateGameLevel;
     if (atlas) prefs.atlasPoints[prefs.atlasGroup] = value;
     else prefs.level = value;
     el('tree-range').value = value;
     el('tree-number').value = value;
-    update(!atlas && before !== variantIndex(prefs.level, prefs.variant));
+    update(!atlas && (before !== variantIndex(prefs.level, prefs.variant) || wasLate !== (prefs.level >= lateGameLevel)));
     persist();
   }
 
@@ -382,6 +390,10 @@ export function mountPlanner(root, raw, atlas, state, persist) {
       setValue(field.value || el('tree-range').value);
     } else if (field.id === 'tree-range') {
       if (!atlas) graph.fit(false);
+    } else if (field.id === 'late-goal') {
+      prefs.lateGoal = field.value;
+      update(true);
+      el(field.id)?.focus({ preventScroll: true });
     } else if (field.id === 'tree-extra') {
       prefs.extra = field.value === '' ? -1 : Math.min(28, Math.max(0, Math.round(Number(field.value))));
       update();

@@ -1,6 +1,6 @@
 # Guía de Wraeclast · Cazador de brujas
 
-Guía interactiva de ballesta fría para jugar solo en **Path of Exile 2 1.0.1**, escrita en español latino. Sigue la ruta de Pohx desde Mercenario y Estratega en campaña hasta Cazador de brujas, con un ajuste opcional de evasión y Barrera mágica en endgame.
+Guía interactiva de ballesta fría para jugar solo en **Path of Exile 2 1.0.1**, escrita en español latino. Sigue la ruta desde Mercenario y Estratega en campaña hasta Cazador de brujas, con un ajuste opcional de evasión y Barrera mágica en endgame.
 
 [Abrir la guía en GitHub Pages](https://federicoambroa.github.io/poe2-witchhunter-guia/)
 
@@ -20,9 +20,11 @@ Abre la dirección que imprime Vite. Para revisar la versión compilada, ejecuta
 ## Qué incluye
 
 - Actos 1 a 6, mapas y Barrera mágica. Cada etapa incluye la prioridad de gemas, equipo, pasivas y un checklist de progreso y recompensas.
-- Inventario por etapa con los ejemplos de Pohx. Selecciona una pieza para ver sus afijos, las prioridades para reemplazarla y sus enlaces de consulta y comercio. Las gemas y sus asistencias se pueden inspeccionar desde la misma etapa.
-- Árbol de pasivas navegable con las siete variantes de Pohx, los dos sets de armas y las ascendencias. Guarda el nivel del 1 al 90. El orden intermedio sigue conexiones válidas del árbol y toma en cuenta los puntos de campaña estimados o marcados en tu checklist.
+- Inventario con ejemplos por etapa. Selecciona una pieza para ver sus afijos, las prioridades para reemplazarla y sus enlaces de consulta y comercio. Las gemas y sus asistencias se pueden inspeccionar desde la misma etapa.
+- Árbol de pasivas navegable con siete variantes, los dos sets de armas y las ascendencias. Guarda el nivel del 1 al 100 y añade rutas de daño a jefes y supervivencia para los últimos niveles. El orden intermedio sigue conexiones válidas del árbol y toma en cuenta los puntos de campaña estimados o marcados en tu checklist.
 - Atlas 1.0 con una vista general, siete ramas, descripciones en español e inglés y contadores independientes. Incluye rutas prioritarias de esencias y Abismo para SSF.
+- Tarjeta de prioridades con el siguiente punto de pasiva, un objetivo de equipo y una recompensa pendiente.
+- Crafteo de ballestas SSF con bases, afijos y pasos de inversión para campaña, primeros mapas y endgame.
 - Rotaciones para grupos y jefes. En las peleas con un tercer botón opcional puedes desplegarlo desde el panel de rotación.
 - Herramientas para configurar una ballesta con dos sets, estimar el presupuesto de Espíritu y resolver problemas de daño, recarga o reserva.
 - Glosario que busca por nombres localizados o ingleses. GGG lista español de España para el cliente y las fichas de PoE2DB recogen sus nombres. La interfaz y las explicaciones están en español latino.
@@ -38,11 +40,10 @@ Para volver a publicar manualmente, ejecuta **Compilar y publicar** en **Actions
 
 ## Fuentes
 
-- [Build de Pohx](https://mobalytics.gg/poe-2/builds/pohx-shatter-tactician)
 - [PoE2DB en español](https://poe2db.tw/sp)
 - [Árbol de pasivas de Grinding Gear Games](https://github.com/grindinggear/poe2-skilltree-export)
 - [Fondos originales del Atlas, distribuidos por Exile Compass](https://github.com/juddisjudd/atlas.exilecompass.com/tree/main/static/assets)
 - [Notas de la 1.0.1](https://pathofexile2.com/community/post/24252)
 - [Idiomas del cliente en Steam](https://store.steampowered.com/app/2694490/Path_of_Exile_2/?l=latam)
 
-Sitio de fans. El texto y la ilustración de portada de esta adaptación son originales. Los iconos de objetos, habilidades y asistencias pertenecen a Grinding Gear Games y provienen de la guía de Pohx en Mobalytics.
+Sitio de fans. El texto y la ilustración de portada de esta adaptación son originales. Los iconos de objetos, habilidades y asistencias pertenecen a Grinding Gear Games.

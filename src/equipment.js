@@ -47,7 +47,7 @@ const replacement = {
 
 const strongReplacements = {
   weapon: [
-    'Prioriza una base con saeta adicional. Pohx recomienda grabada, lóbrega o barnizada cuando su implícito lo indica.',
+    'Prioriza una grabada, lóbrega o barnizada con una saeta adicional en el implícito.',
     'El daño físico base y el frío añadido ayudan a congelar. Los niveles de proyectiles y la velocidad de ataque son mejoras posteriores.',
   ],
   amulet: ['Equilibra Espíritu, atributos y resistencias. Los niveles de proyectiles ganan valor cuando ya puedes activar tus persistentes.'],
@@ -70,6 +70,10 @@ export function equipmentFor(stage) {
 export function skillImage(id, className = '') {
   const index = data.skillIcons[id];
   return sprite(index, className, id ? id[0] : '·');
+}
+
+export function itemImage(item, className) {
+  return sprite(item.icon, className);
 }
 
 function sprite(index, className = '', fallback = '◇') {
@@ -96,7 +100,8 @@ function labelFor(item, slot, names, set) {
 function slotBox(item, slot, selected, names, set) {
   const label = labelFor(item, slot, names, set);
   const content = '<span class="slot-name">' + labels[slot] + '</span>' +
-    sprite(item?.icon, 'gear-piece-icon', labels[slot][0]) + '<span class="slot-item">' + escapeText(label) + '</span>';
+    (item ? itemImage(item, 'gear-piece-icon') : sprite(undefined, 'gear-piece-icon', labels[slot][0])) +
+    '<span class="slot-item">' + escapeText(label) + '</span>';
   const className = 'gear-slot gear-slot--' + slot + (item?.unique ? ' gear-slot--unique' : '');
   if (!item) return '<div class="' + className + ' gear-slot--empty">' + content + '</div>';
   return '<button type="button" class="' + className + '" data-gear-slot="' + slot +
@@ -128,7 +133,7 @@ function itemDetail(stage, item, names, set, source) {
     : '';
   return '<article class="gear-detail" id="gear-detail" aria-live="polite">' +
     '<div class="gear-item-head' + (item.unique ? ' gear-item-head--unique' : '') + '">' + sprite(item.icon, 'gear-detail-icon') +
-    '<div><span class="category-label">' + labels[item.slot] + ' · ' + (item.unique ? 'Único' : 'Ejemplo de Pohx') + '</span>' +
+    '<div><span class="category-label">' + labels[item.slot] + ' · ' + (item.unique ? 'Único' : 'Pieza de ejemplo') + '</span>' +
     '<h4>' + escapeText(name) + '</h4>' + alternate +
     (base ? '<span class="gear-level">' + escapeText(base) + '</span>' : '') +
     (item.requirement ? '<span class="gear-level">Requiere nivel ' + item.requirement + '</span>' : '') +
@@ -136,7 +141,7 @@ function itemDetail(stage, item, names, set, source) {
     setNote + '<div class="gear-detail-columns"><section><h5>' +
     (item.unique ? 'Efectos del único' : 'Modificadores del ejemplo') + '</h5>' +
     (modifiers.length ? list(modifiers) : '<p class="muted">' +
-      (item.unique ? 'Consulta la ficha para ver las propiedades del único.' : 'Pohx muestra esta base sin afijos adicionales.') + '</p>') +
+      (item.unique ? 'Consulta la ficha para ver las propiedades del único.' : 'Esta base de ejemplo no lleva afijos adicionales.') + '</p>') +
     (item.note ? '<p class="gear-note">' + escapeText(item.note) + '</p>' : '') +
     '</section><section><h5>Qué buscar si lo reemplazas</h5>' + list(priority(stage, item)) + '</section></div>' +
     '<div class="gear-links">' +

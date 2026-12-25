@@ -206,7 +206,6 @@
 .tree-route li { break-inside: avoid; padding: .16rem .22rem; color: #aa9d86; font-size: .79rem; }
 .tree-route li.taken { color: #e2b575; }
 .tree-route li.up-next { color: #9ce6f0; background: #213237; border-radius: 4px; }
-.tree-sources { display: flex; flex-wrap: wrap; gap: .35rem .95rem; margin-top: .9rem; font-size: .81rem; }
 .tree-map:fullscreen, .tree-map.tree-expanded { display: flex; flex-direction: column; }
 .tree-map:fullscreen .tree-stage, .tree-map.tree-expanded .tree-stage { flex: 1; min-height: 0; }
 .tree-map:fullscreen canvas, .tree-map.tree-expanded canvas { height: 100%; }
@@ -232,3 +231,16 @@
   .stage-tree-link { padding-inline: .59rem; font-size: .78rem; }
   .tree-stage canvas { height: min(460px, max(355px, 51vh)); }
 }
+
+.late-plan {
+  display: grid;
+  gap: .52rem;
+  padding: .7rem;
+  margin-top: .6rem;
+  background: #27211d;
+  border: 1px solid #655038;
+  border-radius: 6px;
+}
+.late-plan h3 { margin: 0 0 .15rem; color: #f4d8a6; font-size: 1.04rem; }
+.late-plan p { font-size: .83rem; }
+.late-plan > .tree-note, .late-plan > ol { margin-top: 0; }

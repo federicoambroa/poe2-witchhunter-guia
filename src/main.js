@@ -8,9 +8,10 @@ import stages from './data/stages.json';
 import skills from './data/skills.json';
 import { normalizeSearch, readState, saveState, stageProgress } from './state.js';
 import { mountPlanner, plannerPlaceholder } from './tree/planner.js';
+import { buildPlans, maxCharacterLevel } from './tree/plans.js';
+import { craftingPage, craftingPhase, craftingRecipe } from './crafting.js';
+import { prioritiesPanel, refreshPassive, refreshReward } from './priorities.js';
 
-const variantParam = 'ws-ngf5-f7d82102-7e77-4a44-ad24-33b67e8ae7bf';
-const passiveAnchor = '#fb2f1bb7-480e-4bcb-b204-a9eee469dd70-passive-tree-2';
 const primarySource = 'https://mobalytics.gg/poe-2/builds/pohx-shatter-tactician';
 const glossarySource = 'https://poe2db.tw/sp';
 const patchSource = 'https://pathofexile2.com/community/post/24252';
@@ -21,11 +22,11 @@ const app = document.querySelector('#app');
 
 const helpTopics = [
   ['Mis disparos de fragmentación casi no hacen daño', 'Mira si el enemigo está congelado antes de disparar. El proyectil y la explosión tienen funciones distintas. Si el objetivo todavía se mueve con normalidad, vuelve al disparo de escarcha y prueba otra ráfaga.'],
-  ['El jefe tarda demasiado en congelarse', 'Revisa el daño de la ballesta y qué soportes están en escarcha. Evita Concentración elemental en tu munición de congelamiento. En la configuración completa puedes preparar al jefe con Señal congelante. Pohx señala que la primera fase de Bodach no admite congelamiento.'],
+  ['El jefe tarda demasiado en congelarse', 'Revisa el daño de la ballesta y qué soportes están en escarcha. Evita Concentración elemental en tu munición de congelamiento. En la configuración completa puedes preparar al jefe con Señal congelante. La primera fase de Bodach no admite congelamiento.'],
   ['Tengo que recargar a cada rato', 'Confirma el implícito de tu ballesta dentro del juego. Busca una base adecuada con una saeta adicional. En mapas, comprueba que Recolector de esquirlas esté habilitado en el set de fragmentación y que efectivamente estés consumiendo congelamiento.'],
   ['Mi Heraldo se desactiva al cambiar de set', 'Abre el panel de habilidades y comprueba el set de cada persistente. En campaña puedes usar Heraldo de hielo en ambos sets mientras te alcance el Espíritu. En la configuración dividida, el Heraldo pertenece al I y Recolector de esquirlas al II.'],
   ['No puedo usar una gema o me falta Espíritu', 'Revisa primero los atributos al cambiar de equipo. Después, en Herramientas, compara el Espíritu con el presupuesto de tu variante. Comprueba los valores que muestra el cliente con cada set y con tus soportes actuales.'],
-  ['¿Cuándo paso a Cazador de brujas?', 'Pohx usa Estratega durante la campaña y más adelante se pasa a Cazador de brujas para acceder a sus explosiones y opciones contra jefes. En el Acto 4 propone reorganizar el árbol. Puedes completar ese ajuste sin cambiar de ascendencia ese mismo día.'],
+  ['¿Cuándo paso a Cazador de brujas?', 'Usa Estratega durante la campaña. Más adelante, Cazador de brujas da acceso a explosiones y opciones contra jefes. Puedes reorganizar el árbol en el Acto 4 y cambiar de ascendencia cuando tengas el equipo preparado.'],
   ['Ya cambié a Cazador de brujas. ¿Activo Barrera mágica?', 'Deja que tu equipo decida el momento. Reúne un peto de evasión y verifica resistencias, atributos y Espíritu. Prueba la versión defensiva en mapas que ya conozcas para comparar qué tal sobrevive.'],
 ];
 
@@ -36,15 +37,17 @@ let weaponSet = 1;
 let selectedGear = 'weapon';
 let lastFocus = null;
 let disposePlanner;
+let selectedCraftPhase = null;
+let characterData;
 
 const treePages = ['arbol', 'atlas'];
 const loadTree = {
-  arbol: async () => {
+  arbol: () => characterData ??= (async () => {
     const [{ default: tree }, { default: strings }] = await Promise.all([
       import('./tree/player.json'), import('./tree/player-text.json'),
     ]);
-    return { default: { ...tree, strings } };
-  },
+    return { default: { ...tree, strings, plans: buildPlans(tree), nodesById: new Map(tree.nodes.map(node => [node[0], node])) } };
+  })().catch(error => { characterData = undefined; throw error; }),
   atlas: () => import('./tree/atlas.json'),
 };
 
@@ -54,7 +57,7 @@ function stageTaskId(stage, id) {
 
 function currentPage() {
   const hash = location.hash.slice(1);
-  if (treePages.includes(hash) || ['herramientas', 'glosario'].includes(hash)) return { page: hash };
+  if (treePages.includes(hash) || ['herramientas', 'glosario', 'crafteo'].includes(hash)) return { page: hash };
   return { page: 'ruta', stage: stagesById.get(hash) ?? stagesById.get(state.stage) };
 }
 
@@ -94,7 +97,7 @@ function header(page) {
     '<nav class="primary-nav" aria-label="Secciones">' +
     [[state.stage, 'ruta', 'Ruta'], ['arbol', 'arbol', 'Árbol'], ['atlas', 'atlas', 'Atlas'],
       ['herramientas', 'herramientas', 'Herramientas'], ['glosario', 'glosario', 'Glosario']]
-      .map(([hash, id, label]) => '<a href="#' + hash + '"' + (page === id ? ' aria-current="page"' : '') + '>' + label + '</a>').join('') +
+      .map(([hash, id, label]) => '<a href="#' + hash + '"' + (page === id || (page === 'crafteo' && id === 'herramientas') ? ' aria-current="page"' : '') + '>' + label + '</a>').join('') +
     '</nav><div class="header-side"><span class="journey-total" title="Progreso total"><span class="status-dot"></span>' +
     '<span id="journey-count">' + completed + ' / ' + total + '</span></span>' + controls() + '</div></div></header>';
 }
@@ -169,11 +172,6 @@ function bulletList(items) {
   return '<ul class="guide-list">' + items.map(item => '<li>' + item + '</li>').join('') + '</ul>';
 }
 
-function stageSource(stage) {
-  const query = new URLSearchParams({ [variantParam]: 'activeVariantId,' + stage.sourceVariant });
-  return sourceLink(primarySource + '?' + query + passiveAnchor, 'Abrir árbol de esta etapa en Mobalytics', 'text-link');
-}
-
 function gearLinks(stage) {
   if (!stage.gearLinks.length) return '';
   return '<div class="external-links">' + stage.gearLinks.map(([label, id]) =>
@@ -210,13 +208,13 @@ function equipmentContent(stage) {
 
 function route(stage) {
   const sectionNav = [
-    ['equipo-actual', 'Equipo'], ['gemas-actuales', 'Gemas'], ['rotation-panel', 'Rotación'], ['progreso-actual', 'Progreso'],
+    ['prioridades-etapa', 'Prioridades'], ['equipo-actual', 'Equipo'], ['gemas-actuales', 'Gemas'], ['rotation-panel', 'Rotación'], ['progreso-actual', 'Progreso'],
   ].map(([id, label]) => '<button type="button" data-scroll="' + id + '">' + label + '</button>').join('') +
     '<a href="#arbol" class="stage-tree-link">Árbol</a>' + (['mapas', 'barrera'].includes(stage.id) ? '<a href="#atlas" class="stage-tree-link">Atlas</a>' : '');
   return hero() + '<main class="workbench" id="contenido" tabindex="-1">' + stageNav(stage) +
     '<div class="guide-content"><div class="stage-head"><div class="stage-path">' + stage.label + '<span aria-hidden="true">/</span>' + stage.route +
     '</div><h2>' + stage.title + '</h2><p>' + stage.intro + '</p></div>' +
-    '<nav class="stage-sections" aria-label="Ir a una sección de la etapa">' + sectionNav + '</nav>' +
+    '<nav class="stage-sections" aria-label="Ir a una sección de la etapa">' + sectionNav + '</nav>' + prioritiesPanel(stages, stage, state) +
     '<section class="panel equipment-panel route-section" id="equipo-actual" tabindex="-1"><h3>Equipo de la etapa</h3>' +
     '<div id="equipment-content">' + equipmentContent(stage) + '</div>' +
     '<details class="gear-upgrades"><summary>Mejoras recomendadas para esta etapa</summary><div>' +
@@ -226,12 +224,12 @@ function route(stage) {
     '<div class="active-grid">' + section('Rotación', rotation(stage), 'id="rotation-panel" tabindex="-1"') +
     '<aside class="panel focus-panel route-section" id="progreso-actual" tabindex="-1"><h3>Tu progreso</h3><div id="stage-track">' + track(stage) + '</div>' +
     checklist(stage, stage.tasks) + '<div class="priority"><small>Prioridad de la etapa</small>' + skillButton(stage.immediate) + '</div></aside></div>' +
-    '<div class="accordion">' +
+    '<div class="accordion" id="recompensas-etapa" tabindex="-1">' +
     (stage.rewards.length ? details('Recompensas permanentes y objetivos del acto', checklist(stage, stage.rewards, true), true) : '') +
     details('Árbol y ascendencia', bulletList(stage.passives) +
       '<div class="external-links"><a href="#arbol" class="text-link">Ver el árbol interactivo</a>' +
       (['mapas', 'barrera'].includes(stage.id) ? '<a href="#atlas" class="text-link">Abrir el Atlas</a>' : '') +
-      stageSource(stage) + '</div>', true) +
+      '</div>', true) +
     '</div>' + stagePager(stage) + '</div></main>';
 }
 
@@ -244,15 +242,15 @@ function weaponPanel() {
     '</span><strong>' + (set === 1 ? 'Congelar' : 'Detonar') + '</strong></button>').join('') + '</div>' +
     '<p class="tool-copy">Bloquea una ballesta para usarla en ambos sets. Elige cada habilidad en el panel del juego y asígnala al set correspondiente.</p>' +
     '<div class="set-skills">' + entries.map(id => skillButton(id, 'gem-chip')).join('') + '</div>' +
-    '<p class="muted">' + (first ? 'El árbol de Pohx muestra las pasivas de este set en la rama roja.' :
+    '<p class="muted">' + (first ? 'En el árbol interactivo encontrarás este set en la rama roja.' :
       'La rama verde corresponde a este set. Conserva a mano la habilidad para cargar cada munición.') + '</p>';
 }
 
 const thresholds = [
-  [100, 'Eternal_Rage', 'Presupuesto base de la referencia de Pohx para la variante avanzada.'],
+  [100, 'Eternal_Rage', 'Presupuesto base de la variante avanzada.'],
   [130, 'Herald_of_Ice', 'Heraldo en I y Recolector de esquirlas en II.'],
   [160, 'Wind_Dancer', 'Considera el Bailarín si la reserva real y tus atributos lo permiten.'],
-  [190, 'Berserk', 'Pohx lo considera un extra de endgame en el Set II.'],
+  [190, 'Berserk', 'Extra de endgame en el Set II si tienes Espíritu de sobra.'],
 ];
 
 function spiritList() {
@@ -267,11 +265,12 @@ function utilities() {
   const questions = helpTopics.map(([title, content]) => details(title, '<p>' + content + '</p>')).join('');
   return '<main id="contenido" class="secondary-page" tabindex="-1"><div class="page-intro">' +
     '<div class="stage-path">Referencia</div><h1>Herramientas de la build</h1>' +
-    '<p>Configura las dos municiones, revisa el Espíritu y encuentra la causa si algo deja de funcionar.</p></div>' +
+    '<p>Configura las dos municiones, revisa el Espíritu y encuentra la causa si algo deja de funcionar.</p>' +
+    '<a class="button button-ghost craft-entry" href="#crafteo">Crafteo de ballestas SSF →</a></div>' +
     '<div class="tools-grid">' + section('Sets de arma', '<div id="weapon-content">' + weaponPanel() + '</div>', 'id="sets"') +
     section('Presupuesto de Espíritu', '<label class="range-label" for="spirit">Espíritu disponible <output for="spirit" id="spirit-value">' +
       state.spirit + '</output></label><input type="range" id="spirit" min="0" max="250" step="5" value="' + state.spirit +
-      '"><div id="spirit-bands">' + spiritList() + '</div><p class="muted">Umbrales orientativos de Pohx para sus variantes. La reserva real depende de tus gemas, asistencias, equipo y set activo.</p>') +
+      '"><div id="spirit-bands">' + spiritList() + '</div><p class="muted">La reserva real depende de tus gemas, asistencias, equipo y set activo.</p>') +
     '</div><div class="section-intro"><h2>Si algo no funciona</h2></div><div class="accordion">' + questions + '</div></main>';
 }
 
@@ -302,9 +301,9 @@ function glossary() {
 
 function footer() {
   return '<footer><div class="footer-inner"><div><strong>Guía de Wraeclast</strong>' +
-    '<p>Equipo de ejemplo de Pohx. Iconos de Path of Exile 2 (Grinding Gear Games), desde Mobalytics.</p>' +
+    '<p>Sitio de fans. Iconos y arte de Path of Exile 2 por Grinding Gear Games.</p>' +
     '<p id="save-status" aria-live="polite">El progreso se guarda en este navegador.</p></div><div class="footer-links">' +
-    sourceLink(primarySource, 'Pohx / Mobalytics') + sourceLink(glossarySource, 'PoE2DB en español') +
+    sourceLink(glossarySource, 'PoE2DB en español') +
     sourceLink(patchSource, 'Notas de GGG') + sourceLink(languageSource, 'Idiomas del cliente') + '</div></div></footer>';
 }
 
@@ -313,10 +312,12 @@ function render(focusMain = false) {
   disposePlanner?.();
   disposePlanner = undefined;
   const isTree = treePages.includes(page);
-  const content = isTree ? plannerPlaceholder(page) : page === 'ruta' ? route(stage) : page === 'herramientas' ? utilities() : glossary();
+  const content = isTree ? plannerPlaceholder(page) : page === 'ruta' ? route(stage) : page === 'herramientas' ? utilities() :
+    page === 'crafteo' ? craftingPage(selectedCraftPhase ?? craftingPhase(state.stage), state.names, sourceLink) : glossary();
   app.innerHTML = header(page) + content +
     footer() + '<dialog id="skill-dialog" aria-labelledby="skill-title"><div id="skill-detail"></div></dialog>';
   if (page === 'glosario') document.querySelector('#skill-search').value = catalogQuery;
+  if (page === 'ruta') updatePriorities(stage);
   if (isTree) {
     const mount = document.querySelector('#tree-mount');
     loadTree[page]().then(({ default: tree }) => {
@@ -332,6 +333,17 @@ function render(focusMain = false) {
     main.focus({ preventScroll: true });
     main.scrollIntoView({ block: 'start' });
   }
+}
+
+function updatePriorities(stage) {
+  const panel = document.querySelector('#prioridades-etapa');
+  if (!panel) return;
+  refreshReward(panel, stages, stage, state);
+  loadTree.arbol().then(({ default: tree }) => {
+    if (panel.isConnected) refreshPassive(panel, state, { plans: tree.plans, nodes: tree.nodesById, strings: tree.strings });
+  }).catch(() => {
+    if (panel.isConnected) refreshPassive(panel, state);
+  });
 }
 
 function persist() {
@@ -403,6 +415,13 @@ app.addEventListener('click', event => {
     document.querySelector('#weapon-content').innerHTML = weaponPanel();
     document.querySelector('[data-set="' + weaponSet + '"]').focus({ preventScroll: true });
   }
+  if (data.craftPhase) {
+    selectedCraftPhase = data.craftPhase;
+    document.querySelector('#craft-recipe').innerHTML = craftingRecipe(selectedCraftPhase);
+    app.querySelectorAll('[data-craft-phase]').forEach(entry =>
+      entry.setAttribute('aria-pressed', String(entry === button)),
+    );
+  }
   if (data.filter) {
     catalogFilter = data.filter;
     app.querySelectorAll('[data-filter]').forEach(filter =>
@@ -420,6 +439,13 @@ app.addEventListener('change', event => {
     else tasks.delete(input.dataset.task);
     state.checked = [...tasks];
     updateProgress(currentPage().stage);
+    updatePriorities(currentPage().stage);
+    persist();
+  }
+  if (input.id === 'priority-level') {
+    if (input.value !== '') state.tree.level = Math.max(1, Math.min(maxCharacterLevel, Math.round(Number(input.value))));
+    input.value = state.tree.level;
+    updatePriorities(currentPage().stage);
     persist();
   }
   if ('fullCombo' in input.dataset) {

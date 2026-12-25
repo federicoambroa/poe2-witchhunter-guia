@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { equipmentFor } from '../src/equipment.js';
 import { cleanState, normalizeSearch, stageProgress } from '../src/state.js';
-import { adjacency, buildPlans, characterProgress, questPoints, variantIndex } from '../src/tree/plans.js';
+import { adjacency, buildPlans, characterProgress, progressionSettings, questPoints, variantIndex } from '../src/tree/plans.js';
 
 const stages = JSON.parse(await readFile(new URL('../src/data/stages.json', import.meta.url), 'utf8'));
 const skills = JSON.parse(await readFile(new URL('../src/data/skills.json', import.meta.url), 'utf8'));
@@ -91,6 +91,36 @@ test('la ruta por nivel respeta los puntos y las conexiones del Mercenario', () 
   assert.equal(point.current, point.common.at(-1));
   assert.ok(point.next);
   assert.equal(questPoints(level, ['acto-1:crowbell'], false), 2);
+  assert.equal(questPoints(100, [], true), 24);
+  assert.equal(questPoints(100, ['acto-6:doryani'], false), 2);
+});
+
+test('las rutas avanzadas caben en el presupuesto y conservan las conexiones de los dos sets', () => {
+  const links = adjacency(player.edges);
+  for (const index of [5, 6]) {
+    const plan = buildPlans(player)[index];
+    for (const goal of ['boss', 'survival']) {
+      assert.ok(plan.late[goal].length > 0 && plan.late[goal].length <= 10);
+      const common = new Set([player.start, ...plan.common]);
+      const setNodes = new Set(plan.sets.flat());
+      for (const id of plan.late[goal]) {
+        assert.ok(!setNodes.has(id));
+        assert.ok([...links.get(id)].some(parent => common.has(parent)), 'nodo avanzado desconectado ' + id);
+        common.add(id);
+      }
+      for (let level = 90; level <= 100; level++) {
+        const allocation = characterProgress(plan, level, 24, 24, false, goal);
+        for (const set of allocation.sets) {
+          assert.ok(allocation.common.length + allocation.applied.length + set.length <= allocation.budget);
+          assert.ok(set.length <= 24);
+        }
+        if (level === 90) assert.equal(allocation.applied.length, 0);
+        if (level === 100) assert.ok(allocation.applied.length > 0);
+      }
+    }
+    assert.notDeepEqual(plan.late.boss, plan.late.survival);
+  }
+  assert.deepEqual(progressionSettings({ level: 100, estimate: false, extra: 26 }, []), { questBonus: 0, bonus: 26, cap: 24 });
 });
 
 test('el Atlas mantiene su ruta conectada y el nivel se guarda con sus límites', () => {
@@ -103,8 +133,9 @@ test('el Atlas mantiene su ruta conectada y el nivel se guarda con sus límites'
       taken.add(id);
     }
   }
-  const { tree } = cleanState({ tree: { level: 99, atlasGroup: 4, atlasPoints: [8, 2, 0, 0, 8] } }, stages);
-  assert.equal(tree.level, 90);
+  const { tree } = cleanState({ tree: { level: 110, lateGoal: 'survival', atlasGroup: 4, atlasPoints: [8, 2, 0, 0, 8] } }, stages);
+  assert.equal(tree.level, 100);
+  assert.equal(tree.lateGoal, 'survival');
   assert.equal(tree.atlasGroup, 4);
   assert.deepEqual(tree.atlasPoints, [8, 2, 0, 0, 8, 0, 0]);
 });

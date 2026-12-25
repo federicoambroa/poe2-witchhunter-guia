@@ -249,3 +249,82 @@
   .gem-main-icon { width: 2.58rem; }
   .gem-primary { gap: .53rem; }
 }
+
+.priorities-panel {
+  margin-bottom: 1rem;
+  background: linear-gradient(118deg, #202d42, #151f30 72%);
+  border-color: #405673;
+}
+.priorities-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .55rem;
+  margin-bottom: .68rem;
+}
+.priorities-heading h3 { margin: 0; }
+.priorities-heading label { display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap; font-size: .8rem; color: #d4dce9; }
+.priorities-heading input {
+  width: 3.65rem;
+  min-height: 35px;
+  border: 1px solid #59718d;
+  border-radius: 5px;
+  padding: .25rem .32rem;
+  background: #141f32;
+  color: #f1d9b1;
+  font: inherit;
+  font-weight: 800;
+  text-align: center;
+}
+.priorities-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .58rem; }
+.priority-card {
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: .66rem .73rem;
+  border: 1px solid #3b4d69;
+  border-radius: 6px;
+  background: #101b2b;
+}
+.priority-card h4 { color: #efd3a3; margin: 0 0 .34rem; font-size: .86rem; }
+.priority-card p { margin: 0 0 .42rem; color: #ccdaea; font-size: .82rem; line-height: 1.42; overflow-wrap: anywhere; }
+.priority-card small { display: block; color: #b6c7dd; margin-top: .25rem; font-size: .75rem; }
+.priority-card .text-link, .priority-link { margin-top: auto; font-size: .78rem; }
+.priority-link {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #9bdcf2;
+  font: inherit;
+  font-size: .78rem;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.craft-entry { margin-top: .68rem; }
+.craft-bases { margin-bottom: 1rem; }
+.craft-bases > p { color: #b7cadd; margin: .3rem 0 .65rem; }
+.craft-base-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .62rem; }
+.craft-base { display: flex; gap: .6rem; align-items: flex-start; min-width: 0; }
+.craft-base-icon { width: 3.9rem; background-color: #172537; border: 1px solid #405979; }
+.craft-base img { aspect-ratio: 1; height: auto; flex: 0 0 auto; object-fit: contain; padding: .55rem; border-radius: 5px; }
+.craft-base h3 { margin: .2rem 0 0; font-size: 1.04rem; }
+.craft-base small { display: block; color: #9db3cd; }
+.craft-base p { margin-bottom: .23rem; }
+.craft-recipe { margin: 0 0 .8rem; background: linear-gradient(110deg, #222024, #142238); }
+.craft-recipe-heading h2 { margin: .63rem 0 .22rem; color: #f4dfbb; }
+.craft-steps { list-style-position: outside; padding-inline-start: 1.4rem; display: grid; gap: .42rem; }
+.craft-steps li { padding: .54rem .63rem; border: 1px solid #3c4c63; border-radius: 5px; background: #151d2b; }
+.craft-steps li::marker { color: #e7bc79; font-weight: 800; }
+.craft-steps strong, .craft-mods dt { color: #efd5a8; }
+.craft-steps p { margin: .13rem 0; color: #cbd7e6; }
+.craft-spend { border-left: 2px solid #b18b5b; background: #211c23; padding: .4rem .6rem; }
+.craft-spend strong { display: block; color: #f1d7a9; }
+.craft-mods dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 0; gap: .9rem; }
+.craft-mods dd { margin: .15rem 0 0; font-size: .86rem; color: #c8d5e4; }
+@media (max-width: 640px) {
+  .priorities-grid, .craft-base-grid, .craft-mods dl { grid-template-columns: minmax(0, 1fr); }
+}

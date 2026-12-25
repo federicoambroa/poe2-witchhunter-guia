@@ -1,3 +1,5 @@
+import { lateGoals, maxCharacterLevel } from './tree/plans.js';
+
 export const storageKey = 'poe2-witchhunter-guia:v1';
 
 export const defaults = {
@@ -14,7 +16,8 @@ function treeState(value) {
   const integer = (n, min, max, fallback) =>
     Number.isInteger(n) ? Math.max(min, Math.min(max, n)) : fallback;
   return {
-    level: integer(saved.level, 1, 90, 1),
+    level: integer(saved.level, 1, maxCharacterLevel, 1),
+    lateGoal: Object.hasOwn(lateGoals, saved.lateGoal) ? saved.lateGoal : 'boss',
     variant: ['acto-1', 'acto-2', 'acto-3', 'acto-4', 'acto-5', 'mapas', 'barrera'].includes(saved.variant) ? saved.variant : 'auto',
     view: ['one', 'two', 'asc'].includes(saved.view) ? saved.view : 'all',
     target: saved.target === true,
