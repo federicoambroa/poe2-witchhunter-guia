@@ -13,7 +13,9 @@ import { craftingPage, craftingPhase, craftingRecipe } from './crafting.js';
 import { prioritiesPanel, refreshPassive, refreshReward } from './priorities.js';
 import { hotbarContent, hotbarPanel } from './hotbar.js';
 import { lootFiltersPage } from './loot-filters.js';
+import { attributeGuide } from './attributes.js';
 import './hotbar.css';
+import './attributes.css';
 import './wide.css';
 
 const primarySource = 'https://mobalytics.gg/poe-2/builds/pohx-shatter-tactician';
@@ -238,7 +240,7 @@ function equipmentContent(stage) {
 function route(stage) {
   const sectionNav = [
     ['prioridades-etapa', 'Prioridades'], ['controles-etapa', 'Controles'], ['equipo-actual', 'Equipo'],
-    ['gemas-actuales', 'Gemas'], ['rotation-panel', 'Rotación'], ['progreso-actual', 'Progreso'],
+    ['gemas-actuales', 'Gemas'], ['atributos-etapa', 'Atributos'], ['rotation-panel', 'Rotación'], ['progreso-actual', 'Progreso'],
   ].map(([id, label]) => '<button type="button" data-scroll="' + id + '">' + label + '</button>').join('') +
     '<a href="#arbol" class="stage-tree-link">Árbol</a>' + (['mapas', 'barrera'].includes(stage.id) ? '<a href="#atlas" class="stage-tree-link">Atlas</a>' : '');
   return hero() + '<main class="workbench" id="contenido" tabindex="-1">' + stageNav(stage) +
@@ -253,6 +255,8 @@ function route(stage) {
     '<section class="panel stage-gems route-section" id="gemas-actuales" tabindex="-1"><h3>Gemas y asistencias</h3>' +
     '<p class="muted">Las asistencias de cada fila se tallan con una gema de asistencia sin tallar y se engarzan en esa habilidad.</p>' +
     gemTable(stage) + '</section>' +
+    '<section class="panel attribute-panel route-section" id="atributos-etapa" tabindex="-1">' +
+    '<h3>¿Qué atributo subo?</h3>' + attributeGuide(stage.id) + '</section>' +
     '<div class="active-grid">' + section('Rotación', rotation(stage), 'id="rotation-panel" tabindex="-1"') +
     '<aside class="panel focus-panel route-section" id="progreso-actual" tabindex="-1"><h3>Tu progreso</h3><div id="stage-track">' + track(stage) + '</div>' +
     checklist(stage, stage.tasks) + '<div class="priority"><small>Prioridad de la etapa</small>' + skillButton(stage.immediate) + '</div></aside></div>' +

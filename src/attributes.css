@@ -1,0 +1,56 @@
+.attribute-guide {
+  display: grid;
+  gap: .7rem;
+}
+
+.attribute-guide p {
+  line-height: 1.5;
+}
+
+.attribute-totals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .4rem;
+  margin: 0;
+}
+
+.attribute-totals > div {
+  padding: .55rem .35rem;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+  text-align: center;
+}
+
+.attribute-totals dt {
+  color: var(--muted);
+  font-size: .77rem;
+  overflow-wrap: anywhere;
+}
+
+.attribute-totals dd {
+  margin: .1rem 0 0;
+  color: var(--ice);
+  font-size: 1.3rem;
+  font-weight: 750;
+}
+
+.attribute-guide summary {
+  color: var(--ice);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.attribute-guide ul {
+  margin: .65rem 0;
+  padding-inline-start: 1.25rem;
+  line-height: 1.55;
+}
+
+.attribute-guide details > p {
+  margin-top: .6rem;
+}
+
+.attribute-panel > h3 {
+  margin-bottom: .45rem;
+}

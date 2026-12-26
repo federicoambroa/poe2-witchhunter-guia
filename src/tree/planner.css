@@ -177,6 +177,14 @@
   padding: 0;
 }
 .tree-node-link:hover { color: #fce5b7; text-decoration: underline; }
+.tree-attribute-pick {
+  display: inline-block;
+  margin-inline-start: .35em;
+  color: var(--attribute-color);
+  font-size: .86em;
+  font-weight: 750;
+  white-space: nowrap;
+}
 .tree-tooltip {
   position: absolute;
   width: min(310px, calc(100% - 16px));

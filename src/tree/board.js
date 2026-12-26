@@ -1,5 +1,6 @@
 const sizes = { start: 128, key: 97, major: 78, jewel: 72, mastery: 78, small: 49, ascSmall: 58, ascMajor: 108 };
 const colors = { done: '#e9bd78', next: '#8de8f3', future: '#b88f60', one: '#ed8279', two: '#8fd29d', refund: '#ef786b', off: '#6d675e' };
+export const attributeColors = { strength: '#ff9688', dexterity: '#a8e6a4', intelligence: '#8ddaff' };
 const framePrefixes = { key: 'KeystoneFrame', major: 'NotableFrame', jewel: 'JewelFrame', ascSmall: 'AscendancyFrameNormal', ascMajor: 'AscendancyFrameNotable' };
 const image = src => {
   const img = new Image();
@@ -137,6 +138,17 @@ export function createBoard(elements, art, inspect) {
       ctx.strokeStyle = colors[isNext ? 'next' : 'done'];
       ctx.lineWidth = 2.2 / scale;
       ctx.globalAlpha = .48;
+      ctx.stroke();
+    }
+    const attribute = view.attribute?.(id);
+    if (attribute && scale >= .048) {
+      ctx.beginPath();
+      ctx.globalAlpha = 1;
+      ctx.arc(x + size * .45, y - size * .45, 2.8 / scale, 0, 2 * Math.PI);
+      ctx.fillStyle = attributeColors[attribute];
+      ctx.fill();
+      ctx.lineWidth = 1 / scale;
+      ctx.strokeStyle = '#191b22';
       ctx.stroke();
     }
   }

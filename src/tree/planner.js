@@ -1,6 +1,8 @@
-import { createBoard, nodeName, nodeText } from './board.js';
+import { attributeColors, createBoard, nodeName, nodeText } from './board.js';
+import { buildAttributePlans } from './attribute-plan.js';
 import { buildPlans, characterProgress, lateGameLevel, lateGoals, maxCharacterLevel, progressionSettings, variantIndex, variants } from './plans.js';
 import { escapeText as esc } from '../equipment.js';
+import { attributeChoice, attributeGuide, attributeLabels, attributeTargets } from '../attributes.js';
 import { normalizeSearch } from '../state.js';
 import ring from './art/class-ring.webp';
 import merc from './art/mercenary.webp';
@@ -48,6 +50,23 @@ const statuses = {
 const button = (label, action, extra = '') => '<button type="button" data-tree-action="' + action + '" ' + extra + '>' + label + '</button>';
 const press = value => 'aria-pressed="' + value + '"';
 const option = (value, label, selected) => '<option value="' + value + '"' + (selected ? ' selected' : '') + '>' + label + '</option>';
+const attributeNames = new Map(attributeLabels);
+
+function attributeTag(key) {
+  return key ? '<span class="tree-attribute-pick" style="--attribute-color:' + attributeColors[key] + '">+5 ' +
+    attributeNames.get(key) + '</span>' : '';
+}
+
+function attributeProjection(stage, level, attributes, selectedSet) {
+  const targets = attributeTargets(stage, level);
+  const display = attributeLabels.map(([key, label]) => attributes[key] + ' ' + label).join(' · ');
+  const missing = attributeLabels.flatMap(([key, label]) =>
+    targets[key] > attributes[key] ? ['+' + (targets[key] - attributes[key]) + ' ' + label] : []);
+  const scope = selectedSet === null ? 'Mínimo en ambos sets' : 'Set ' + (selectedSet === 0 ? 'I' : 'II');
+  return '<p><strong>Base y árbol a este nivel</strong><br>' + display + '<br><small class="muted">' + scope + '</small></p><p>' +
+    (missing.length ? '<strong>Por cubrir con equipo</strong><br>' + missing.join(' · ') : 'El árbol cubre estos requisitos de referencia.') +
+    '</p><p class="muted">Los nodos de Atributo muestran qué +5 elegir. Cambia esa elección si tu equipo te pide otros valores.</p>';
+}
 
 function controls(atlas, prefs, data) {
   const group = prefs.atlasGroup;
@@ -96,6 +115,7 @@ export function mountPlanner(root, raw, atlas, state, persist) {
   const prefs = state.tree;
   const language = state.names;
   const plans = atlas ? null : raw.plans ?? buildPlans(raw);
+  const attributePlans = atlas ? null : buildAttributePlans(raw.nodes, raw.strings, plans);
   const byId = raw.nodesById ?? new Map(raw.nodes.map(n => [n[0], n]));
   const nodeGroups = new Map();
   const edgeGroups = new Map();
@@ -136,7 +156,8 @@ export function mountPlanner(root, raw, atlas, state, persist) {
     '<div class="tree-search"><label for="tree-search">Buscar una pasiva en esta vista</label>' +
     '<input id="tree-search" type="search" placeholder="Nombre en español o inglés" autocomplete="off">' +
     '<div id="tree-results"></div></div></div>' +
-    '<aside class="tree-side"><div id="tree-advice"></div><div id="tree-inspector"></div></aside></div>' +
+    '<aside class="tree-side"><div id="tree-advice"></div>' + (atlas ? '' : '<div id="tree-attributes"></div>') +
+    '<div id="tree-inspector"></div></aside></div>' +
     '<details class="tree-route" open><summary id="tree-route-title"></summary><div id="tree-route-list"></div></details>';
 
   const graph = createBoard({ canvas: el('tree-canvas'), stage: el('tree-stage'), tooltip: el('tree-tooltip') }, atlas ? art.atlas : art.player, id => {
@@ -152,26 +173,31 @@ export function mountPlanner(root, raw, atlas, state, persist) {
     return esc(nodeName(raw, byId.get(id), language));
   }
 
-  function nodeButton(id, extra = '') {
-    return '<button type="button" class="tree-node-link" data-tree-node="' + id + '" ' + extra + '>' + nodeTitle(id) + '</button>';
+  function nodeButton(id, picks = current?.attributePicks) {
+    return '<button type="button" class="tree-node-link" data-tree-node="' + id + '">' + nodeTitle(id) +
+      attributeTag(picks?.get(id)) + '</button>';
   }
 
   function describe(n, tooltip = false) {
     const { stats, choices } = nodeText(raw, n, language);
     const status = statuses[current.states.get(n[0])];
     const opposite = nodeName(raw, n, language === 'en' ? 'es' : 'en');
+    const choosesAttribute = !atlas && choices.length && nodeName(raw, n, 'en') === 'Attribute';
+    const recommendedAttribute = current.attributePicks?.get(n[0]);
     const list = entries => '<ul>' + entries.map(text => '<li>' + esc(text) + '</li>').join('') + '</ul>';
     return '<span class="tree-kicker">' + kindLabels[n[6]] + (status ? ' · ' + status : '') + '</span>' +
       '<' + (tooltip ? 'strong' : 'h4') + ' class="tree-inspect-title">' + nodeTitle(n[0]) + '</' + (tooltip ? 'strong' : 'h4') + '>' +
       (opposite !== nodeName(raw, n, language) ? '<small>' + esc(opposite) + '</small>' : '') +
       (stats.length ? list(stats) : '<p>' + (n[6] === 'start' ? 'Conecta las primeras pasivas de esta rama.' :
         n[6] === 'jewel' ? 'Coloca una joya compatible para recibir sus efectos.' : 'Selecciona una opción para esta pasiva.') + '</p>') +
+      (recommendedAttribute ? '<p>Elige ' + attributeTag(recommendedAttribute) + '</p>' :
+        choosesAttribute ? '<p>' + attributeChoice + '</p>' : '') +
       (choices.length ? '<details' + (tooltip ? ' open' : '') + '><summary>Opciones de la pasiva</summary>' + list(tooltip ? choices.slice(0, 4) : choices) +
         (tooltip && choices.length > 4 ? '<p>Selecciona el nodo para ver las demás.</p>' : '') + '</details>' : '');
   }
 
-  function formatNext(id, prefix) {
-    return id ? '<div class="tree-next"><span>' + prefix + '</span>' + nodeButton(id) + '</div>' : '';
+  function formatNext(id, prefix, picks) {
+    return id ? '<div class="tree-next"><span>' + prefix + '</span>' + nodeButton(id, picks) + '</div>' : '';
   }
 
   function getCharacter() {
@@ -229,13 +255,24 @@ export function mountPlanner(root, raw, atlas, state, persist) {
     const late = !group && prefs.view === 'all' && progress.late.length ? {
       queue: progress.late, tally: progress.applied.length, ready: progress.lateReady,
     } : null;
+    const attributePlan = attributePlans[index];
+    const attributePicks = group ? null : new Map([
+      ...attributePlan.common,
+      ...(selectedSet === null ? attributePlan.sets.flatMap(set => [...set]) : attributePlan.sets[selectedSet]),
+      ...(late ? attributePlan.late.get(prefs.lateGoal) ?? [] : []),
+    ]);
+    const nextPoint = (id, prefix) => formatNext(id, prefix, attributePicks);
+    const allocated = prefs.target ? characterProgress(plan, prefs.level, bonus, cap, false, prefs.lateGoal) : progress;
+    const bySet = group ? [] : attributePlan.totals(allocated.common, allocated.sets, allocated.applied, prefs.lateGoal);
+    const attributes = group ? null : selectedSet !== null ? bySet[selectedSet] :
+      Object.fromEntries(attributeLabels.map(([key]) => [key, Math.min(bySet[0][key], bySet[1][key])]));
     const advice = group ?
       '<p>Los puntos de ascendencia salen de las pruebas. Usa Estratega durante la campaña y elige Cazador de brujas cuando quieras potenciar las explosiones o el daño a jefes.</p>' +
       '<label for="asc-class">Ascendencia</label><select id="asc-class">' + option('auto', 'Por etapa', prefs.asc === 'auto') +
       option('1', 'Estratega', prefs.asc === '1') + option('2', 'Cazador de brujas', prefs.asc === '2') +
       '</select><label for="asc-points">Puntos ganados en pruebas</label><select id="asc-points">' +
       [0, 2, 4, 6, 8].map(n => option(n, n, n === prefs.ascPoints)).join('') + '</select>' +
-      formatNext(next, 'Siguiente punto de ascendencia') :
+      nextPoint(next, 'Siguiente punto de ascendencia') :
       '<p>' + esc(shape.purpose) + '</p><p class="tree-budget"><strong>' + progress.budget + '</strong> puntos disponibles · <strong>' +
       bonus + '</strong> extra' + (prefs.extra >= 0 && !prefs.estimate ? ' ajustados' : prefs.estimate ? ' de campaña estimados' : ' de campaña marcados') + '</p>' +
       (prefs.estimate ? '' : '<label for="tree-extra">Ajustar puntos extra</label><input type="number" min="0" max="28" id="tree-extra" placeholder="' +
@@ -243,15 +280,16 @@ export function mountPlanner(root, raw, atlas, state, persist) {
         '<small class="tree-note">Déjalo vacío para usar las recompensas marcadas en Ruta.</small>') +
       (late ? '<label for="late-goal">Prioridad del 91 al 100</label><select id="late-goal">' +
         Object.entries(lateGoals).map(([id, goal]) => option(id, goal.label, prefs.lateGoal === id)).join('') + '</select>' : '') +
-      formatNext(atLevel, selectedSet === null ? 'Punto al llegar a nivel ' + prefs.level : 'Último punto en este set') +
-      formatNext(next, selectedSet !== null ? 'Siguiente punto de este set' : progress.next ? 'Siguiente punto común' : 'Siguiente en la ruta avanzada') +
-      (prefs.view === 'all' && !atLevel ? progress.previous.map((id, i) => formatNext(id, 'Punto al nivel ' + prefs.level + ' · Set ' + (i === 0 ? 'I' : 'II'))).join('') : '') +
-      (prefs.view === 'all' ? progress.nextSets.map((id, i) => formatNext(id, 'Siguiente del Set ' + (i === 0 ? 'I' : 'II'))).join('') : '') +
+      nextPoint(atLevel, selectedSet === null ? 'Punto al llegar a nivel ' + prefs.level : 'Último punto en este set') +
+      nextPoint(next, selectedSet !== null ? 'Siguiente punto de este set' : progress.next ? 'Siguiente punto común' : 'Siguiente en la ruta avanzada') +
+      (prefs.view === 'all' && !atLevel ? progress.previous.map((id, i) => nextPoint(id, 'Punto al nivel ' + prefs.level + ' · Set ' + (i === 0 ? 'I' : 'II'))).join('') : '') +
+      (prefs.view === 'all' ? progress.nextSets.map((id, i) => nextPoint(id, 'Siguiente del Set ' + (i === 0 ? 'I' : 'II'))).join('') : '') +
       (progress.unspent && !prefs.target ? '<p class="tree-note">Puntos libres en esta ruta: ' + progress.unspent + '.</p>' : '') +
       '<details><summary>Cómo se calcula el orden</summary><p>La ruta usa conexiones válidas de cada variante. Se completan primero las pasivas comunes y los sets que permiten tus recompensas de campaña. Puedes fijar la variante si tu acto y tu nivel no coinciden.</p></details>';
     const guideIds = group ? [rootId, ...queue] : index === 0 ?
       [rootId, ...queue] : [rootId, ...(progress.common.length ? progress.common : plan.common.slice(0, 18)), ...progress.sets.flat(), ...progress.applied, ...[atLevel, next].filter(Boolean)];
-    return { group, rootId, queue, tally, states, subtitle, advice, late, bounds: guideIds.map(id => byId.get(id)), count: queue.length };
+    return { group, rootId, queue, tally, states, subtitle, advice, late, attributeStage: shape.id, attributePicks, attributes, selectedSet,
+      bounds: guideIds.map(id => byId.get(id)), count: queue.length };
   }
 
   function getAtlas() {
@@ -327,6 +365,7 @@ export function mountPlanner(root, raw, atlas, state, persist) {
       backdrops: overview ? underlays : atlas ? [underlays[current.group]] : [],
       halos: atlas ? [] : [[rootNode[1], haloY, radius, '#66483031']],
       focus: picked,
+      attribute: id => current.attributePicks?.get(id),
       describe: node => describe(node, true),
       nodeState: id => active.get(id) ?? 'off',
       edgeState(a, b) {
@@ -342,11 +381,20 @@ export function mountPlanner(root, raw, atlas, state, persist) {
       panel('Inspeccionar pasivas', '<p>Pasa el mouse sobre un nodo para leer sus efectos. Toca o haz clic para fijar la ficha.</p>');
     if (!rebuild) return;
     el('tree-advice').innerHTML = panel(atlas ? 'Qué subir en el Atlas' : 'Qué subir ahora', current.advice);
+    if (!atlas) {
+      const attributes = el('tree-attributes');
+      const wasOpen = Boolean(attributes.querySelector('details[open]'));
+      attributes.innerHTML = current.group ? '' : panel('¿Qué atributo subo?', attributeGuide(current.attributeStage, prefs.level,
+        attributeProjection(current.attributeStage, prefs.level, current.attributes, current.selectedSet)));
+      const requirements = attributes.querySelector('details');
+      if (requirements) requirements.open = wasOpen;
+    }
     el('tree-legend').innerHTML = [['done','Tomado'],['next','Enfoque'],['future','Más adelante'],
       ...(!atlas && !current.group ? [['one','Set I'],['two','Set II']] : []),
       ...(!atlas && prefs.refunds && !current.group ? [['refund','Devolución']] : [])].map(([id, label]) =>
       '<span><i class="legend-' + id + '" aria-hidden="true"></i>' + label + '</span>',
-    ).join('');
+    ).join('') + (current.attributePicks?.size ? attributeLabels.map(([key, label]) =>
+      '<span><i style="background:' + attributeColors[key] + '" aria-hidden="true"></i>+5 ' + label + '</span>').join('') : '');
     routeList();
     searchResults();
   }

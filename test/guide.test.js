@@ -2,14 +2,56 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { equipmentFor } from '../src/equipment.js';
+import { attributeTargets } from '../src/attributes.js';
 import { hotbarPlan } from '../src/hotbar.js';
 import { cleanState, normalizeSearch, stageProgress } from '../src/state.js';
+import { buildAttributePlans } from '../src/tree/attribute-plan.js';
 import { adjacency, buildPlans, characterProgress, progressionSettings, questPoints, variantIndex } from '../src/tree/plans.js';
 
 const stages = JSON.parse(await readFile(new URL('../src/data/stages.json', import.meta.url), 'utf8'));
 const skills = JSON.parse(await readFile(new URL('../src/data/skills.json', import.meta.url), 'utf8'));
 const player = JSON.parse(await readFile(new URL('../src/tree/player.json', import.meta.url), 'utf8'));
+const playerText = JSON.parse(await readFile(new URL('../src/tree/player-text.json', import.meta.url), 'utf8'));
 const atlas = JSON.parse(await readFile(new URL('../src/tree/atlas.json', import.meta.url), 'utf8'));
+
+test('los atributos siguen el nivel de las gemas y respetan los mínimos del equipo', () => {
+  const at = (stage, level) => {
+    const { gemLevel, strength, dexterity, intelligence } = attributeTargets(stage, level);
+    return [gemLevel, strength, dexterity, intelligence];
+  };
+  assert.deepEqual(at('acto-1', 9), [3, 9, 9, null]);
+  assert.deepEqual(at('acto-1', 10), [4, 13, 13, 13]);
+  assert.deepEqual(at('acto-1'), [5, 19, 19, 17]);
+  assert.deepEqual(at('acto-3', 34), [9, 32, 32, 32]);
+  assert.deepEqual(at('mapas'), [18, 79, 79, 75]);
+  assert.deepEqual(at('barrera', 100), [20, 86, 121, 86]);
+});
+
+test('la ruta asigna cada +5 y calcula los atributos de cada set por separado', () => {
+  const plans = buildPlans(player);
+  const choices = buildAttributePlans(player.nodes, playerText, plans);
+  const isFlexible = new Set(player.nodes.filter(node => playerText[node[4]] === 'Attribute').map(node => node[0]));
+  const first = choices[0];
+  assert.deepEqual([...first.common.values()], ['intelligence', 'intelligence', 'dexterity']);
+  assert.deepEqual(first.totals(plans[0].common, [[], []], [], 'boss')[0], {
+    strength: 26, dexterity: 21, intelligence: 17,
+  });
+  assert.deepEqual(first.totals([], [[], []], [], 'boss')[0], {
+    strength: 11, dexterity: 11, intelligence: 7,
+  });
+  for (const [index, plan] of plans.entries()) {
+    const picks = choices[index];
+    for (const id of plan.common.filter(id => isFlexible.has(id))) assert.ok(picks.common.has(id));
+    plan.sets.forEach((set, i) => {
+      for (const id of set.filter(id => isFlexible.has(id))) assert.ok(picks.sets[i].has(id));
+    });
+    for (const [goal, route] of Object.entries(plan.late)) {
+      for (const id of route.filter(id => isFlexible.has(id))) assert.ok(picks.late.get(goal).has(id));
+    }
+  }
+  const split = choices[2].totals(plans[2].common, plans[2].sets, [], 'boss');
+  assert.equal(split[1].intelligence - split[0].intelligence, 5);
+});
 
 test('cada etapa y habilidad tiene un ID único y referencias completas', () => {
   const byId = new Set(skills.map(skill => skill.id));
