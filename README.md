@@ -30,6 +30,7 @@ Abre la dirección que imprime Vite. Para revisar la versión compilada, ejecuta
 - Herramientas para configurar una ballesta con dos sets, estimar el presupuesto de Espíritu y resolver problemas de daño, recarga o reserva.
 - Glosario que busca por nombres localizados o ingleses. GGG lista español de España para el cliente y las fichas de PoE2DB recogen sus nombres. La interfaz y las explicaciones están en español latino.
 - El progreso, la etapa y tus preferencias se guardan en este navegador mediante almacenamiento local.
+- La sección **Filtros** permite descargar cuatro niveles de NeverSink en Dark Mode. Los archivos originales y su licencia MIT se incluyen en `public/filtros/`.
 
 Los datos de campaña, habilidades y equipo están en `src/data/`. La geometría, las pasivas y sus traducciones están en `src/tree/`. Los niveles sugeridos y el orden de conexión de los nodos se calculan en `src/tree/plans.js`.
 

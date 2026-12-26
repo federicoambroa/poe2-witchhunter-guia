@@ -12,6 +12,7 @@ import { buildPlans, maxCharacterLevel } from './tree/plans.js';
 import { craftingPage, craftingPhase, craftingRecipe } from './crafting.js';
 import { prioritiesPanel, refreshPassive, refreshReward } from './priorities.js';
 import { hotbarContent, hotbarPanel } from './hotbar.js';
+import { lootFiltersPage } from './loot-filters.js';
 import './hotbar.css';
 import './wide.css';
 
@@ -60,7 +61,7 @@ function stageTaskId(stage, id) {
 
 function currentPage() {
   const hash = location.hash.slice(1);
-  if (treePages.includes(hash) || ['herramientas', 'glosario', 'crafteo'].includes(hash)) return { page: hash };
+  if (treePages.includes(hash) || ['herramientas', 'glosario', 'crafteo', 'filtros'].includes(hash)) return { page: hash };
   return { page: 'ruta', stage: stagesById.get(hash) ?? stagesById.get(state.stage) };
 }
 
@@ -99,7 +100,7 @@ function header(page) {
     '<span>Guía de Wraeclast<small>PATH OF EXILE 2</small></span></a>' +
     '<nav class="primary-nav" aria-label="Secciones">' +
     [[state.stage, 'ruta', 'Ruta'], ['arbol', 'arbol', 'Árbol'], ['atlas', 'atlas', 'Atlas'],
-      ['herramientas', 'herramientas', 'Herramientas'], ['glosario', 'glosario', 'Glosario']]
+      ['filtros', 'filtros', 'Filtros'], ['herramientas', 'herramientas', 'Herramientas'], ['glosario', 'glosario', 'Glosario']]
       .map(([hash, id, label]) => '<a href="#' + hash + '"' + (page === id || (page === 'crafteo' && id === 'herramientas') ? ' aria-current="page"' : '') + '>' + label + '</a>').join('') +
     '</nav><div class="header-side"><span class="journey-total" title="Progreso total"><span class="status-dot"></span>' +
     '<span id="journey-count">' + completed + ' / ' + total + '</span></span>' + controls() + '</div></div></header>';
@@ -344,6 +345,7 @@ function render(focusMain = false) {
   disposePlanner = undefined;
   const isTree = treePages.includes(page);
   const content = isTree ? plannerPlaceholder(page) : page === 'ruta' ? route(stage) : page === 'herramientas' ? utilities() :
+    page === 'filtros' ? lootFiltersPage(sourceLink) :
     page === 'crafteo' ? craftingPage(selectedCraftPhase ?? craftingPhase(state.stage), state.names, sourceLink) : glossary();
   app.innerHTML = header(page) + content +
     footer() + '<dialog id="skill-dialog" aria-labelledby="skill-title"><div id="skill-detail"></div></dialog>';

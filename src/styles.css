@@ -181,6 +181,7 @@ footer { border-top: 1px solid #25344a; padding: 1.45rem 2.4rem; background: #0e
 .footer-links a:hover { color: var(--ice); }
 
 @media (max-width: 1050px) {
+  .primary-nav { gap: .85rem; }
   .workbench { grid-template-columns: 177px minmax(0, 1fr); gap: 1.3rem; }
   .stage-link small { font-size: .66rem; }
   .header-inner, .hero-inner, .workbench, .secondary-page, footer { padding-inline: 1.5rem; }
@@ -197,13 +198,15 @@ footer { border-top: 1px solid #25344a; padding: 1.45rem 2.4rem; background: #0e
   .hero { background-position: center, center, 65% 46%; }
   .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 560px) {
+@media (max-width: 760px) {
   html { scroll-padding-top: 6rem; }
   .header-inner { min-height: 50px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .45rem; padding-block: .5rem 0; }
-  .header-inner, .hero-inner, .workbench, .secondary-page, footer { padding-inline: 1rem; }
-  .primary-nav { grid-column: 1 / -1; grid-row: 2; min-height: 37px; gap: 1.25rem; }
+  .primary-nav { grid-column: 1 / -1; grid-row: 2; min-height: 37px; flex-wrap: wrap; gap: 0 .7rem; }
   .header-side { grid-column: 2; grid-row: 1; gap: .45rem; }
   .journey-total { display: none; }
+}
+@media (max-width: 560px) {
+  .header-inner, .hero-inner, .workbench, .secondary-page, footer { padding-inline: 1rem; }
   .brand-icon { width: 30px; height: 30px; }
   .brand small { font-size: .54rem; }
   .hero { background-image: linear-gradient(90deg, #08101cfa 3%, #0b1420c7 56%, #0b142070), linear-gradient(0deg, #0c111b 0%, transparent 60%), url('./hero.webp'); background-position: center, center, 57% 40%; }
@@ -216,9 +219,6 @@ footer { border-top: 1px solid #25344a; padding: 1.45rem 2.4rem; background: #0e
   .stage-head h2 { letter-spacing: -.033em; }
   .gem-row { grid-template-columns: 1fr; gap: .4rem; }
   .secondary-page { padding-block: 2rem 3rem; }
-}
-@media (max-width: 360px) {
-  .primary-nav { flex-wrap: wrap; gap: 0 .5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
