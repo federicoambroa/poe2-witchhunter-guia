@@ -20,18 +20,24 @@ const presets = [
     level: 3,
     name: 'Strict',
     stage: 'Mapas con buen equipo',
-    description: 'Oculta más objetos de baja prioridad. Úsalo cuando ya recoges pocas piezas para mejorar la build.',
+    equipment: 'Equipo-Magico-O-Mejor',
+    description: 'Equipo azul, amarillo o único. Oculta todo el equipo blanco, incluso las bases con calidad o ranuras.',
   },
   {
     level: 4,
     name: 'Very Strict',
     stage: 'Farmeo avanzado',
-    description: 'Recorta aún más el botín visible para despejar la pantalla cuando haces mapas con el equipo resuelto.',
+    equipment: 'Equipo-Raro-O-Mejor',
+    description: 'Equipo amarillo o único. Oculta todo el equipo blanco y azul para despejar la pantalla.',
   },
 ];
 
-function presetCard({ level, name, stage, description }) {
-  const filename = `NeverSink-${name.replaceAll(' ', '-')}-Dark-${version}.filter`;
+function filterFilename(name, equipment) {
+  return `NeverSink-${name.replaceAll(' ', '-')}-Dark-${version}${equipment ? '-' + equipment : ''}.filter`;
+}
+
+function presetCard({ level, name, stage, description, equipment }) {
+  const filename = filterFilename(name, equipment);
   return `<article class="panel loot-filter-card">
     <div class="loot-filter-level">Nivel ${level} · ${stage}</div>
     <h2>${name}</h2>
@@ -45,7 +51,7 @@ export function lootFiltersPage(sourceLink) {
     <div class="page-intro">
       <div class="stage-path">NeverSink · Dark Mode · v${version}</div>
       <h1>Filtro de ítems</h1>
-      <p>Filtros de NeverSink para Path of Exile 2. Descarga el nivel de exigencia que te sirva según tu progreso. Las cuatro versiones son copias de los archivos originales.</p>
+      <p>Filtros de NeverSink para Path of Exile 2. Strict y Very Strict están adaptados para ocultar equipo por rareza. La moneda, las gemas y las piedras de ruta conservan las reglas de NeverSink.</p>
     </div>
     <div class="loot-filter-grid">${presets.map(presetCard).join('')}</div>
     <section class="panel loot-filter-install" aria-labelledby="loot-filter-install-title">
@@ -59,6 +65,13 @@ export function lootFiltersPage(sourceLink) {
         ${sourceLink(upstream, 'Repositorio original de NeverSink', 'text-link')}
         <a class="text-link" href="${localDirectory}LICENSE-NeverSink.txt">Licencia MIT</a>
       </div>
+      <details class="loot-filter-originals">
+        <summary>Descargas originales de Strict y Very Strict</summary>
+        <div class="external-links">${presets.filter(preset => preset.equipment).map(({ name }) => {
+          const filename = filterFilename(name);
+          return `<a class="text-link" href="${localDirectory}${filename}" download="${filename}">${name} original</a>`;
+        }).join('')}</div>
+      </details>
     </section>
   </main>`;
 }

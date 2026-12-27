@@ -39,6 +39,15 @@
   padding-inline-start: 1.45rem;
 }
 
+.loot-filter-originals {
+  margin-top: .8rem;
+}
+
+.loot-filter-originals summary {
+  color: var(--ice);
+  cursor: pointer;
+}
+
 @media (min-width: 1050px) {
   .loot-filter-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
